@@ -192,6 +192,39 @@
     msg.className = 'msg show ' + (ok ? 'ok' : 'err');
   }
 
+  // 29 Nov: pay-now booking. Repair jobs inside the coverage area can pay the GBP 110 same-day call-out
+  // (his Stripe payment link) straight after sending; installs get a free survey call; outside the area: call us.
+  var PAY_URL = 'https://buy.stripe.com/8x28wR1AO30R02KdS5cMM03';
+  var REPAIR = ['Boiler repair', 'No heating or hot water', 'Boiler leaking', 'Boiler breakdown', 'Boiler losing pressure',
+    'Emergency plumbing', 'Leak or burst pipe', 'Blocked toilet or drain', 'Leak detection', 'Damp patch or stain',
+    'General plumbing', 'Central heating repair', 'HIU repair', 'HIU service or repair', 'Heat pump service or repair'];
+  var INSTALL = ['New boiler installation', 'Heat pump installation'];
+  function inArea(pc) {
+    var o = pc.toUpperCase().replace(/\s+/g, '');
+    o = o.slice(0, o.length - 3);
+    var a = (o.match(/^[A-Z]+/) || [''])[0];
+    if (['N', 'NW', 'E', 'EC', 'WC', 'W'].indexOf(a) >= 0) return true;
+    return ['SW3', 'SW5', 'SW7', 'SW10', 'SW1X'].indexOf(o) >= 0;   // Kensington & Chelsea only
+  }
+  var whenf = document.getElementById('whenf');
+  function jobVal() { var j = form.querySelector('input[name=job]:checked'); return j ? j.value : ''; }
+  form.addEventListener('change', function (e) {
+    if (!whenf || e.target.name !== 'job') return;
+    var rep = REPAIR.indexOf(jobVal()) >= 0;
+    whenf.hidden = !rep;
+    if (!rep) form.querySelectorAll('input[name=when]').forEach(function (r) { r.checked = false; });
+  });
+  function sayBox(text, payHref) {
+    msg.textContent = text;
+    if (payHref) {
+      var a = document.createElement('a');
+      a.className = 'btn btn-orange paynow'; a.href = payHref; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Pay \u00a3110 now';
+      msg.appendChild(document.createElement('br')); msg.appendChild(a);
+    }
+    msg.className = 'msg show ok';
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var missing = [];
@@ -200,6 +233,7 @@
       var el = document.getElementById(id);
       if (!el.value.trim()) missing.push(el.previousElementSibling.textContent.replace(' *', '').toLowerCase());
     });
+    if (whenf && !whenf.hidden && !form.querySelector('input[name=when]:checked')) missing.push('when you need us');
     if (missing.length) {
       say('Please add ' + missing.join(', ') + '.', false);
       return;
@@ -231,6 +265,9 @@
     var who = (data.get('name') || '').toString().trim();
     if (who) data.set('from_name', who + ' (website)');
     data.set('came_from', cameFrom);
+    var job = jobVal(), whenEl = form.querySelector('input[name=when]:checked'), when = whenEl ? whenEl.value : '';
+    var inside = inArea(pc), email = (data.get('email') || '').toString().trim();
+    data.set('area', inside ? 'Inside coverage' : 'OUTSIDE coverage area');
     fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
@@ -242,7 +279,19 @@
           fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data }).catch(function () {});
         }
         form.reset();
-        say('Thanks, we have your details and will be in touch soon.', true);
+        if (whenf) whenf.hidden = true;
+        if (!inside) {
+          sayBox('Thanks, we have your details. Your postcode is outside our usual coverage area, so please call us on 0800 059 9951 and we will see if we can help.');
+        } else if (REPAIR.indexOf(job) >= 0 && when.indexOf('Today') === 0) {
+          sayBox('Thanks, we have your details. Need an engineer today? Pay the \u00a3110 first-hour call-out & diagnostics fee to book. As soon as your payment comes through, we will call you straight back to confirm your engineer\u2019s arrival time. If we cannot get to you today, we will contact you and arrange the next soonest appointment.',
+            PAY_URL + (email ? '?prefilled_email=' + encodeURIComponent(email) : ''));
+        } else if (REPAIR.indexOf(job) >= 0) {
+          sayBox('Thanks, we have your details. We will call you back to arrange a day that suits you.');
+        } else if (INSTALL.indexOf(job) >= 0) {
+          sayBox('Thanks, we have your details. We will call you to book your free site survey.');
+        } else {
+          say('Thanks, we have your details and will be in touch soon.', true);
+        }
         if (window.fbq) window.fbq('track', 'Lead');
         if (window.ttq) window.ttq.track('SubmitForm');
         if (window.gtag) { window.gtag('event', 'generate_lead'); if (window.BG_LEAD_SEND_TO) window.gtag('event', 'conversion', { send_to: window.BG_LEAD_SEND_TO, value: 1.0, currency: 'GBP' }); }
