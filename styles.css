@@ -134,7 +134,7 @@
   .msg.show{display:block}
   .msg.ok{background:#E8F7EE;color:#14532D}
   .msg.err{background:#FDECEC;color:#7F1D1D}
-  .msg .paynow{display:inline-block;margin-top:12px;color:#14182B;text-decoration:none}
+  .msg .paynow{display:flex;justify-content:center;align-items:center;text-align:center;width:100%;box-sizing:border-box;margin-top:14px;color:#14182B;text-decoration:none}
 
   footer{background:var(--navy);color:#DCE1F5;padding:34px 0 110px;font-size:14px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
