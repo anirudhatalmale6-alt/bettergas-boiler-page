@@ -1,0 +1,126 @@
+<div class="bettergas-hiu-areas">
+
+  <article>
+    <h3>Islington</h3>
+    <p>HIU servicing, diagnostics and repairs.</p>
+  </article>
+
+  <article>
+    <h3>Camden</h3>
+    <p>HIU support for apartments and managed properties.</p>
+  </article>
+
+  <article>
+    <h3>Hackney</h3>
+    <p>HIU fault finding, servicing and replacement.</p>
+  </article>
+
+  <article>
+    <h3>Haringey</h3>
+    <p>Heating and hot water HIU support.</p>
+  </article>
+
+  <article>
+    <h3>Westminster</h3>
+    <p>Professional Heat Interface Unit services.</p>
+  </article>
+
+  <article>
+    <h3>City of London</h3>
+    <p>HIU maintenance for managed developments.</p>
+  </article>
+
+  <article>
+    <h3>Tower Hamlets</h3>
+    <p>HIU repairs and technical diagnostics.</p>
+  </article>
+
+  <article>
+    <h3>Barnet</h3>
+    <p>HIU services across North London.</p>
+  </article>
+
+</div>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:transparent;
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-hiu-areas{
+  width:100%;
+  max-width:1180px;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+
+  border-top:1px solid #DCE3EC;
+  border-left:1px solid #DCE3EC;
+}
+
+.bettergas-hiu-areas article{
+  min-height:142px;
+
+  padding:25px 28px;
+
+  border-right:1px solid #DCE3EC;
+  border-bottom:1px solid #DCE3EC;
+
+  transition:.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) { .bettergas-hiu-areas article:hover {
+  background:#1D2756;
+  transform:translateY(-2px);
+} }
+
+.bettergas-hiu-areas h3{
+  margin:0 0 8px;
+
+  color:#041B3E;
+
+  font-size:17px;
+
+  transition:.25s ease;
+}
+
+.bettergas-hiu-areas p{
+  margin:0;
+
+  color:#708097;
+
+  font-size:10.5px;
+  line-height:1.6;
+
+  transition:.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) { .bettergas-hiu-areas article:hover h3 {
+  color:#fff;
+} }
+
+@media (hover: hover) and (pointer: fine) { .bettergas-hiu-areas article:hover p {
+  color:rgba(255,255,255,.72);
+} }
+
+@media(max-width:900px){
+  .bettergas-hiu-areas{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px){
+  .bettergas-hiu-areas{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-hiu-areas article{
+    min-height:110px;
+  }
+}
+</style>
