@@ -204,6 +204,18 @@
       say('Please add ' + missing.join(', ') + '.', false);
       return;
     }
+    // 29 Nov: first TikTok lead was junk (phone 2012345678, postcode SW1A 1AA, qq.com email).
+    // Real customers have a UK number, so ask for one before anything is sent.
+    var ph = document.getElementById('phone').value.replace(/[\s().\-]/g, '');
+    if (!/^(?:\+?44|0)\d{9,10}$/.test(ph)) {
+      say('Please enter a UK phone number, e.g. 07123 456789 or 020 1234 5678.', false);
+      return;
+    }
+    var pc = document.getElementById('postcode').value.trim();
+    if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(pc)) {
+      say('Please enter a full UK postcode, e.g. N19 3AS.', false);
+      return;
+    }
     // no inbox connected yet: say so, never pretend it went
     var endpoint = form.getAttribute('data-endpoint');
     if (!endpoint) {
