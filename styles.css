@@ -179,6 +179,10 @@
   .brandbar img{max-height:40px;max-width:100%;width:auto;object-fit:contain}
   .trust .stars .g{width:20px;height:20px;vertical-align:-3px;margin-right:6px;display:inline-block}
   @media (max-width:900px){.brandbar ul{grid-template-columns:repeat(3,1fr)}}
+  /* 1 Dec: heat pump page has 9 brands -> rows of 5+4 centred on desktop, 3x3 on phones */
+  .brandbar.hp ul{display:flex;flex-wrap:wrap;justify-content:center}
+  .brandbar.hp li{flex:0 0 calc((100% - 56px)/5)}
+  @media (max-width:900px){.brandbar.hp li{flex-basis:calc((100% - 28px)/3)}}
   @media (max-width:560px){.brandbar li{height:64px;padding:10px}.brandbar img{max-height:32px}}
 
   /* accreditations & review platforms */
