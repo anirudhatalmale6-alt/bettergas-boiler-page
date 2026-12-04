@@ -130,42 +130,8 @@
     show(0); start();
   }
 
-  // install photos: arrows scroll one photo at a time, and switch off at the ends
-  var gal = document.querySelector('.gallery');
-  if (gal) {
-    var btns = document.querySelectorAll('.gal-btn');
-    var step = function () { var li = gal.querySelector('li'); return li ? li.getBoundingClientRect().width + 16 : 300; };
-    var sync = function () {
-      var max = gal.scrollWidth - gal.clientWidth - 2;
-      btns.forEach(function (b) {
-        b.disabled = b.getAttribute('data-dir') === '-1' ? gal.scrollLeft <= 2 : gal.scrollLeft >= max;
-      });
-    };
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        gal.scrollBy({ left: step() * Number(b.getAttribute('data-dir')), behavior: 'smooth' });
-      });
-    });
-    gal.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-    // 15 Nov: "put on auto cycle scroll" - move one photo to the right every
-    // 3.5 s, go back to the start at the end, and stop while someone is
-    // touching / hovering / using the arrows (resume a few seconds later).
-    var reduceG = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var hold = 0;
-    var holdOn = function () { hold = Date.now() + 6000; };
-    ['mouseenter', 'touchstart', 'focusin', 'wheel'].forEach(function (ev) { gal.addEventListener(ev, holdOn, { passive: true }); });
-    btns.forEach(function (b) { b.addEventListener('click', holdOn); });
-    if (!reduceG) setInterval(function () {
-      if (Date.now() < hold || document.hidden) return;
-      var r = gal.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight) return;   // only when on screen
-      var max = gal.scrollWidth - gal.clientWidth - 2;
-      if (gal.scrollLeft >= max) gal.scrollTo({ left: 0, behavior: 'smooth' });
-      else gal.scrollBy({ left: step(), behavior: 'smooth' });
-    }, 3500);
-  }
+  // 4 Dec: removed the old 15 Nov step-autoplay block that still ran on top of the smooth roll above;
+  // on iPhone its smooth scrollBy dragged the whole page down to the gallery.
 
   // WhatsApp taps are counted as "Contact", never as a lead
   document.querySelectorAll('[data-wa]').forEach(function (a) {
