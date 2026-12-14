@@ -5,10 +5,10 @@ h1{margin:0;font-size:24px}main{max-width:760px;margin:0 auto;padding:16px}secti
 h2{font-size:20px;color:#1D2756;margin:0 0 12px}ol{font-size:17px;line-height:1.7;padding-left:22px}b{color:#1D2756}
 button{display:block;width:100%;margin:12px 0;padding:18px;font-size:19px;font-weight:700;background:#FFAB01;color:#1D2756;border:0;cursor:pointer}
 textarea{width:100%;height:220px;font-size:12px;font-family:monospace;box-sizing:border-box}</style></head><body>
-<header><h1>Better Gas &ndash; site code v3 (Poppins titles = new logo font + navy)</h1></header><main>
+<header><h1>Better Gas &ndash; site code v4 (Poppins titles + new navy #0B1F3A + new orange #FF8A00)</h1></header><main>
 <section><h2>What this does (version 3, 13 Dec)</h2><ol><li>All <b>titles/headings</b> in <b>Poppins</b> (the font of your new logo) on phone, tablet and computer.</li><li>All normal text in <b>Manrope</b>.</li><li>Any leftover old bright blue text becomes your new official navy <b>#0B1F3A</b>.</li></ol></section>
 <section><h2>1. Copy the code</h2><button onclick="cp(this)">Copy code</button>
-<textarea id="code" readonly>&lt;!-- Better Gas: headings in Poppins (matches the new logo), text in Manrope, brand navy - every page and screen size --&gt;
+<textarea id="code" readonly>&lt;!-- Better Gas: headings in Poppins (new logo font), text in Manrope, old navy/orange -&gt; new #0B1F3A / #FF8A00 - every page and screen size --&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
 &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
@@ -24,16 +24,28 @@ html body:not(#bg-a):not(#bg-b):not(#bg-c) :is(h1, h2) { line-height: 0.98 !impo
 &lt;/style&gt;
 &lt;script&gt;
 (function () {
-  var OLD = [&#x27;rgb(0, 66, 169)&#x27;, &#x27;rgb(14, 86, 185)&#x27;];   /* old blue #0042A9 / #0E56B9 */
-  var NAVY = &#x27;#0B1F3A&#x27;;                                 /* Better Gas official navy (new logo, 13 Dec) */
+  /* old colour (exact computed value) -&gt; new Better Gas colour (14 Dec: new logo theme) */
+  var MAP = {
+    &#x27;rgb(0, 66, 169)&#x27;:   &#x27;#0B1F3A&#x27;,   /* very old blue        -&gt; navy   */
+    &#x27;rgb(14, 86, 185)&#x27;:  &#x27;#0B1F3A&#x27;,
+    &#x27;rgb(29, 39, 86)&#x27;:   &#x27;#0B1F3A&#x27;,   /* old navy #1D2756     -&gt; new navy #0B1F3A */
+    &#x27;rgb(255, 171, 1)&#x27;:  &#x27;#FF8A00&#x27;    /* old orange #FFAB01   -&gt; new orange #FF8A00 */
+  };
+  var PROPS = [[&#x27;color&#x27;, &#x27;color&#x27;], [&#x27;backgroundColor&#x27;, &#x27;background-color&#x27;], [&#x27;borderTopColor&#x27;, &#x27;border-top-color&#x27;],
+               [&#x27;borderRightColor&#x27;, &#x27;border-right-color&#x27;], [&#x27;borderBottomColor&#x27;, &#x27;border-bottom-color&#x27;],
+               [&#x27;borderLeftColor&#x27;, &#x27;border-left-color&#x27;], [&#x27;fill&#x27;, &#x27;fill&#x27;], [&#x27;stroke&#x27;, &#x27;stroke&#x27;]];
   var TITLE = &#x27;Poppins, &quot;Poppins&quot;, sans-serif&#x27;;
   function fix() {
-    var els = document.querySelectorAll(&#x27;h1,h2,h3,h4,h5,h6,p,span,a,li&#x27;);
+    var els = document.body ? document.body.querySelectorAll(&#x27;*&#x27;) : [];
     for (var i = 0; i &lt; els.length; i++) {
-      var cs = getComputedStyle(els[i]);
-      if (OLD.indexOf(cs.color) &gt; -1) els[i].style.setProperty(&#x27;color&#x27;, NAVY, &#x27;important&#x27;);
+      var el = els[i], cs = getComputedStyle(el);
+      for (var j = 0; j &lt; PROPS.length; j++) {
+        var nv = MAP[cs[PROPS[j][0]]];
+        if (nv) el.style.setProperty(PROPS[j][1], nv, &#x27;important&#x27;);
+      }
       /* big text that Wix builds as a paragraph is a title too */
-      if (parseFloat(cs.fontSize) &gt;= 26 &amp;&amp; !els[i].closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;)) els[i].style.setProperty(&#x27;font-family&#x27;, TITLE, &#x27;important&#x27;);
+      if (/^(P|SPAN|A|LI)$/.test(el.tagName) &amp;&amp; parseFloat(cs.fontSize) &gt;= 26 &amp;&amp; !el.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;))
+        el.style.setProperty(&#x27;font-family&#x27;, TITLE, &#x27;important&#x27;);
     }
   }
   function run() { fix(); setTimeout(fix, 800); setTimeout(fix, 2500); }
