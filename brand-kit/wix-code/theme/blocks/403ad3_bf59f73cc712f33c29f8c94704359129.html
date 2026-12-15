@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-cover-hero{
+  width:100%;
+  max-width:840px;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  background:#0B1F3A;
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.bettergas-cover-hero-item{
+  min-height:96px;
+  padding:23px 22px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  border-right:1px solid rgba(255,255,255,.14);
+}
+
+.bettergas-cover-hero-item:last-child{
+  border-right:none;
+}
+
+.bettergas-cover-hero-item h3{
+  margin:0 0 8px;
+
+  color:#FF8A00;
+
+  font-size:18px;
+  font-weight:800;
+}
+
+.bettergas-cover-hero-item p{
+  margin:0;
+
+  color:rgba(255,255,255,.6);
+
+  font-size:9px;
+  font-weight:700;
+
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+@media(max-width:650px){
+
+  .bettergas-cover-hero{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-cover-hero-item{
+    min-height:76px;
+
+    padding:17px 20px;
+
+    border-right:none;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+
+  .bettergas-cover-hero-item:last-child{
+    border-bottom:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-cover-hero">
+
+  <div class="bettergas-cover-hero-item">
+    <h3>Maintain</h3>
+    <p>Annual Boiler Servicing</p>
+  </div>
+
+  <div class="bettergas-cover-hero-item">
+    <h3>Protect</h3>
+    <p>Heating &amp; Property Systems</p>
+  </div>
+
+  <div class="bettergas-cover-hero-item">
+    <h3>Choose</h3>
+    <p>3 Monthly Cover Options</p>
+  </div>
+
+</div>
+
+</body>
+</html>

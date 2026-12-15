@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-boiler-strip{
+  width:100%;
+  max-width:840px;
+  margin:0 auto;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  background:#0B1F3A;
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.bettergas-boiler-item{
+  min-height:96px;
+  padding:24px 22px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  border-right:1px solid rgba(255,255,255,0.14);
+}
+
+.bettergas-boiler-item:last-child{
+  border-right:none;
+}
+
+.bettergas-boiler-item h3{
+  margin:0 0 8px;
+
+  color:#FF8A00;
+
+  font-size:18px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.bettergas-boiler-item p{
+  margin:0;
+
+  color:rgba(255,255,255,0.58);
+
+  font-size:10px;
+  font-weight:700;
+  line-height:1.2;
+
+  letter-spacing:0.03em;
+  text-transform:uppercase;
+}
+
+
+/* ==========================
+   ORIGINAL MOBILE LAYOUT
+========================== */
+
+@media(max-width:650px){
+
+  .bettergas-boiler-strip{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-boiler-item{
+    min-height:78px;
+    padding:18px 20px;
+
+    border-right:none;
+    border-bottom:1px solid rgba(255,255,255,0.14);
+  }
+
+  .bettergas-boiler-item:last-child{
+    border-bottom:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-boiler-strip">
+
+  <div class="bettergas-boiler-item">
+    <h3>Install</h3>
+    <p>New Boilers</p>
+  </div>
+
+  <div class="bettergas-boiler-item">
+    <h3>Service</h3>
+    <p>Routine Maintenance</p>
+  </div>
+
+  <div class="bettergas-boiler-item">
+    <h3>Repair</h3>
+    <p>Faults &amp; Breakdowns</p>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<div class="bettergas-ufh-hero">
+
+  <div class="bettergas-ufh-hero-item">
+    <h3>Install</h3>
+    <p>New Underfloor Heating Systems</p>
+  </div>
+
+  <div class="bettergas-ufh-hero-item">
+    <h3>Service</h3>
+    <p>Maintenance &amp; System Balancing</p>
+  </div>
+
+  <div class="bettergas-ufh-hero-item">
+    <h3>Repair</h3>
+    <p>Faults, Manifolds &amp; Controls</p>
+  </div>
+
+</div>
+
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:transparent;
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-ufh-hero{
+  width:100%;
+  max-width:840px;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  background:#0B1F3A;
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.bettergas-ufh-hero-item{
+  min-height:96px;
+
+  padding:23px 22px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  border-right:1px solid rgba(255,255,255,.14);
+}
+
+.bettergas-ufh-hero-item:last-child{
+  border-right:none;
+}
+
+.bettergas-ufh-hero-item h3{
+  margin:0 0 8px;
+
+  color:#FF8A00;
+
+  font-size:18px;
+  font-weight:800;
+}
+
+.bettergas-ufh-hero-item p{
+  margin:0;
+
+  color:rgba(255,255,255,.6);
+
+  font-size:9px;
+  font-weight:700;
+
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+@media(max-width:650px){
+
+  .bettergas-ufh-hero{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-ufh-hero-item{
+    min-height:76px;
+
+    padding:17px 20px;
+
+    border-right:none;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+
+  .bettergas-ufh-hero-item:last-child{
+    border-bottom:none;
+  }
+}
+</style>

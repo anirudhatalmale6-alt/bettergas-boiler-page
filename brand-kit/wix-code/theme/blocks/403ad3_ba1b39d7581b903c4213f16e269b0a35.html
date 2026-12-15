@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-cover-process{
+  width:100%;
+  max-width:1180px;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  border-top:1px solid rgba(255,255,255,.15);
+
+  position:relative;
+}
+
+.bettergas-cover-process::before{
+  content:"";
+
+  position:absolute;
+
+  left:0;
+  top:-1px;
+
+  width:33.333%;
+  height:2px;
+
+  background:#FF8A00;
+}
+
+.bettergas-cover-process article{
+  min-height:245px;
+
+  padding:34px 28px;
+
+  border-right:1px solid rgba(255,255,255,.13);
+}
+
+.bettergas-cover-process article:last-child{
+  border-right:0;
+}
+
+.bettergas-cover-process article > span{
+  color:#FF8A00;
+
+  font-size:9px;
+  font-weight:800;
+}
+
+.bettergas-cover-process article div{
+  margin-top:65px;
+}
+
+.bettergas-cover-process h3{
+  margin:0 0 10px;
+
+  color:#FFFFFF;
+
+  font-size:20px;
+  font-weight:800;
+}
+
+.bettergas-cover-process p{
+  margin:0;
+
+  color:rgba(255,255,255,.60);
+
+  font-size:10.5px;
+  line-height:1.7;
+}
+
+@media(max-width:700px){
+
+  .bettergas-cover-process{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-cover-process::before{
+    width:100%;
+  }
+
+  .bettergas-cover-process article{
+    min-height:160px;
+
+    border-right:0;
+    border-bottom:1px solid rgba(255,255,255,.13);
+  }
+
+  .bettergas-cover-process article div{
+    margin-top:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-cover-process">
+
+  <article>
+
+    <span>01</span>
+
+    <div>
+      <h3>Choose Your Plan</h3>
+
+      <p>
+        Compare Basic, Extra and Exclusive and select
+        the level of cover that suits your property.
+      </p>
+    </div>
+
+  </article>
+
+
+  <article>
+
+    <span>02</span>
+
+    <div>
+      <h3>Subscribe Securely</h3>
+
+      <p>
+        Complete your subscription securely through Stripe
+        using the payment options available at checkout.
+      </p>
+    </div>
+
+  </article>
+
+
+  <article>
+
+    <span>03</span>
+
+    <div>
+      <h3>Ongoing Property Support</h3>
+
+      <p>
+        Once active, your plan provides the level of ongoing
+        support included within your selected cover.
+      </p>
+    </div>
+
+  </article>
+
+</div>
+
+</body>
+</html>

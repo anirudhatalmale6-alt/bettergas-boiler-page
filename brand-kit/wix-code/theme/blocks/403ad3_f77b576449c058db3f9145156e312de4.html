@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-ufh-process{
+  width:100%;
+  max-width:1180px;
+
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+
+  position:relative;
+
+  border-top:1px solid rgba(255,255,255,.15);
+}
+
+.bettergas-ufh-process::before{
+  content:"";
+
+  position:absolute;
+
+  top:-1px;
+  left:0;
+
+  width:25%;
+  height:2px;
+
+  background:#FF8A00;
+}
+
+.bettergas-ufh-process article{
+  min-height:275px;
+
+  padding:38px 28px;
+
+  border-right:1px solid rgba(255,255,255,.13);
+}
+
+.bettergas-ufh-process article:last-child{
+  border-right:none;
+}
+
+.bettergas-ufh-process article > span{
+  color:#FF8A00;
+
+  font-size:9px;
+  font-weight:800;
+}
+
+.bettergas-ufh-process article div{
+  margin-top:76px;
+}
+
+.bettergas-ufh-process h3{
+  margin:0 0 10px;
+
+  color:#FFFFFF;
+
+  font-size:21px;
+  font-weight:800;
+
+  letter-spacing:-.03em;
+}
+
+.bettergas-ufh-process p{
+  margin:0;
+
+  color:rgba(255,255,255,.60);
+
+  font-size:11px;
+  line-height:1.7;
+}
+
+@media(max-width:850px){
+
+  .bettergas-ufh-process{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .bettergas-ufh-process article{
+    min-height:220px;
+
+    border-bottom:1px solid rgba(255,255,255,.13);
+  }
+
+  .bettergas-ufh-process article div{
+    margin-top:48px;
+  }
+}
+
+@media(max-width:550px){
+
+  .bettergas-ufh-process{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-ufh-process::before{
+    width:100%;
+  }
+
+  .bettergas-ufh-process article{
+    min-height:170px;
+
+    padding:28px 22px;
+
+    border-right:none;
+  }
+
+  .bettergas-ufh-process article div{
+    margin-top:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-ufh-process">
+
+  <article>
+
+    <span>01</span>
+
+    <div>
+      <h3>Assess the System</h3>
+
+      <p>
+        We review the underfloor heating setup, controls
+        and symptoms to understand how it is performing.
+      </p>
+    </div>
+
+  </article>
+
+
+  <article>
+
+    <span>02</span>
+
+    <div>
+      <h3>Diagnose or Plan</h3>
+
+      <p>
+        We identify existing faults or establish the
+        requirements for a new installation or upgrade.
+      </p>
+    </div>
+
+  </article>
+
+
+  <article>
+
+    <span>03</span>
+
+    <div>
+      <h3>Complete the Work</h3>
+
+      <p>
+        The agreed installation, servicing or repair
+        is completed around the wider heating system.
+      </p>
+    </div>
+
+  </article>
+
+
+  <article>
+
+    <span>04</span>
+
+    <div>
+      <h3>Test &amp; Balance</h3>
+
+      <p>
+        Zones, controls and system flow are checked
+        before the work is completed.
+      </p>
+    </div>
+
+  </article>
+
+</div>
+
+</body>
+</html>

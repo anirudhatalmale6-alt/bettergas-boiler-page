@@ -1,0 +1,120 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<div class="bettergas-hero-strip">
+
+  <div class="bettergas-hero-item">
+    <h3>Check</h3>
+    <p>Gas Safety &amp; Certification</p>
+  </div>
+
+  <div class="bettergas-hero-item">
+    <h3>Install</h3>
+    <p>Cookers, Fires &amp; Appliances</p>
+  </div>
+
+  <div class="bettergas-hero-item">
+    <h3>Repair</h3>
+    <p>Faults, Servicing &amp; Gas Repairs</p>
+  </div>
+
+</div>
+
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+
+  .bettergas-hero-strip {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    background: #0B1F3A;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .bettergas-hero-item {
+    min-height: 96px;
+
+    padding: 23px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-right: 1px solid rgba(255,255,255,0.14);
+
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .bettergas-hero-item:last-child {
+    border-right: none;
+  }
+
+  .bettergas-hero-item:hover {
+    background: rgba(255,255,255,0.035);
+  }
+
+  .bettergas-hero-item h3 {
+    margin: 0 0 8px;
+
+    color: #FF8A00;
+
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+
+    letter-spacing: -0.025em;
+  }
+
+  .bettergas-hero-item p {
+    margin: 0;
+
+    color: rgba(255,255,255,0.60);
+
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 650px) {
+    .bettergas-hero-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-hero-item {
+      min-height: 78px;
+      padding: 18px 20px;
+
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .bettergas-hero-item:last-child {
+      border-bottom: none;
+    }
+
+    .bettergas-hero-item h3 {
+      font-size: 16px;
+    }
+
+    .bettergas-hero-item p {
+      font-size: 8.5px;
+    }
+  }
+</style>

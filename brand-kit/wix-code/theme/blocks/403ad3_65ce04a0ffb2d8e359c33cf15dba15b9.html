@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-why-list{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+
+  border-top:1px solid rgba(255,255,255,.16);
+}
+
+.bettergas-why-item{
+  display:grid;
+  grid-template-columns:46px 1fr;
+  gap:24px;
+
+  padding:24px 0;
+
+  border-bottom:1px solid rgba(255,255,255,.16);
+
+  transition:.25s ease;
+}
+
+.bettergas-why-item:hover{
+  padding-left:10px;
+  background:rgba(255,255,255,.03);
+}
+
+.bettergas-why-item > span{
+  padding-top:3px;
+
+  color:#FF8A00;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.bettergas-why-item h3{
+  margin:0 0 8px;
+
+  color:#fff;
+
+  font-size:18px;
+  font-weight:800;
+}
+
+.bettergas-why-item p{
+  margin:0;
+
+  color:rgba(255,255,255,.60);
+
+  font-size:11px;
+  line-height:1.7;
+}
+
+@media(max-width:600px){
+
+  .bettergas-why-item{
+    grid-template-columns:30px 1fr;
+    gap:14px;
+  }
+
+  .bettergas-why-item h3{
+    font-size:16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-why-list">
+
+  <div class="bettergas-why-item">
+
+    <span>01</span>
+
+    <div>
+      <h3>Heating System Knowledge</h3>
+
+      <p>
+        We consider radiators, pipework, cylinders, controls and heating
+        performance alongside the heat pump itself.
+      </p>
+    </div>
+
+  </div>
+
+
+  <div class="bettergas-why-item">
+
+    <span>02</span>
+
+    <div>
+      <h3>Installation to Aftercare</h3>
+
+      <p>
+        Professional support from new installations and replacements
+        through to servicing, diagnostics and repairs.
+      </p>
+    </div>
+
+  </div>
+
+
+  <div class="bettergas-why-item">
+
+    <span>03</span>
+
+    <div>
+      <h3>Practical System Advice</h3>
+
+      <p>
+        We assess how the property and heating system actually operate
+        before recommending repairs, upgrades or replacement.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

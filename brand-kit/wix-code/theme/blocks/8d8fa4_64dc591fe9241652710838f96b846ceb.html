@@ -1,0 +1,114 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<div class="bettergas-mini-stats">
+
+  <div class="bettergas-mini-stat">
+    <strong>8 Years</strong>
+    <span>Industry Experience</span>
+  </div>
+
+  <div class="bettergas-mini-stat">
+    <strong>Kensington &amp; Chelsea</strong>
+    <span>London Based</span>
+  </div>
+
+  <div class="bettergas-mini-stat">
+    <strong>Domestic + Commercial</strong>
+    <span>Engineering Expertise</span>
+  </div>
+
+</div>
+
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+
+  .bettergas-mini-stats {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    background: transparent;
+  }
+
+  .bettergas-mini-stat {
+    min-height: 86px;
+
+    padding: 18px 26px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-right: 1px solid rgba(255,255,255,0.14);
+  }
+
+  .bettergas-mini-stat:last-child {
+    border-right: none;
+  }
+
+  .bettergas-mini-stat strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #FFFFFF;
+
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+
+    letter-spacing: -0.025em;
+  }
+
+  .bettergas-mini-stat span {
+    color: rgba(255,255,255,0.52);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 650px) {
+    .bettergas-mini-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-mini-stat {
+      min-height: 68px;
+
+      padding: 14px 18px;
+
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .bettergas-mini-stat:last-child {
+      border-bottom: none;
+    }
+
+    .bettergas-mini-stat strong {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .bettergas-mini-stat span {
+      font-size: 7.5px;
+    }
+  }
+</style>

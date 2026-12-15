@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    background: transparent;
+    font-family: "Manrope", Arial, sans-serif;
+
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+
+    overscroll-behavior: none !important;
+    overscroll-behavior-x: none !important;
+    overscroll-behavior-y: none !important;
+
+    -webkit-overflow-scrolling: auto !important;
+
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .bettergas-emergency-cards {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    background: transparent;
+
+    border-top: 1px solid rgba(255,255,255,0.18);
+    border-left: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .bettergas-emergency-card {
+    min-height: 280px;
+
+    padding: 46px 36px 34px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background: transparent;
+
+    border-right: 1px solid rgba(255,255,255,0.18);
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .bettergas-emergency-card:hover {
+    background: rgba(255,255,255,0.035);
+  }
+
+  .bettergas-card-label {
+    color: #FF8A00;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .bettergas-card-content {
+    margin-top: 70px;
+  }
+
+  .bettergas-card-title {
+    margin: 0 0 14px;
+
+    color: #FFFFFF;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    letter-spacing: -0.035em;
+  }
+
+  .bettergas-card-text {
+    margin: 0;
+
+    max-width: 430px;
+
+    color: rgba(255,255,255,0.60);
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+
+    .bettergas-emergency-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-emergency-card {
+      min-height: 210px;
+      padding: 30px 26px;
+    }
+
+    .bettergas-card-content {
+      margin-top: 38px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-emergency-cards">
+
+  <article class="bettergas-emergency-card">
+
+    <div class="bettergas-card-label">
+      Plumbing
+    </div>
+
+    <div class="bettergas-card-content">
+      <h3 class="bettergas-card-title">
+        Emergency Plumber
+      </h3>
+
+      <p class="bettergas-card-text">
+        Fast help for burst pipes, water leaks and urgent plumbing problems.
+      </p>
+    </div>
+
+  </article>
+
+
+  <article class="bettergas-emergency-card">
+
+    <div class="bettergas-card-label">
+      Boilers
+    </div>
+
+    <div class="bettergas-card-content">
+      <h3 class="bettergas-card-title">
+        Emergency Boiler Repair
+      </h3>
+
+      <p class="bettergas-card-text">
+        Fault finding and repairs when your heating or hot water suddenly stops working.
+      </p>
+    </div>
+
+  </article>
+
+
+  <article class="bettergas-emergency-card">
+
+    <div class="bettergas-card-label">
+      Specialist Heating
+    </div>
+
+    <div class="bettergas-card-content">
+      <h3 class="bettergas-card-title">
+        Emergency Heating &amp; HIU Repairs
+      </h3>
+
+      <p class="bettergas-card-text">
+        Professional support for central heating, HIU and hot water faults.
+      </p>
+    </div>
+
+  </article>
+
+</div>
+
+</body>
+</html>

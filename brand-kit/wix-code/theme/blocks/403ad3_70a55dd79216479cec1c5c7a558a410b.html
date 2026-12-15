@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+*{
+  box-sizing:border-box;
+}
+
+/* REMOVE INTERNAL / INVISIBLE EMBED SCROLL ONLY */
+html,
+body{
+  margin:0;
+  padding:0;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  background:transparent;
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-hero-strip{
+  width:100%;
+  max-width:840px;
+  margin:0 auto;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  background:#0B1F3A;
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.bettergas-hero-item{
+  min-height:96px;
+  padding:23px 22px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  border-right:1px solid rgba(255,255,255,.14);
+
+  transition:.25s ease;
+}
+
+.bettergas-hero-item:last-child{
+  border-right:none;
+}
+
+.bettergas-hero-item:hover{
+  background:rgba(255,255,255,.035);
+}
+
+.bettergas-hero-item h3{
+  margin:0 0 8px;
+
+  color:#FF8A00;
+
+  font-size:18px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.bettergas-hero-item p{
+  margin:0;
+
+  color:rgba(255,255,255,.60);
+
+  font-size:9px;
+  font-weight:700;
+  line-height:1.35;
+
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+
+@media(max-width:650px){
+
+  .bettergas-hero-strip{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-hero-item{
+    min-height:78px;
+    padding:18px 20px;
+
+    border-right:none;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+
+  .bettergas-hero-item:last-child{
+    border-bottom:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-hero-strip">
+
+  <div class="bettergas-hero-item">
+    <h3>Heat</h3>
+    <p>Central Heating Systems</p>
+  </div>
+
+  <div class="bettergas-hero-item">
+    <h3>Improve</h3>
+    <p>Radiators, Flow &amp; Controls</p>
+  </div>
+
+  <div class="bettergas-hero-item">
+    <h3>Maintain</h3>
+    <p>Repairs, Flushing &amp; Cylinders</p>
+  </div>
+
+</div>
+
+</body>
+</html>

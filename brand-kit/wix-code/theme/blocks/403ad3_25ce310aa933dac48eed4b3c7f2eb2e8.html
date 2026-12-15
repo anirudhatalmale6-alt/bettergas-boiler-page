@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Poppins",Arial,sans-serif !important;}
+
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow-x: hidden;
+  }
+
+
+  /* ==========================================
+     BETTER GAS — DYNAMIC WORK CAROUSEL
+  ========================================== */
+
+  .bettergas-carousel {
+    width: 100%;
+    overflow: hidden;
+
+    background: transparent;
+
+    padding: 32px 0 42px;
+
+    position: relative;
+  }
+
+
+  /* subtle fade at both edges */
+  .bettergas-carousel::before,
+  .bettergas-carousel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    width: 70px;
+
+    z-index: 5;
+
+    pointer-events: none;
+  }
+
+  .bettergas-carousel::before {
+    left: 0;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(255,255,255,0.95),
+        rgba(255,255,255,0)
+      );
+  }
+
+  .bettergas-carousel::after {
+    right: 0;
+
+    background:
+      linear-gradient(
+        270deg,
+        rgba(255,255,255,0.95),
+        rgba(255,255,255,0)
+      );
+  }
+
+
+  /* ==========================================
+     MOVING TRACK
+  ========================================== */
+
+  .bettergas-track {
+    display: flex;
+
+    width: max-content;
+
+    animation:
+      bettergas-scroll 38s linear infinite;
+
+    will-change: transform;
+  }
+
+
+  .bettergas-set {
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    padding-right: 22px;
+
+    flex-shrink: 0;
+  }
+
+
+  @keyframes bettergas-scroll {
+
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+
+  }
+
+
+  /* ==========================================
+     IMAGE HOLDER
+  ========================================== */
+
+  .work-item {
+    position: relative;
+
+    width: 255px;
+    height: 305px;
+
+    flex-shrink: 0;
+
+    transition:
+      transform 0.35s ease,
+      filter 0.35s ease;
+  }
+
+
+  .work-item img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    box-shadow:
+      0 15px 38px rgba(5, 26, 58, 0.13);
+
+    transition:
+      transform 0.45s ease,
+      box-shadow 0.45s ease;
+  }
+
+
+  /* ==========================================
+     DIFFERENT POSITIONS / ANGLES
+  ========================================== */
+
+  .item-1 {
+    transform:
+      translateY(8px)
+      rotate(-1.7deg);
+  }
+
+
+  .item-2 {
+    width: 230px;
+    height: 285px;
+
+    transform:
+      translateY(-20px)
+      rotate(1.4deg);
+  }
+
+
+  .item-3 {
+    width: 270px;
+    height: 315px;
+
+    transform:
+      translateY(18px)
+      rotate(0.7deg);
+  }
+
+
+  .item-4 {
+    width: 240px;
+    height: 295px;
+
+    transform:
+      translateY(-9px)
+      rotate(-2deg);
+  }
+
+
+  .item-5 {
+    width: 265px;
+    height: 320px;
+
+    transform:
+      translateY(12px)
+      rotate(1.5deg);
+  }
+
+
+  .item-6 {
+    width: 235px;
+    height: 285px;
+
+    transform:
+      translateY(-18px)
+      rotate(-0.8deg);
+  }
+
+
+  .item-7 {
+    width: 260px;
+    height: 310px;
+
+    transform:
+      translateY(15px)
+      rotate(1.2deg);
+  }
+
+
+  /* ==========================================
+     HOVER
+  ========================================== */
+
+  .work-item:hover {
+    z-index: 4;
+  }
+
+
+  .work-item:hover img {
+    transform: scale(1.035);
+
+    box-shadow:
+      0 24px 50px rgba(4, 32, 75, 0.20);
+  }
+
+
+  /* ==========================================
+     LITTLE BRAND DETAIL
+  ========================================== */
+
+  .work-item::after {
+    content: "";
+
+    position: absolute;
+
+    width: 38px;
+    height: 4px;
+
+    left: 16px;
+    bottom: -9px;
+
+    background: #FF8A00;
+
+    opacity: 0;
+
+    transition:
+      opacity 0.3s ease,
+      width 0.3s ease;
+  }
+
+
+  .work-item:hover::after {
+    opacity: 1;
+    width: 58px;
+  }
+
+
+  /* ==========================================
+     MOBILE ONLY
+  ========================================== */
+
+  @media (max-width: 700px) {
+
+    html,
+    body {
+      width: 100% !important;
+      max-width: 100% !important;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+      overscroll-behavior-x: none !important;
+      overscroll-behavior-y: none !important;
+
+      -webkit-overflow-scrolling: auto !important;
+
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+
+    .bettergas-carousel {
+      width: 100%;
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 6px 0 8px;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+
+      position: relative;
+    }
+
+
+    .bettergas-carousel::before,
+    .bettergas-carousel::after {
+      width: 18px;
+    }
+
+
+    .bettergas-track {
+      width: max-content;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      align-items: center;
+
+      margin: 0;
+      padding: 0;
+
+      animation-duration: 30s;
+
+      overflow: visible !important;
+    }
+
+
+    .bettergas-set {
+      height: auto !important;
+      min-height: 0 !important;
+
+      align-items: center;
+
+      gap: 10px;
+
+      padding-right: 10px;
+
+      margin: 0;
+
+      flex-shrink: 0;
+    }
+
+
+    /* Default mobile image */
+    .work-item {
+      width: 175px;
+      height: 215px;
+
+      min-height: 0 !important;
+
+      margin: 0;
+
+      flex-shrink: 0;
+    }
+
+
+    .work-item img {
+      width: 100%;
+      height: 100%;
+
+      margin: 0;
+
+      display: block;
+
+      object-fit: cover;
+    }
+
+
+    /* Much smaller vertical movement so the
+       iframe doesn't need unnecessary height */
+
+    .item-1 {
+      width: 175px;
+      height: 215px;
+
+      transform:
+        translateY(2px)
+        rotate(-1.3deg);
+    }
+
+
+    .item-2 {
+      width: 165px;
+      height: 205px;
+
+      transform:
+        translateY(-3px)
+        rotate(1.1deg);
+    }
+
+
+    .item-3 {
+      width: 180px;
+      height: 220px;
+
+      transform:
+        translateY(3px)
+        rotate(.5deg);
+    }
+
+
+    .item-4 {
+      width: 168px;
+      height: 208px;
+
+      transform:
+        translateY(-2px)
+        rotate(-1.4deg);
+    }
+
+
+    .item-5 {
+      width: 178px;
+      height: 218px;
+
+      transform:
+        translateY(3px)
+        rotate(1.1deg);
+    }
+
+
+    .item-6 {
+      width: 165px;
+      height: 205px;
+
+      transform:
+        translateY(-3px)
+        rotate(-.6deg);
+    }
+
+
+    .item-7 {
+      width: 176px;
+      height: 216px;
+
+      transform:
+        translateY(2px)
+        rotate(.8deg);
+    }
+
+
+    /* No hover spacing/detail on touch devices */
+    .work-item::after {
+      display: none;
+    }
+
+
+    .work-item:hover {
+      z-index: auto;
+    }
+
+
+    .work-item:hover img {
+      transform: none;
+
+      box-shadow:
+        0 12px 28px rgba(5, 26, 58, 0.12);
+    }
+
+  }
+
+
+  /* accessibility */
+  @media (prefers-reduced-motion: reduce) {
+
+    .bettergas-track {
+      animation-play-state: paused;
+    }
+
+  }
+
+</style>
+</head>
+
+<body>
+
+
+<section class="bettergas-carousel">
+
+
+  <div class="bettergas-track" id="bettergasTrack">
+
+
+    <!-- ======================================
+         ORIGINAL IMAGE SET
+    ======================================= -->
+
+    <div class="bettergas-set" id="bettergasSet">
+
+
+      <div class="work-item item-1">
+
+        <img
+          src="https://static.wixstatic.com/media/403ad3_c9f4311735a64c108220c12982d4a6c5~mv2.jpg"
+          alt="Better Gas plumbing and heating project"
+        >
+
+      </div>
+
+
+
+      <div class="work-item item-2">
+
+        <img
+          src="https://static.wixstatic.com/media/403ad3_2e3192bbd62d45e7ae0cd36b96cda762~mv2.jpg"
+          alt="Better Gas plumbing installation"
+        >
+
+      </div>
+
+
+
+      <div class="work-item item-3">
+
+        <img
+          src="https://static.wixstatic.com/media/403ad3_7e9aadf1ad2b49c8ab9108bfda6def64~mv2.jpg"
+          alt="Better Gas heating project"
+        >
+
+      </div>
+
+
+
+      <div class="work-item item-4">
+
+        <img
+          src="https://static.wixstatic.com/media/403ad3_4da6853aad8f47f5b95a7316c415cf91~mv2.jpg"
+          alt="Better Gas mechanical services project"
+        >
+
+      </div>
+
+
+
+      <div class="work-item item-5">
+
+        <img
+          src="https://static.wixstatic.com/media/403ad3_aff1d3326c8b42e7810467e88f18df7b~mv2.jpg"
+          alt="Better Gas plumbing work"
+        >
+
+      </div>
+
+
+
+      <div class="work-item item-6">
+
+        <img
+          src="https://static.wixstatic.com/media/403ad3_f5c89bf43bec4f72b93a6ee4e6410d41~mv2.jpg"
+          alt="Better Gas heating installation"
+        >
+
+      </div>
+
+
+
+      <div class="work-item item-7">
+
+        <img
+          src="https://static.wixstatic.com/media/403ad3_569ae49360a64021a73022b0eb6d1c72~mv2.jpg"
+          alt="Better Gas recent project"
+        >
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</section>
+
+
+<script>
+
+  /*
+    Duplicate the entire image sequence once.
+    The two identical sets create a seamless infinite loop.
+  */
+
+  const track = document.getElementById("bettergasTrack");
+  const originalSet = document.getElementById("bettergasSet");
+
+  const clonedSet = originalSet.cloneNode(true);
+
+  clonedSet.removeAttribute("id");
+  clonedSet.setAttribute("aria-hidden", "true");
+
+  track.appendChild(clonedSet);
+
+</script>
+
+
+</body>
+</html>
