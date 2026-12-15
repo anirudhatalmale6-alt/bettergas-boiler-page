@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Better Gas: Vaillant Registered Installer banner + boiler brands we install (boiler installation page) */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  .bgb { font-family: "Manrope", Arial, sans-serif; color: #0B1F3A; max-width: 1180px; margin: 0 auto; }
+  .bgb-vail { display: flex; align-items: center; gap: 22px; background: #0B1F3A; padding: 22px 26px; border-left: 5px solid #FF8A00; }
+  .bgb-vail .logo { background: #FFFFFF; padding: 12px 16px; flex: none; }
+  .bgb-vail .logo img { height: 42px; width: auto; display: block; }
+  .bgb-vail .eye { display: block; font-family: "Poppins", Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #FF8A00; }
+  .bgb-vail h3 { margin: 4px 0 0; font-family: "Poppins", Arial, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #FFFFFF; }
+  .bgb-vail p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.78); }
+  .bgb-brands { background: #FFFFFF; border: 1px solid #DCE3EC; border-top: none; padding: 18px 22px 20px; }
+  .bgb-brands .t { font-family: "Poppins", Arial, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #4A5A70; margin: 0 0 14px; text-align: center; }
+  .bgb-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: center; }
+  .bgb-row span { height: 56px; display: flex; align-items: center; justify-content: center; border: 1px solid #EEF2F6; padding: 8px 10px; }
+  .bgb-row img { max-height: 34px; max-width: 100%; width: auto; }
+  @media (max-width: 640px) {
+    .bgb-vail { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 18px; }
+    .bgb-vail h3 { font-size: 19px; }
+    .bgb-vail p { font-size: 13px; }
+    .bgb-brands { padding: 14px 14px 16px; }
+    .bgb-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .bgb-row span { flex: 0 0 calc(33.333% - 6px); height: 48px; padding: 6px; }
+    .bgb-row img { max-height: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="bgb">
+  <div class="bgb-vail">
+    <div class="logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div>
+    <div>
+      <span class="eye">Vaillant Registered Installer</span>
+      <h3>Up to 7 years manufacturer guarantee on new Vaillant boilers</h3>
+      <p>We register your new boiler with Vaillant and Gas Safe for you, so your guarantee starts on day one.</p>
+    </div>
+  </div>
+  <div class="bgb-brands">
+    <p class="t">Boiler brands we install</p>
+    <div class="bgb-row">
+      <span><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></span>
+      <span><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></span>
+      <span><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></span>
+      <span><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></span>
+      <span><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

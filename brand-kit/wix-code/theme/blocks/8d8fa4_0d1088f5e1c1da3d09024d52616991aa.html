@@ -123,6 +123,16 @@
       font-size: 11px;
     }
   }
+
+  @media (max-width: 520px) {
+    .bettergas-stats { grid-template-columns: 1fr 1fr !important; }
+    .bettergas-stat { min-height: 0 !important; padding: 18px 14px 14px !important; border-bottom: 1px solid #E0E5EC !important; }
+    .bettergas-stat:nth-child(odd) { border-right: 1px solid #E0E5EC !important; }
+    .bettergas-stat:nth-child(3), .bettergas-stat:nth-child(4) { border-bottom: none !important; }
+    .bettergas-stat::before { left: 14px !important; width: 30px !important; }
+    .bettergas-stat-title { font-size: 17px !important; margin-bottom: 8px !important; }
+    .bettergas-stat-label { font-size: 9.5px !important; }
+  }
 </style>
 </head>
 
@@ -141,7 +151,7 @@
   </div>
 
   <div class="bettergas-stat">
-    <h3 class="bettergas-stat-title">Kensington & Chelsea,Islington   </h3>
+    <h3 class="bettergas-stat-title">Kensington &amp; Chelsea, Islington</h3>
     <p class="bettergas-stat-label">London Based</p>
   </div>
 
