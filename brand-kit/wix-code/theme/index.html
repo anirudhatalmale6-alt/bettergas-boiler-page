@@ -313,16 +313,6 @@ iframe{width:100%;border:1px solid #E3E6EF;margin:10px 0}textarea{width:100%;hei
       font-size: 11px;
     }
   }
-
-  @media (max-width: 520px) {
-    .bettergas-stats { grid-template-columns: 1fr 1fr !important; }
-    .bettergas-stat { min-height: 0 !important; padding: 18px 14px 14px !important; border-bottom: 1px solid #E0E5EC !important; }
-    .bettergas-stat:nth-child(odd) { border-right: 1px solid #E0E5EC !important; }
-    .bettergas-stat:nth-child(3), .bettergas-stat:nth-child(4) { border-bottom: none !important; }
-    .bettergas-stat::before { left: 14px !important; width: 30px !important; }
-    .bettergas-stat-title { font-size: 17px !important; margin-bottom: 8px !important; }
-    .bettergas-stat-label { font-size: 9.5px !important; }
-  }
 &lt;/style&gt;
 &lt;/head&gt;
 
@@ -341,7 +331,7 @@ iframe{width:100%;border:1px solid #E3E6EF;margin:10px 0}textarea{width:100%;hei
   &lt;/div&gt;
 
   &lt;div class=&quot;bettergas-stat&quot;&gt;
-    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Kensington &amp;amp; Chelsea, Islington&lt;/h3&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Kensington &amp; Chelsea,Islington   &lt;/h3&gt;
     &lt;p class=&quot;bettergas-stat-label&quot;&gt;London Based&lt;/p&gt;
   &lt;/div&gt;
 
@@ -3689,6 +3679,12 @@ track.appendChild(clonedSet);
       grid-template-columns: 1fr;
     }
   }
+
+  .bettergas-area-card::after { background: #FF8A00 !important; }
+  .bettergas-area-card:hover { background: #FFFFFF !important; transform: none !important; box-shadow: none !important; }
+  .bettergas-area-card:hover::after { background: #FF8A00 !important; transform: none !important; }
+  .bettergas-area-card:hover h3 { color: #0B1F3A !important; }
+  .bettergas-area-card:hover p { color: #718096 !important; }
 &lt;/style&gt;
 &lt;/head&gt;
 

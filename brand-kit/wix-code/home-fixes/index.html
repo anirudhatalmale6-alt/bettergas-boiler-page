@@ -3,15 +3,15 @@
 <style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#F5F6FA;color:#14182B;line-height:1.45}
 header{background:#0B1F3A;color:#fff;padding:22px 16px}header h1{margin:0;font-size:23px}
 main{max-width:760px;margin:0 auto;padding:12px 16px 60px;overflow-wrap:anywhere}.st{background:#fff;border:1px solid #E3E6EF;border-left:5px solid #FF8A00;padding:14px;margin:16px 0}
-h2{margin:0 0 8px;color:#0B1F3A;font-size:19px}ol{padding-left:20px;margin:0 0 10px}li{margin:3px 0}b{color:#0B1F3A}
-.pv{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.pv div{font-size:12px;color:#6b7280}iframe{border:1px solid #E3E6EF;display:block;margin-top:4px;max-width:100%}.pv div{max-width:100%}
-textarea{width:100%;box-sizing:border-box;font:12px monospace}.row{margin-top:8px}button{background:#FF8A00;color:#0B1F3A;border:0;padding:10px 16px;font-weight:800;cursor:pointer}button.ok{background:#15803d;color:#fff}</style></head>
-<body><header><h1>Home page: 2 quick fixes</h1></header><main>
-<section class="st"><h2>1. The 24/7 &middot; 8 Years boxes cutting off on phones</h2>
-<p>On phones the 4 boxes were stacked in one tall column, so the last ones were cut off by the section. This new code puts them <b>2 by 2 on phones</b> (less than half the height). Computer stays the same.</p>
-<ol><li>Wix Editor &gt; Home &gt; click the white <b>24/7 &middot; 8 Years</b> box &gt; <b>Edit Code</b>.</li><li>Select all &gt; delete &gt; paste this &gt; <b>Update</b>.</li>
-<li>Switch to the <b>phone view</b> (phone icon at the top) and drag the box's bottom handle up to about <b>200</b> high.</li><li>Publish.</li></ol>
-<div class="pv"><div>Phone:<iframe src="blocks/stats.html" width="330" height="210" style="background:#0B1F3A"></iframe></div></div><textarea id="t1" readonly rows="5">&lt;!DOCTYPE html&gt;
+h2{margin:0 0 8px;color:#0B1F3A;font-size:19px}ol{padding-left:20px;margin:0 0 10px}li{margin:4px 0}b{color:#0B1F3A}
+.pv{margin:8px 0}.pv img,.pv iframe{max-width:100%;border:1px solid #E3E6EF;display:block}
+textarea{width:100%;box-sizing:border-box;font:12px monospace}.row{margin-top:8px}a.dl,button{display:inline-block;background:#FF8A00;color:#0B1F3A;border:0;padding:10px 16px;font-weight:800;cursor:pointer;text-decoration:none}button.ok{background:#15803d;color:#fff}</style></head>
+<body><header><h1>Home page fixes (updated)</h1></header><main>
+<section class="st"><h2>1. Put the 24/7 &middot; 8 Years box back to normal (half on the navy, half on the white)</h2>
+<p><b>What happened:</b> that box sits at the bottom of the top (navy) section and sticks out over the NEXT section. Whatever section comes next is drawn ON TOP of it. When the navy Reviews section was moved up via Layers to sit straight under the top section, it covered the bottom half of the box. It wasn't the code. You found it yourself: moving Reviews up is what did it.</p>
+<ol><li><b>Order the sections like this</b> (Layers panel, drag): <b>Header</b> &gt; <b>top section (Expert Gas Services...)</b> &gt; <b>white section "Gas, Boiler &amp; Heating Expertise Across London"</b> &gt; <b>Reviews</b> &gt; the rest. The white section MUST come straight after the top section, so the box sits half on navy, half on white.</li>
+<li>Only drag <b>Section</b> rows in Layers, never the Header row (that's why the menu disappeared).</li>
+<li>Put the box's code back to the ORIGINAL layout (I've undone my 2x2 phone change): click the box &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste this &gt; <b>Update</b>.</li><li>Publish.</li></ol><textarea id="t1" readonly rows="5">&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;UTF-8&quot;&gt;
@@ -136,16 +136,6 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace}.row{margin-top:8p
       font-size: 11px;
     }
   }
-
-  @media (max-width: 520px) {
-    .bettergas-stats { grid-template-columns: 1fr 1fr !important; }
-    .bettergas-stat { min-height: 0 !important; padding: 18px 14px 14px !important; border-bottom: 1px solid #E0E5EC !important; }
-    .bettergas-stat:nth-child(odd) { border-right: 1px solid #E0E5EC !important; }
-    .bettergas-stat:nth-child(3), .bettergas-stat:nth-child(4) { border-bottom: none !important; }
-    .bettergas-stat::before { left: 14px !important; width: 30px !important; }
-    .bettergas-stat-title { font-size: 17px !important; margin-bottom: 8px !important; }
-    .bettergas-stat-label { font-size: 9.5px !important; }
-  }
 &lt;/style&gt;
 &lt;/head&gt;
 
@@ -164,7 +154,7 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace}.row{margin-top:8p
   &lt;/div&gt;
 
   &lt;div class=&quot;bettergas-stat&quot;&gt;
-    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Kensington &amp;amp; Chelsea, Islington&lt;/h3&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Kensington &amp; Chelsea,Islington   &lt;/h3&gt;
     &lt;p class=&quot;bettergas-stat-label&quot;&gt;London Based&lt;/p&gt;
   &lt;/div&gt;
 
@@ -206,56 +196,292 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace}.row{margin-top:8p
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</textarea><div class="row"><button onclick="cp(1,this)">Copy code</button></div></section>
-<section class="st"><h2>2. Vaillant + Trustpilot under the ticks (top of Home)</h2>
-<ol><li>Wix Editor &gt; Home. Left toolbar <b>+ Add</b> &gt; <b>Embed Code</b> &gt; <b>Embed HTML</b>.</li>
-<li>Drag it into the empty space under "Gas Safe Registered / 8 Years in Business..." (the space you circled).</li>
-<li>Click it &gt; <b>Enter Code</b> &gt; paste &gt; <b>Update</b>.</li>
-<li>Size: computer about <b>560 wide x 90 high</b> (side by side). Phone: full width x <b>170 high</b> (one under the other).</li><li>Publish.</li></ol>
-<div class="pv"><div>Phone:<iframe src="blocks/badges.html" width="330" height="170" style="background:#0B1F3A"></iframe></div>
-<div>Computer:<iframe src="blocks/badges.html" width="580" height="90" style="background:#0B1F3A"></iframe></div></div><textarea id="t2" readonly rows="5">&lt;!DOCTYPE html&gt;
+<section class="st"><h2>2. Vaillant + Trustpilot: now a small IMAGE (drags anywhere)</h2>
+<p>An image moves freely, unlike a code box. It's small and sized for the gap under your ticks, transparent background, so it sits on the navy.</p>
+<div class="pv" style="background:#0B1F3A;padding:10px"><img src="Better-Gas-Vaillant-Trustpilot-badges-SMALL.png" alt="Vaillant and Trustpilot badges"></div>
+<p><a class="dl" href="Better-Gas-Vaillant-Trustpilot-badges-SMALL.png" download>Download the image</a> (I've also sent it to you in our chat.)</p>
+<ol><li>First delete the big code box I gave you before: click it &gt; Delete key.</li>
+<li><b>+ Add</b> &gt; <b>Image</b> &gt; <b>Upload</b> &gt; choose <b>Better-Gas-Vaillant-Trustpilot-badges-SMALL.png</b>.</li>
+<li>Drag it into the gap under the ticks and drag a corner to resize it. Phone: about <b>330 wide</b>. Computer: about <b>560 wide</b>.</li><li>Publish.</li></ol></section>
+<section class="st"><h2>3. Area cards (Islington, Camden, Westminster...): no blue highlight, orange corner</h2>
+<p>Corner circle is now orange, and nothing turns navy when you touch or hover a card.</p>
+<div class="pv"><iframe src="blocks/areas.html" width="340" height="320"></iframe></div>
+<ol><li>Home &gt; click the area cards box &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste &gt; <b>Update</b> &gt; Publish.</li></ol><textarea id="t2" readonly rows="5">&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;UTF-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;family=Manrope:wght@500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
 &lt;style&gt;
-  /* Better Gas: Vaillant + Trustpilot trust badges (home page, under the ticks) */
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
-  .bg-trust { display: flex; flex-wrap: wrap; gap: 12px; font-family: &quot;Manrope&quot;, Arial, sans-serif; }
-  .bg-card { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 16px;
-    background: #FFFFFF; border-left: 4px solid #FF8A00; padding: 12px 16px; text-decoration: none; color: #0B1F3A; }
-  .bg-card img.logo { height: 34px; width: auto; flex: none; }
-  .bg-card .tp { display: flex; flex-direction: column; gap: 5px; flex: none; }
-  .bg-card .tp img { display: block; }
-  .bg-card .tp .tpl { height: 20px; width: auto; }
-  .bg-card .tp .tps { height: 18px; width: auto; }
-  .bg-card b { display: block; font-family: &quot;Poppins&quot;, Arial, sans-serif; font-weight: 800; font-size: 15px; line-height: 1.2; color: #0B1F3A; }
-  .bg-card small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: #4A5A70; }
-  .bg-card small em { font-style: normal; color: #FF8A00; font-weight: 800; }
-  @media (max-width: 420px) {
-    .bg-card { padding: 10px 12px; gap: 12px; }
-    .bg-card img.logo { height: 28px; }
-    .bg-card b { font-size: 14px; }
-    .bg-card small { font-size: 11.5px; }
+  * {
+    box-sizing: border-box;
   }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    background: transparent;
+
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+
+    overscroll-behavior: none !important;
+    overscroll-behavior-x: none !important;
+    overscroll-behavior-y: none !important;
+
+    -webkit-overflow-scrolling: auto !important;
+
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  body {
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+  }
+
+  .bettergas-area-grid {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    border-top: 1px solid #DCE3EC;
+    border-left: 1px solid #DCE3EC;
+
+    background: transparent;
+  }
+
+  .bettergas-area-card {
+    position: relative;
+    min-height: 154px;
+
+    padding: 26px 24px;
+
+    background: #FFFFFF;
+
+    border-right: 1px solid #DCE3EC;
+    border-bottom: 1px solid #DCE3EC;
+
+    overflow: hidden;
+
+    transition:
+      transform 0.28s ease,
+      background-color 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+
+  .bettergas-area-card::after {
+    content: &quot;&quot;;
+
+    position: absolute;
+    top: -38px;
+    right: -38px;
+
+    width: 78px;
+    height: 78px;
+
+    border-radius: 50%;
+
+    background: #0B1F3A;
+
+    transition:
+      transform 0.35s ease,
+      background-color 0.35s ease;
+  
+    color: #FF8A00;
+}
+
+  .bettergas-area-card h3 {
+    position: relative;
+    z-index: 2;
+
+    margin: 0 0 8px;
+
+    color: #0B1F3A;
+
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -0.025em;
+
+    transition: color 0.28s ease;
+  }
+
+  .bettergas-area-card p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 280px;
+
+    margin: 0;
+
+    color: #718096;
+
+    font-size: 10.5px;
+    line-height: 1.65;
+
+    transition: color 0.28s ease;
+  }
+
+  .bettergas-area-card:hover {
+    background: #0B1F3A;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 15px 35px rgba(0, 50, 120, 0.12);
+  }
+
+  .bettergas-area-card:hover::after {
+    background: rgba(255, 138, 0, 0.22);
+    transform: scale(1.22);
+  }
+
+  .bettergas-area-card:hover h3 {
+    color: #FFFFFF;
+  }
+
+  .bettergas-area-card:hover p {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+
+  /* ==========================
+     MOBILE
+     ONLY STACK THE CARDS
+     VISUAL VALUES UNCHANGED
+  ========================== */
+
+  @media (max-width: 650px) {
+
+    .bettergas-area-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bettergas-area-card::after { background: #FF8A00 !important; }
+  .bettergas-area-card:hover { background: #FFFFFF !important; transform: none !important; box-shadow: none !important; }
+  .bettergas-area-card:hover::after { background: #FF8A00 !important; transform: none !important; }
+  .bettergas-area-card:hover h3 { color: #0B1F3A !important; }
+  .bettergas-area-card:hover p { color: #718096 !important; }
 &lt;/style&gt;
 &lt;/head&gt;
+
 &lt;body&gt;
-&lt;div class=&quot;bg-trust&quot;&gt;
-  &lt;a class=&quot;bg-card&quot; href=&quot;https://www.vaillant.co.uk/homeowners/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-    &lt;img class=&quot;logo&quot; src=&quot;https://book.bettergas.co.uk/img/brands/vaillant.svg&quot; alt=&quot;Vaillant&quot;&gt;
-    &lt;span&gt;&lt;b&gt;Vaillant Registered Installer&lt;/b&gt;&lt;small&gt;Up to &lt;em&gt;7 years&lt;/em&gt; guarantee on new Vaillant boilers&lt;/small&gt;&lt;/span&gt;
-  &lt;/a&gt;
-  &lt;a class=&quot;bg-card&quot; href=&quot;https://uk.trustpilot.com/review/bettergas.co.uk&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-    &lt;span class=&quot;tp&quot;&gt;&lt;img class=&quot;tpl&quot; src=&quot;https://book.bettergas.co.uk/img/accred/trustpilot.svg&quot; alt=&quot;Trustpilot&quot;&gt;&lt;img class=&quot;tps&quot; src=&quot;https://book.bettergas.co.uk/img/accred/trustpilot-stars-4.5.svg&quot; alt=&quot;4.5 stars&quot;&gt;&lt;/span&gt;
-    &lt;span&gt;&lt;b&gt;Rated Excellent&lt;/b&gt;&lt;small&gt;&lt;em&gt;4.6&lt;/em&gt; out of 5 &amp;middot; 22 reviews&lt;/small&gt;&lt;/span&gt;
-  &lt;/a&gt;
+
+&lt;div class=&quot;bettergas-area-grid&quot;&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Islington&lt;/h3&gt;
+    &lt;p&gt;Local plumbing, gas, boiler and heating services for homes and businesses.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Camden&lt;/h3&gt;
+    &lt;p&gt;Professional gas, plumbing and heating services throughout Camden.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Hackney&lt;/h3&gt;
+    &lt;p&gt;Boiler, plumbing, heating and emergency engineering services.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Haringey&lt;/h3&gt;
+    &lt;p&gt;Domestic and commercial plumbing and heating solutions.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;City of London&lt;/h3&gt;
+    &lt;p&gt;Commercial gas, plumbing and heating support for businesses and managed properties.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Westminster&lt;/h3&gt;
+    &lt;p&gt;Boiler, heating and plumbing engineering for London properties.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Kensington &amp;amp; Chelsea&lt;/h3&gt;
+    &lt;p&gt;Gas, heating and plumbing services for homes, landlords and businesses.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Tower Hamlets&lt;/h3&gt;
+    &lt;p&gt;Boiler, HIU, plumbing and heating expertise across East London.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Southwark&lt;/h3&gt;
+    &lt;p&gt;Plumbing and heating services for residential and commercial properties.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Barnet&lt;/h3&gt;
+    &lt;p&gt;Gas, boiler and central heating services across North London.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Enfield&lt;/h3&gt;
+    &lt;p&gt;Reliable plumbing, gas and heating services throughout Enfield.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Lambeth&lt;/h3&gt;
+    &lt;p&gt;Professional boiler, gas, plumbing and heating solutions.&lt;/p&gt;
+  &lt;/article&gt;
+
 &lt;/div&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;
-</textarea><div class="row"><button onclick="cp(2,this)">Copy code</button></div>
-<p style="font-size:13px;color:#6b7280">Trustpilot figures checked today: Excellent, 4.6 out of 5, 22 reviews. Both badges are clickable (Vaillant / your Trustpilot page).</p></section>
+&lt;/html&gt;</textarea><div class="row"><button onclick="cp(2,this)">Copy code</button></div></section>
 </main><script>function cp(i,b){var t=document.getElementById('t'+i);t.select();t.setSelectionRange(0,1e7);
 (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')});
 b.textContent='Copied';b.className='ok';setTimeout(function(){b.textContent='Copy code';b.className=''},1500)}</script></body></html>
