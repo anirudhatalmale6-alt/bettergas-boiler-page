@@ -699,17 +699,20 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace}.row{margin-top:8p
     }
   }
 
-  /* 16 Dec: computer = EXACTLY the phone version: same portrait photo shape (no cropping of the boiler), navy panel over its bottom.
-     The photo size follows the height of the box in Wix (100vh = the code box height), so it never gets cut. */
-  .bettergas-image-section { padding: 16px 14px 0 !important; }
-  .bettergas-image-wrap { width: min(100%, calc((100vh - 150px) * 0.765 + 12px)) !important; max-width: none !important;
-    margin: 0 auto !important; padding: 0 12px 12px 0 !important; }
-  .bettergas-image-wrap::after { width: 60% !important; height: 45% !important; }
-  .bettergas-main-image { width: 100% !important; height: auto !important; aspect-ratio: 0.765 !important; object-position: center !important; }
-  .bettergas-overlay { position: relative !important; left: auto !important; bottom: auto !important;
-    width: calc(100% - 34px) !important; margin: -62px 0 0 18px !important; padding: 22px 22px !important; }
-  .bettergas-overlay h3 { font-size: 21px !important; letter-spacing: -0.01em !important; }
-  .bettergas-overlay p { font-size: 11px !important; }
+  /* 16 Dec v4: PHONE (code box under 400px wide) stays exactly the original. COMPUTER copies the phone proportions:
+     photo shape 0.9 (as on his iPhone), navy panel covering the bottom 18% of the photo (hides the boiler&#x27;s bottom edge),
+     everything scaled to the code-box height (100vh inside an embed) so nothing is ever cut. */
+  @media (min-width: 400px) {
+    .bettergas-image-section { padding: 20px 14px 0 !important; }
+    .bettergas-image-wrap { container-type: inline-size; width: min(100%, calc((100vh - 190px) * 1.09)) !important;
+      max-width: none !important; margin: 0 auto !important; padding: 0 10px 10px 0 !important; }
+    .bettergas-image-wrap::after { width: 60% !important; height: 45% !important; }
+    .bettergas-main-image { width: 100% !important; height: auto !important; aspect-ratio: 0.9 !important; }
+    .bettergas-overlay { position: relative !important; left: auto !important; bottom: auto !important;
+      width: calc(100% - 30px) !important; margin: calc(-0.2 * (100cqw - 10px)) 0 0 16px !important; padding: 23px 22px !important; }
+    .bettergas-overlay h3 { font-size: 21px !important; }
+    .bettergas-overlay p { font-size: 11px !important; }
+  }
 &lt;/style&gt;
 &lt;/head&gt;
 
