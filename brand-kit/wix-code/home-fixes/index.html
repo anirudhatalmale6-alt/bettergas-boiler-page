@@ -482,6 +482,569 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace}.row{margin-top:8p
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</textarea><div class="row"><button onclick="cp(2,this)">Copy code</button></div></section>
+<section class="st"><h2>4. "More Than Everyday Heating" picture box: computer now looks like the phone</h2>
+<p>Photo on top, navy panel overlapping the bottom of the photo, orange block behind, same on computer as on your phone.</p>
+<div class="pv"><iframe src="blocks/pic.html" width="560" height="500"></iframe></div>
+<ol><li>Home &gt; click the "More Than Everyday Heating" box &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste &gt; <b>Update</b> &gt; Publish.</li></ol><textarea id="t3" readonly rows="5">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+
+    overscroll-behavior: none !important;
+    overscroll-behavior-x: none !important;
+    overscroll-behavior-y: none !important;
+
+    -webkit-overflow-scrolling: auto !important;
+
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  body {
+    background: #ffffff;
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+  }
+
+  .bettergas-image-section {
+    width: 100%;
+    background: #ffffff;
+    padding: 34px 20px 42px;
+  }
+
+  .bettergas-image-wrap {
+    width: min(760px, 100%);
+    margin: 0 auto;
+
+    position: relative;
+    padding: 0 20px 20px 0;
+  }
+
+  /* Yellow accent behind image */
+  .bettergas-image-wrap::after {
+    content: &quot;&quot;;
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 55%;
+    height: 56%;
+
+    background: #FF8A00;
+
+    z-index: 0;
+  }
+
+  .bettergas-main-image {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 470px;
+
+    display: block;
+    object-fit: cover;
+    object-position: center;
+
+    background: #f2f2f2;
+  }
+
+  /* Blue overlay card */
+  .bettergas-overlay {
+    position: absolute;
+    z-index: 3;
+
+    left: -42px;
+    bottom: 65px;
+
+    width: 295px;
+
+    padding: 30px 30px 28px;
+
+    background: #0B1F3A;
+    color: #ffffff;
+
+    box-shadow: 0 18px 45px rgba(0, 34, 90, 0.14);
+  }
+
+  .bettergas-eyebrow {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #FF8A00;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .bettergas-overlay h3 {
+    margin: 0 0 10px;
+
+    font-size: 25px;
+    line-height: 1.12;
+
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .bettergas-overlay p {
+    margin: 0;
+
+    color: rgba(255,255,255,0.76);
+
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 850px) {
+
+    .bettergas-image-wrap {
+      width: min(680px, 100%);
+    }
+
+    .bettergas-overlay {
+      left: 18px;
+      bottom: 48px;
+
+      width: 275px;
+    }
+
+    .bettergas-main-image {
+      height: 420px;
+    }
+  }
+
+
+  /* ==========================
+     ORIGINAL MOBILE LAYOUT
+  ========================== */
+
+  @media (max-width: 600px) {
+
+    .bettergas-image-section {
+      padding: 20px 14px 0;
+    }
+
+    .bettergas-image-wrap {
+      width: 100%;
+      padding: 0 10px 10px 0;
+    }
+
+    .bettergas-image-wrap::after {
+      width: 60%;
+      height: 45%;
+    }
+
+    .bettergas-main-image {
+      width: 100%;
+      height: 340px;
+    }
+
+    .bettergas-overlay {
+      position: relative;
+
+      left: auto;
+      bottom: auto;
+
+      width: calc(100% - 30px);
+
+      margin: -62px 0 0 16px;
+
+      padding: 23px 22px;
+
+      z-index: 3;
+    }
+
+    .bettergas-overlay h3 {
+      font-size: 21px;
+    }
+
+    .bettergas-overlay p {
+      font-size: 11px;
+    }
+  }
+
+  /* 16 Dec: computer = same layout as the phone (photo on top, navy panel overlapping its bottom, orange block behind) */
+  .bettergas-image-section { padding: 16px 14px 0 !important; }
+  .bettergas-image-wrap { width: 100% !important; max-width: 440px !important; margin: 0 auto !important; padding: 0 12px 12px 0 !important; }
+  .bettergas-image-wrap::after { width: 60% !important; height: 45% !important; }
+  .bettergas-main-image { width: 100% !important; height: 330px !important; }
+  .bettergas-overlay { position: relative !important; left: auto !important; bottom: auto !important;
+    width: calc(100% - 34px) !important; margin: -62px 0 0 18px !important; padding: 23px 24px !important; }
+  .bettergas-overlay h3 { font-size: 22px !important; letter-spacing: -0.01em !important; }
+  .bettergas-overlay p { font-size: 11.5px !important; }
+  @media (max-width: 600px) { .bettergas-main-image { height: 340px !important; } .bettergas-overlay h3 { font-size: 21px !important; } }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;section class=&quot;bettergas-image-section&quot;&gt;
+
+  &lt;div class=&quot;bettergas-image-wrap&quot;&gt;
+
+    &lt;img
+      class=&quot;bettergas-main-image&quot;
+      src=&quot;https://static.wixstatic.com/media/403ad3_90336df155d44158b12858fd7b6ba7a9~mv2.webp&quot;
+      alt=&quot;Better Gas plumbing and heating engineer&quot;
+    &gt;
+
+    &lt;div class=&quot;bettergas-overlay&quot;&gt;
+
+      &lt;span class=&quot;bettergas-eyebrow&quot;&gt;
+        Mechanical Services
+      &lt;/span&gt;
+
+      &lt;h3&gt;
+        More Than&lt;br&gt;
+        Everyday Heating
+      &lt;/h3&gt;
+
+      &lt;p&gt;
+        Boiler, gas, HIU, ASHP and commercial
+        heating expertise under one roof.
+      &lt;/p&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea><div class="row"><button onclick="cp(3,this)">Copy code</button></div></section>
+<section class="st"><h2>5. Boiler Services page: "Reliable Boiler Engineers Across London" box (still old orange)</h2>
+<p>New navy and orange, Poppins title.</p>
+<div class="pv"><iframe src="blocks/bsp.html" width="340" height="610"></iframe></div>
+<ol><li>Boiler Services page &gt; click that picture box &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste &gt; <b>Update</b> &gt; Publish.</li>
+<li>Any other box still in the old orange: it's on <a href="../theme/">the full list</a>, grouped by page.</li></ol><textarea id="t4" readonly rows="5">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:&quot;Manrope&quot;,Arial,sans-serif;
+}
+
+.bettergas-service-intro{
+  width:100%;
+  background:transparent;
+  padding:28px 20px 42px;
+}
+
+.bettergas-service-intro-wrap{
+  width:min(760px,100%);
+  margin:0 auto;
+}
+
+.bettergas-service-intro-image-wrap{
+  position:relative;
+  padding:0 18px 18px 0;
+}
+
+.bettergas-service-intro-image{
+  position:relative;
+  z-index:2;
+
+  width:100%;
+  height:430px;
+
+  display:block;
+  object-fit:cover;
+  object-position:center;
+
+  background:#eef2f6;
+}
+
+.bettergas-service-intro-accent{
+  position:absolute;
+  z-index:1;
+
+  right:0;
+  bottom:0;
+
+  width:52%;
+  height:47%;
+
+  background:#FF8A00;
+}
+
+.bettergas-service-intro-panel{
+  position:absolute;
+  z-index:4;
+
+  left:16px;
+  bottom:28px;
+
+  width:min(470px,calc(100% - 64px));
+
+  padding:28px 30px;
+
+  background:#0B1F3A;
+  color:#FFFFFF;
+
+  box-shadow:0 18px 45px rgba(0,35,90,0.14);
+}
+
+.bettergas-service-intro-eyebrow{
+  display:block;
+
+  margin-bottom:13px;
+
+  color:#FF8A00;
+
+  font-size:10px;
+  font-weight:800;
+  line-height:1;
+
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+
+.bettergas-service-intro-panel h2{
+  margin:0 0 11px;
+
+  color:#FFFFFF;
+
+  font-size:27px;
+  font-weight:800;
+  line-height:1.08;
+
+  letter-spacing:-0.035em;
+}
+
+.bettergas-service-intro-panel p{
+  margin:0;
+
+  color:rgba(255,255,255,0.76);
+
+  font-size:12px;
+  font-weight:400;
+  line-height:1.7;
+}
+
+
+/* ==========================
+   ORIGINAL MOBILE LAYOUT
+========================== */
+
+@media(max-width:700px){
+
+  .bettergas-service-intro{
+    padding:20px 14px 0;
+  }
+
+  .bettergas-service-intro-image-wrap{
+    padding:0 10px 10px 0;
+  }
+
+  .bettergas-service-intro-image{
+    height:340px;
+  }
+
+  .bettergas-service-intro-accent{
+    width:58%;
+    height:42%;
+  }
+
+  .bettergas-service-intro-panel{
+    position:relative;
+
+    left:0;
+    bottom:auto;
+
+    width:calc(100% - 28px);
+
+    margin:-58px 0 0 14px;
+
+    padding:23px 22px;
+  }
+
+  .bettergas-service-intro-panel h2{
+    font-size:22px;
+  }
+
+  .bettergas-service-intro-panel p{
+    font-size:11px;
+  }
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div class=&quot;bettergas-service-intro&quot;&gt;
+
+  &lt;div class=&quot;bettergas-service-intro-wrap&quot;&gt;
+
+    &lt;div class=&quot;bettergas-service-intro-image-wrap&quot;&gt;
+
+      &lt;img
+        class=&quot;bettergas-service-intro-image&quot;
+        src=&quot;https://static.wixstatic.com/media/403ad3_c9f4311735a64c108220c12982d4a6c5~mv2.jpg&quot;
+        alt=&quot;Better Gas boiler services in London&quot;
+      &gt;
+
+      &lt;div class=&quot;bettergas-service-intro-accent&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;bettergas-service-intro-panel&quot;&gt;
+
+        &lt;span class=&quot;bettergas-service-intro-eyebrow&quot;&gt;
+          Boiler Expertise
+        &lt;/span&gt;
+
+        &lt;h2&gt;
+          Reliable Boiler Engineers Across London
+        &lt;/h2&gt;
+
+        &lt;p&gt;
+          From routine servicing and fault diagnosis to boiler replacement
+          and full new installations, Better Gas provides dependable boiler
+          solutions for homes, landlords and businesses across London.
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea><div class="row"><button onclick="cp(4,this)">Copy code</button></div></section>
 </main><script>function cp(i,b){var t=document.getElementById('t'+i);t.select();t.setSelectionRange(0,1e7);
 (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')});
 b.textContent='Copied';b.className='ok';setTimeout(function(){b.textContent='Copy code';b.className=''},1500)}</script></body></html>

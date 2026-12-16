@@ -211,6 +211,17 @@
       font-size: 11px;
     }
   }
+
+  /* 16 Dec: computer = same layout as the phone (photo on top, navy panel overlapping its bottom, orange block behind) */
+  .bettergas-image-section { padding: 16px 14px 0 !important; }
+  .bettergas-image-wrap { width: 100% !important; max-width: 440px !important; margin: 0 auto !important; padding: 0 12px 12px 0 !important; }
+  .bettergas-image-wrap::after { width: 60% !important; height: 45% !important; }
+  .bettergas-main-image { width: 100% !important; height: 330px !important; }
+  .bettergas-overlay { position: relative !important; left: auto !important; bottom: auto !important;
+    width: calc(100% - 34px) !important; margin: -62px 0 0 18px !important; padding: 23px 24px !important; }
+  .bettergas-overlay h3 { font-size: 22px !important; letter-spacing: -0.01em !important; }
+  .bettergas-overlay p { font-size: 11.5px !important; }
+  @media (max-width: 600px) { .bettergas-main-image { height: 340px !important; } .bettergas-overlay h3 { font-size: 21px !important; } }
 </style>
 </head>
 
