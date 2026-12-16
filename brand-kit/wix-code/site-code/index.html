@@ -5,10 +5,10 @@ h1{margin:0;font-size:24px}main{max-width:760px;margin:0 auto;padding:16px}secti
 h2{font-size:20px;color:#1D2756;margin:0 0 12px}ol{font-size:17px;line-height:1.7;padding-left:22px}b{color:#1D2756}
 button{display:block;width:100%;margin:12px 0;padding:18px;font-size:19px;font-weight:700;background:#FFAB01;color:#1D2756;border:0;cursor:pointer}
 textarea{width:100%;height:220px;font-size:12px;font-family:monospace;box-sizing:border-box}</style></head><body>
-<header><h1>Better Gas &ndash; site code v5.2 (titles keep YOUR Wix editor spacing + Poppins + navy/orange drop-down)</h1></header><main>
+<header><h1>Better Gas &ndash; site code v5.3 (titles 10% bigger + closer to the top, head out of the home picture on computers, orange Leave a review button)</h1></header><main>
 <section><h2>What this does (version 3, 13 Dec)</h2><ol><li>All <b>titles/headings</b> in <b>Poppins</b> (the font of your new logo) on phone, tablet and computer.</li><li>All normal text in <b>Manrope</b>.</li><li>Any leftover old bright blue text becomes your new official navy <b>#0B1F3A</b>.</li></ol></section>
 <section><h2>1. Copy the code</h2><button onclick="cp(this)">Copy code</button>
-<textarea id="code" readonly>&lt;!-- Better Gas v5.2 (titles keep the Wix editor spacing): Poppins everywhere except paragraph text (Manrope), navy Services drop-down with orange writing, old navy/orange -&gt; new #0B1F3A / #FF8A00 - every page and screen size --&gt;
+<textarea id="code" readonly>&lt;!-- Better Gas v5.3 (page titles 10% bigger + closer to the top, man&#x27;s head out of the home picture on computers, orange Leave-a-review button): Poppins everywhere except paragraph text (Manrope), navy Services drop-down with orange writing, old navy/orange -&gt; new #0B1F3A / #FF8A00 - every page and screen size --&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
 &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
@@ -114,11 +114,62 @@ html body:not(#bg-a):not(#bg-b):not(#bg-c) .wixui-dropdown-menu__item[aria-curre
       if ((big || bold) &amp;&amp; !isParagraph(el, cs) &amp;&amp; el.offsetParent !== null) toPoppins(el, cs);
     }
   }
-  function run() { fix(); setTimeout(fix, 800); setTimeout(fix, 2500); }
+  /* page titles: 10% bigger (keeps your Wix line spacing, which scales with the size) */
+  function biggerTitles() {
+    var hs = document.querySelectorAll(&#x27;h1&#x27;);
+    for (var i = 0; i &lt; hs.length; i++) {
+      var h = hs[i]; if (h.getAttribute(&#x27;data-bg-big&#x27;) || !h.offsetParent) continue;
+      h.setAttribute(&#x27;data-bg-big&#x27;, &#x27;1&#x27;);
+      var els = [h].concat([].slice.call(h.querySelectorAll(&#x27;*&#x27;)));
+      var sizes = els.map(function (e) { return parseFloat(getComputedStyle(e).fontSize); });
+      for (var j = 0; j &lt; els.length; j++) els[j].style.setProperty(&#x27;font-size&#x27;, (sizes[j] * 1.1).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    }
+  }
+  /* page titles closer to the top: take up to 50px off the top padding of the first section, never closer than 20px to the header */
+  function titleUp() {
+    var h = null, hs = document.querySelectorAll(&#x27;h1&#x27;);
+    for (var i = 0; i &lt; hs.length; i++) if (hs[i].offsetParent) { h = hs[i]; break; }
+    if (!h) return;
+    var sec = h.closest(&#x27;section&#x27;); if (!sec || sec.getAttribute(&#x27;data-bg-up&#x27;)) return;
+    var box = sec.querySelector(&#x27;.max-width-container&#x27;); if (!box) return;
+    sec.setAttribute(&#x27;data-bg-up&#x27;, &#x27;1&#x27;);
+    var pt = parseFloat(getComputedStyle(box).paddingTop); if (!(pt &gt; 40)) return;
+    var hdr = document.querySelector(&#x27;header&#x27;), hb = hdr ? hdr.getBoundingClientRect().bottom : 0;
+    var before = h.getBoundingClientRect().top;
+    box.style.setProperty(&#x27;padding-top&#x27;, Math.max(20, pt - 50) + &#x27;px&#x27;, &#x27;important&#x27;);
+    if (h.getBoundingClientRect().top &lt; hb + 20 || h.getBoundingClientRect().top &gt;= before) box.style.removeProperty(&#x27;padding-top&#x27;);
+  }
+  /* &quot;Leave a review&quot; button: orange with navy writing */
+  function reviewButton() {
+    var bs = document.querySelectorAll(&#x27;a.wixui-button, button&#x27;);
+    for (var i = 0; i &lt; bs.length; i++) {
+      var b = bs[i]; if (!/^\s*leave a review\s*$/i.test(b.textContent || &#x27;&#x27;)) continue;
+      b.style.setProperty(&#x27;background-color&#x27;, &#x27;#FF8A00&#x27;, &#x27;important&#x27;);
+      b.style.setProperty(&#x27;border-color&#x27;, &#x27;#FF8A00&#x27;, &#x27;important&#x27;);
+      var all = [b].concat([].slice.call(b.querySelectorAll(&#x27;*&#x27;)));
+      for (var j = 0; j &lt; all.length; j++) all[j].style.setProperty(&#x27;color&#x27;, &#x27;#0B1F3A&#x27;, &#x27;important&#x27;);
+    }
+  }
+  /* home top picture on computers: Wix sends a pre-cut picture showing the man&#x27;s head; load the whole picture
+     and show the lower part (his back with the Better Gas logo), head out of the top */
+  var HERO = &#x27;8d8fa4_969b5730378a400e841b0c50bf400465&#x27;;
+  var HERO_FULL = &#x27;https://static.wixstatic.com/media/&#x27; + HERO + &#x27;~mv2.png/v1/fill/w_918,h_1713,al_c,q_85,enc_auto/better-gas-engineer.png&#x27;;
+  function heroPicture() {
+    if (window.innerWidth &lt; 1001) return;
+    var imgs = document.querySelectorAll(&#x27;img[src*=&quot;&#x27; + HERO + &#x27;&quot;]&#x27;);
+    for (var i = 0; i &lt; imgs.length; i++) {
+      var im = imgs[i];
+      if (im.getAttribute(&#x27;src&#x27;) !== HERO_FULL) { im.removeAttribute(&#x27;srcset&#x27;); im.setAttribute(&#x27;src&#x27;, HERO_FULL); }
+      im.style.setProperty(&#x27;object-fit&#x27;, &#x27;cover&#x27;, &#x27;important&#x27;);
+      im.style.setProperty(&#x27;object-position&#x27;, &#x27;50% 88%&#x27;, &#x27;important&#x27;);
+    }
+  }
+  function all() { fix(); biggerTitles(); titleUp(); reviewButton(); heroPicture(); }
+  function run() { all(); setTimeout(all, 800); setTimeout(all, 2500); }
   function start() { (document.fonts &amp;&amp; document.fonts.load ? document.fonts.load(&#x27;700 16px Poppins&#x27;).then(run, run) : run()); }
   if (document.readyState !== &#x27;loading&#x27;) start(); else document.addEventListener(&#x27;DOMContentLoaded&#x27;, start);
   var t;
-  new MutationObserver(function () { clearTimeout(t); t = setTimeout(fix, 250); })
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(all, 250); })
     .observe(document.documentElement, { childList: true, subtree: true });
 })();
 &lt;/script&gt;
