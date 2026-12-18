@@ -48,6 +48,13 @@
     show(0); start();
   }
 
+  // 18 Dec: boiler brands strip - same steady speed on every screen, never stops
+  var bst = document.querySelector('.bs-track');
+  if (bst) {
+    var setDur = function () { var sp = window.innerWidth < 640 ? 55 : 75; bst.style.animationDuration = ((bst.scrollWidth / 2) / sp).toFixed(1) + 's'; };
+    setDur(); window.addEventListener('resize', setDur); window.addEventListener('load', setDur);
+  }
+
   // install photos: a smooth, continuous roll to the right (15 Nov: "make the
   // images smooth roll, not flicking"). The photos are repeated once so the
   // strip can loop forever without a jump back to the start. Touch, hover,
@@ -58,7 +65,7 @@
     var originals = Array.prototype.slice.call(gal.children);
     var reduceG = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var step = function () { var li = gal.querySelector('li'); return li ? li.getBoundingClientRect().width + 16 : 300; };
-    if (!reduceG && originals.length) {
+    if (originals.length) {   // 18 Dec: client wants it to roll on EVERY phone (iPhones with Reduce Motion saw it stopped)
       originals.forEach(function (li) {
         var c = li.cloneNode(true);
         c.setAttribute('aria-hidden', 'true');
@@ -68,10 +75,10 @@
       gal.style.scrollSnapType = 'none';
       gal.style.scrollBehavior = 'auto';
       var loopW = function () { return gal.children[originals.length].offsetLeft - gal.children[0].offsetLeft; };
-      var pos = 0, last = 0, hold = 0, SPEED = 32;            // pixels per second
-      var holdOn = function () { hold = performance.now() + 5000; };
-      ['mouseenter', 'touchstart', 'focusin', 'wheel'].forEach(function (ev) { gal.addEventListener(ev, holdOn, { passive: true }); });
-      gal.addEventListener('mouseleave', function () { hold = performance.now() + 800; });
+      var pos = 0, last = 0, hold = 0;
+      var SPEED = function () { return window.innerWidth < 640 ? 55 : 75; };   // pixels per second (18 Dec: faster, steady)
+      var holdOn = function () { hold = performance.now() + 1200; };          // only while someone swipes
+      ['touchstart', 'touchmove', 'wheel'].forEach(function (ev) { gal.addEventListener(ev, holdOn, { passive: true }); });
       btns.forEach(function (b) {
         b.addEventListener('click', function () {
           holdOn();
@@ -82,10 +89,10 @@
         var dt = last ? Math.min(t - last, 64) : 0; last = t;
         var r = gal.getBoundingClientRect();
         var onScreen = r.bottom > 0 && r.top < window.innerHeight;
-        if (t < hold || document.hidden || !onScreen) {
+        if (t < hold || document.hidden) {
           pos = gal.scrollLeft;                                  // follow any manual swipe
         } else {
-          pos += SPEED * dt / 1000;
+          pos += SPEED() * dt / 1000;
           var w = loopW();
           if (w > 0 && pos >= w) pos -= w;                       // seamless wrap
           gal.scrollLeft = pos;

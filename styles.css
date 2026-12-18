@@ -198,16 +198,15 @@
   /* 18 Dec: scrolling boilers + brand logos */
   .brandbar.scroll .wrap{max-width:none;padding:0}
   .bs-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
-  .brandbar ul.bs-track{display:flex;gap:16px;width:max-content;grid-template-columns:none;animation:bs-move 40s linear infinite}
-  .bs-view:hover .bs-track,.bs-view:active .bs-track{animation-play-state:paused}
+  .brandbar ul.bs-track{display:flex;gap:16px;width:max-content;grid-template-columns:none;animation:bs-move 40s linear infinite;will-change:transform}
   @keyframes bs-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .brandbar .bs-track li{flex:none;width:190px;height:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 12px 12px;border-radius:12px;border-bottom:4px solid var(--orange)}
   .bs-pic{height:170px;display:flex;align-items:center;justify-content:center}
-  .brandbar .bs-pic img{max-height:170px;max-width:100%}
+  .brandbar .bs-pic img{max-height:170px;max-width:100%;width:auto;height:auto;object-fit:contain}
   .brandbar img.bs-logo{max-height:26px;max-width:140px}
   .bs-model{font-size:12px;font-weight:700;color:var(--muted)}
   @media (max-width:560px){.brandbar .bs-track li{width:150px;height:auto}.bs-pic{height:130px}.brandbar .bs-pic img{max-height:130px}.brandbar img.bs-logo{max-height:22px}}
-  @media (prefers-reduced-motion:reduce){.brandbar ul.bs-track{animation-duration:90s}}
+
 
   /* accreditations & review platforms */
   .accred{background:#fff;border-bottom:1px solid var(--line);padding:22px 0}

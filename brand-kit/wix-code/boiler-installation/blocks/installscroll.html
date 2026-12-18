@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: transparent; overflow: hidden; }
+  .bgx { height: 100vh; min-height: 260px; display: flex; flex-direction: column; background: #0B1F3A; font-family: "Manrope", Arial, sans-serif; padding: 2.4vh 0 2.6vh; }
+  .bgx-head { flex: none; text-align: center; padding: 0 14px 1.8vh; }
+  .bgx-view { flex: 1; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); }
+  .bgx-track { display: flex; height: 100%; width: max-content; will-change: transform; }
+  .bgx-track > * { margin-right: 16px; }
+  @media (max-width: 640px) { .bgx-track > * { margin-right: 12px; } }
+  .bgx-eye { display: block; font-family: "Poppins", Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #FF8A00; }
+  .bgx-head h3 { margin: 3px 0 0; font-family: "Poppins", Arial, sans-serif; font-weight: 800; color: #FFFFFF; font-size: clamp(20px, 3vw, 32px); line-height: 1.1; }
+  .bgx-head p { margin: 4px 0 0; color: rgba(255,255,255,.75); font-size: 14px; }
+  .bgx-photo { flex: none; height: 100%; aspect-ratio: 0.8; position: relative; overflow: hidden; border-bottom: 4px solid #FF8A00; background: #12305A; }
+  .bgx-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bgx-photo span { position: absolute; left: 10px; bottom: 12px; background: #0B1F3A; color: #FFFFFF; font-family: "Poppins", Arial, sans-serif; font-weight: 700; font-size: 13px; padding: 6px 12px; }
+  @media (max-width: 640px) { .bgx-head p { font-size: 12px; } .bgx-photo span { font-size: 12px; } }
+</style>
+</head>
+<body>
+<div class="bgx">
+  <div class="bgx-head">
+    <span class="bgx-eye">Our recent installs</span>
+    <h3>Real Boilers We've Fitted</h3>
+    <p>In London homes. Not stock photos.</p>
+  </div>
+  <div class="bgx-view">
+    <div class="bgx-track">
+      <div class="bgx-photo"><img src="https://book.bettergas.co.uk/img/install-worcester-1.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo"><img src="https://book.bettergas.co.uk/img/install-vaillant-1.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo"><img src="https://book.bettergas.co.uk/img/install-glowworm-1.webp" alt="Glow-worm boiler fitted by Better Gas"><span>Glow-worm</span></div>
+      <div class="bgx-photo"><img src="https://book.bettergas.co.uk/img/install-vaillant-2.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo"><img src="https://book.bettergas.co.uk/img/install-worcester-2.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo"><img src="https://book.bettergas.co.uk/img/install-worcester-3.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-1.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-vaillant-1.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-glowworm-1.webp" alt="Glow-worm boiler fitted by Better Gas"><span>Glow-worm</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-vaillant-2.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-2.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-3.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-1.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-vaillant-1.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-glowworm-1.webp" alt="Glow-worm boiler fitted by Better Gas"><span>Glow-worm</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-vaillant-2.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-2.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-3.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-1.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-vaillant-1.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-glowworm-1.webp" alt="Glow-worm boiler fitted by Better Gas"><span>Glow-worm</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-vaillant-2.webp" alt="Vaillant boiler fitted by Better Gas"><span>Vaillant</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-2.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+      <div class="bgx-photo" aria-hidden="true"><img src="https://book.bettergas.co.uk/img/install-worcester-3.webp" alt="Worcester Bosch boiler fitted by Better Gas"><span>Worcester Bosch</span></div>
+    </div>
+  </div>
+</div>
+<script>
+/* steady, continuous scroll: same speed on every screen, starts at once, never stops */
+(function () {
+  var track = document.querySelector('.bgx-track'), x = 0, last = null, half = 0;
+  function measure() { half = track.scrollWidth / 2; }
+  function step(t) {
+    if (last === null) last = t;
+    var dt = Math.min(t - last, 64); last = t;
+    var speed = window.innerWidth < 640 ? 55 : 75;          /* pixels per second */
+    if (!half) measure();
+    x -= speed * dt / 1000; if (half && -x >= half) x += half;
+    track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('resize', measure);
+  Array.prototype.forEach.call(document.images, function (i) { i.addEventListener('load', measure); });
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

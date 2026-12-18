@@ -3,65 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Better Gas: scrolling strip of the boilers we install (brand logo + boiler photo). Pauses on hover / touch. */
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
-  .bgs { background: #0B1F3A; padding: 22px 0 24px; font-family: "Manrope", Arial, sans-serif; }
-  .bgs-head { text-align: center; padding: 0 16px 16px; }
-  .bgs-eye { display: block; font-family: "Poppins", Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #FF8A00; }
-  .bgs-head h3 { margin: 4px 0 0; font-family: "Poppins", Arial, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15; color: #FFFFFF; }
-  .bgs-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
-  .bgs-track { display: flex; gap: 16px; width: max-content; animation: bgs-move 32s linear infinite; padding: 0 8px; }
-  .bgs-view:hover .bgs-track, .bgs-view:active .bgs-track { animation-play-state: paused; }
-  @keyframes bgs-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .bgs-card { flex: none; width: 200px; background: #FFFFFF; border-bottom: 4px solid #FF8A00; display: flex; flex-direction: column; align-items: center; padding: 14px 14px 12px; }
-  .bgs-pic { height: 170px; width: 100%; display: flex; align-items: center; justify-content: center; }
-  .bgs-pic img { max-height: 170px; max-width: 100%; width: auto; display: block; }
-  .bgs-logo { height: 34px; margin-top: 12px; display: flex; align-items: center; justify-content: center; }
-  .bgs-logo img { height: 28px; max-width: 150px; width: auto; display: block; }
-  .bgs-model { margin-top: 6px; font-family: "Poppins", Arial, sans-serif; font-size: 12px; font-weight: 600; color: #4A5A70; text-align: center; }
-  @media (max-width: 640px) {
-    .bgs { padding: 18px 0 20px; }
-    .bgs-head h3 { font-size: 20px; }
-    .bgs-card { width: 160px; padding: 10px 10px 10px; }
-    .bgs-pic { height: 140px; } .bgs-pic img { max-height: 140px; }
-    .bgs-logo img { height: 24px; max-width: 120px; }
-    .bgs-track { animation-duration: 26s; gap: 12px; }
-  }
+  html, body { margin: 0; padding: 0; height: 100%; background: transparent; overflow: hidden; }
+  .bgx { height: 100vh; min-height: 260px; display: flex; flex-direction: column; background: #0B1F3A; font-family: "Manrope", Arial, sans-serif; padding: 2.4vh 0 2.6vh; }
+  .bgx-head { flex: none; text-align: center; padding: 0 14px 1.8vh; }
+  .bgx-view { flex: 1; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); }
+  .bgx-track { display: flex; height: 100%; width: max-content; will-change: transform; }
+  .bgx-track > * { margin-right: 16px; }
+  @media (max-width: 640px) { .bgx-track > * { margin-right: 12px; } }
+  .bgx-eye { display: block; font-family: "Poppins", Arial, sans-serif; font-weight: 900; color: #FF8A00; text-transform: uppercase; letter-spacing: .03em; line-height: 1.05;
+             font-size: clamp(22px, 4.2vw, 46px); }
+  .bgx-sub { margin: .5vh 0 0; font-family: "Poppins", Arial, sans-serif; font-weight: 700; color: #FFFFFF; font-size: clamp(14px, 1.9vw, 20px); }
+  .bgx-trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 1.4vh; }
+  .bgx-chip { display: flex; align-items: center; gap: 8px; background: #FFFFFF; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #0B1F3A; font-weight: 700; white-space: nowrap; }
+  .bgx-chip img { height: 20px; width: auto; display: block; }
+  .bgx-chip .st { color: #FBBC04; letter-spacing: 1px; font-size: 14px; }
+  .bgx-chip .tps { height: 16px; }
+  .bgx-chip small { color: #4A5A70; font-weight: 600; font-size: 12px; }
+  .bgx-card { flex: none; height: 100%; aspect-ratio: 0.62; background: #FFFFFF; border-bottom: 4px solid #FF8A00; display: flex; flex-direction: column; align-items: center; padding: 10px 10px 8px; }
+  .bgx-pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .bgx-pic img { height: 100%; width: 100%; object-fit: contain; display: block; }
+  .bgx-logo { flex: none; height: 30px; margin-top: 8px; display: flex; align-items: center; justify-content: center; }
+  .bgx-logo img { height: 24px; width: auto; max-width: 100%; display: block; }
+  .bgx-model { flex: none; margin-top: 3px; font-family: "Poppins", Arial, sans-serif; font-size: 12px; font-weight: 600; color: #4A5A70; text-align: center; white-space: nowrap; }
+  @media (max-width: 640px) { .bgx-chip { font-size: 12px; padding: 5px 10px; } .bgx-chip img { height: 17px; } .bgx-logo img { height: 20px; } .bgx-model { font-size: 11px; } }
 </style>
 </head>
 <body>
-<div class="bgs">
-  <div class="bgs-head">
-    <span class="bgs-eye">Vaillant Registered Installer</span>
-    <h3>The Boilers We Install</h3>
+<div class="bgx">
+  <div class="bgx-head">
+    <span class="bgx-eye">Vaillant Registered Installers</span>
+    <p class="bgx-sub">The boilers we install</p>
+    <div class="bgx-trust">
+      <span class="bgx-chip"><img src="https://book.bettergas.co.uk/img/google-g.svg" alt="Google"><b>4.9</b><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>60 Google reviews</small></span>
+      <span class="bgx-chip"><img src="https://book.bettergas.co.uk/img/accred/trustpilot.svg" alt="Trustpilot"><img class="tps" src="https://book.bettergas.co.uk/img/accred/trustpilot-stars-4.5.svg" alt="TrustScore 4.5 out of 5"><small>Excellent 4.6</small></span>
+    </div>
   </div>
-  <div class="bgs-view">
-    <div class="bgs-track">
-      <div class="bgs-card"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgs-model">ecoTEC plus</div></div>
-      <div class="bgs-card"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgs-model">Greenstar 8000 Life</div></div>
-      <div class="bgs-card"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgs-model">Vogue Max</div></div>
-      <div class="bgs-card"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgs-model">800 Combi 2</div></div>
-      <div class="bgs-card"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgs-model">Ultimate3</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgs-model">ecoTEC plus</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgs-model">Greenstar 8000 Life</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgs-model">Vogue Max</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgs-model">800 Combi 2</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgs-model">Ultimate3</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgs-model">ecoTEC plus</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgs-model">Greenstar 8000 Life</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgs-model">Vogue Max</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgs-model">800 Combi 2</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgs-model">Ultimate3</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgs-model">ecoTEC plus</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgs-model">Greenstar 8000 Life</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgs-model">Vogue Max</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgs-model">800 Combi 2</div></div>
-      <div class="bgs-card" aria-hidden="true"><div class="bgs-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgs-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgs-model">Ultimate3</div></div>
+  <div class="bgx-view">
+    <div class="bgx-track">
+      <div class="bgx-card"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgx-model">ecoTEC plus</div></div>
+      <div class="bgx-card"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgx-model">Greenstar 8000 Life</div></div>
+      <div class="bgx-card"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgx-model">Vogue Max</div></div>
+      <div class="bgx-card"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgx-model">800 Combi 2</div></div>
+      <div class="bgx-card"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgx-model">Ultimate3</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgx-model">ecoTEC plus</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgx-model">Greenstar 8000 Life</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgx-model">Vogue Max</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgx-model">800 Combi 2</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgx-model">Ultimate3</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgx-model">ecoTEC plus</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgx-model">Greenstar 8000 Life</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgx-model">Vogue Max</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgx-model">800 Combi 2</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgx-model">Ultimate3</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/vaillant.jpg" alt="Vaillant ecoTEC plus boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/vaillant.svg" alt="Vaillant"></div><div class="bgx-model">ecoTEC plus</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/worcester-bosch.jpg" alt="Worcester Bosch Greenstar 8000 Life boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/worcester-bosch.png" alt="Worcester Bosch"></div><div class="bgx-model">Greenstar 8000 Life</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/ideal.jpg" alt="Ideal Vogue Max boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/ideal.svg" alt="Ideal"></div><div class="bgx-model">Vogue Max</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/baxi.jpg" alt="Baxi 800 Combi 2 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/baxi.svg" alt="Baxi"></div><div class="bgx-model">800 Combi 2</div></div>
+      <div class="bgx-card" aria-hidden="true"><div class="bgx-pic"><img src="https://book.bettergas.co.uk/img/boilers/glow-worm.jpg" alt="Glow-worm Ultimate3 boiler"></div><div class="bgx-logo"><img src="https://book.bettergas.co.uk/img/brands/glow-worm.svg" alt="Glow-worm"></div><div class="bgx-model">Ultimate3</div></div>
     </div>
   </div>
 </div>
+<script>
+/* steady, continuous scroll: same speed on every screen, starts at once, never stops */
+(function () {
+  var track = document.querySelector('.bgx-track'), x = 0, last = null, half = 0;
+  function measure() { half = track.scrollWidth / 2; }
+  function step(t) {
+    if (last === null) last = t;
+    var dt = Math.min(t - last, 64); last = t;
+    var speed = window.innerWidth < 640 ? 55 : 75;          /* pixels per second */
+    if (!half) measure();
+    x -= speed * dt / 1000; if (half && -x >= half) x += half;
+    track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('resize', measure);
+  Array.prototype.forEach.call(document.images, function (i) { i.addEventListener('load', measure); });
+  requestAnimationFrame(step);
+})();
+</script>
 </body>
 </html>
