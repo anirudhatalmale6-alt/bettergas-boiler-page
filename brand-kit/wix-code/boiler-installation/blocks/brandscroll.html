@@ -16,29 +16,32 @@
   .bgx-eye { display: block; font-family: "Poppins", Arial, sans-serif; font-weight: 900; color: #FF8A00; text-transform: uppercase; letter-spacing: .03em; line-height: 1.05;
              font-size: clamp(22px, 4.2vw, 46px); }
   .bgx-sub { margin: .5vh 0 0; font-family: "Poppins", Arial, sans-serif; font-weight: 700; color: #FFFFFF; font-size: clamp(14px, 1.9vw, 20px); }
-  .bgx-trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 1.4vh; }
-  .bgx-chip { display: flex; align-items: center; gap: 8px; background: #FFFFFF; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #0B1F3A; font-weight: 700; white-space: nowrap; }
-  .bgx-chip img { height: 20px; width: auto; display: block; }
-  .bgx-chip .st { color: #FBBC04; letter-spacing: 1px; font-size: 14px; }
-  .bgx-chip .tps { height: 16px; }
-  .bgx-chip small { color: #4A5A70; font-weight: 600; font-size: 12px; }
+  .bgx-trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 1.4vh; padding: 0 12px; }
+  .bgx-chip { box-sizing: border-box; width: 270px; max-width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 9px;
+              background: #12305A; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; color: #FFFFFF; font-family: "Poppins", Arial, sans-serif; white-space: nowrap; }
+  .bgx-chip .lg { height: 22px; width: auto; display: block; }
+  .bgx-chip .tpl { height: 18px; }
+  .bgx-chip b { font-size: 17px; font-weight: 800; }
+  .bgx-chip .st { color: #FBBC04; letter-spacing: 1px; font-size: 15px; line-height: 1; }
+  .bgx-chip .tps { height: 17px; width: auto; display: block; }
+  .bgx-chip small { color: rgba(255,255,255,.72); font-weight: 600; font-size: 13px; }
   .bgx-card { flex: none; height: 100%; aspect-ratio: 0.66; display: flex; flex-direction: column; align-items: stretch; }
   .bgx-pic { flex: 1; min-height: 0; background: #FFFFFF; border-bottom: 4px solid #FF8A00; display: flex; align-items: center; justify-content: center; padding: 10px; }
   .bgx-pic img { height: 100%; width: 100%; object-fit: contain; display: block; }
   .bgx-logo { flex: none; height: 46px; display: flex; align-items: center; justify-content: center; }
   .bgx-logo img { width: auto; max-width: 92%; display: block; }
   .bgx-model { flex: none; font-family: "Poppins", Arial, sans-serif; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72); text-align: center; white-space: nowrap; }
-  @media (max-width: 640px) { .bgx-chip { font-size: 12px; padding: 5px 10px; } .bgx-chip img { height: 17px; } .bgx-logo { height: 40px; } .bgx-model { font-size: 11px; } }
+  @media (max-width: 640px) { .bgx-chip { width: 250px; height: 40px; gap: 7px; } .bgx-chip b { font-size: 15px; } .bgx-chip .lg { height: 19px; } .bgx-chip .tpl { height: 15px; } .bgx-chip .tps { height: 14px; } .bgx-chip .st { font-size: 13px; } .bgx-logo { height: 40px; } .bgx-model { font-size: 11px; } }
 </style>
 </head>
 <body>
 <div class="bgx">
   <div class="bgx-head">
     <span class="bgx-eye">Vaillant Registered Installers</span>
-    <p class="bgx-sub">The boilers we install</p>
+    <p class="bgx-sub">Boiler models we install</p>
     <div class="bgx-trust">
-      <span class="bgx-chip"><img src="https://book.bettergas.co.uk/img/google-g.svg" alt="Google"><b>4.9</b><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>60 Google reviews</small></span>
-      <span class="bgx-chip"><img src="https://book.bettergas.co.uk/img/accred/trustpilot.svg" alt="Trustpilot"><img class="tps" src="https://book.bettergas.co.uk/img/accred/trustpilot-stars-4.5.svg" alt="TrustScore 4.5 out of 5"><small>Excellent 4.6</small></span>
+      <span class="bgx-chip"><img class="lg" src="https://book.bettergas.co.uk/img/google-g.svg" alt="Google"><b>4.9</b><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>(60)</small></span>
+      <span class="bgx-chip"><img class="lg tpl" src="https://book.bettergas.co.uk/img/accred/trustpilot-white.svg" alt="Trustpilot"><b>4.6</b><img class="tps" src="https://book.bettergas.co.uk/img/accred/trustpilot-stars-4.5.svg" alt="TrustScore 4.5 out of 5"><small>(22)</small></span>
     </div>
   </div>
   <div class="bgx-view">

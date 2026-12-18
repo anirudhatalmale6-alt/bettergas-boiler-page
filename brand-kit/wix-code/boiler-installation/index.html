@@ -205,29 +205,32 @@ body{
   .bgx-eye { display: block; font-family: &quot;Poppins&quot;, Arial, sans-serif; font-weight: 900; color: #FF8A00; text-transform: uppercase; letter-spacing: .03em; line-height: 1.05;
              font-size: clamp(22px, 4.2vw, 46px); }
   .bgx-sub { margin: .5vh 0 0; font-family: &quot;Poppins&quot;, Arial, sans-serif; font-weight: 700; color: #FFFFFF; font-size: clamp(14px, 1.9vw, 20px); }
-  .bgx-trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 1.4vh; }
-  .bgx-chip { display: flex; align-items: center; gap: 8px; background: #FFFFFF; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: #0B1F3A; font-weight: 700; white-space: nowrap; }
-  .bgx-chip img { height: 20px; width: auto; display: block; }
-  .bgx-chip .st { color: #FBBC04; letter-spacing: 1px; font-size: 14px; }
-  .bgx-chip .tps { height: 16px; }
-  .bgx-chip small { color: #4A5A70; font-weight: 600; font-size: 12px; }
+  .bgx-trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 1.4vh; padding: 0 12px; }
+  .bgx-chip { box-sizing: border-box; width: 270px; max-width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 9px;
+              background: #12305A; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; color: #FFFFFF; font-family: &quot;Poppins&quot;, Arial, sans-serif; white-space: nowrap; }
+  .bgx-chip .lg { height: 22px; width: auto; display: block; }
+  .bgx-chip .tpl { height: 18px; }
+  .bgx-chip b { font-size: 17px; font-weight: 800; }
+  .bgx-chip .st { color: #FBBC04; letter-spacing: 1px; font-size: 15px; line-height: 1; }
+  .bgx-chip .tps { height: 17px; width: auto; display: block; }
+  .bgx-chip small { color: rgba(255,255,255,.72); font-weight: 600; font-size: 13px; }
   .bgx-card { flex: none; height: 100%; aspect-ratio: 0.66; display: flex; flex-direction: column; align-items: stretch; }
   .bgx-pic { flex: 1; min-height: 0; background: #FFFFFF; border-bottom: 4px solid #FF8A00; display: flex; align-items: center; justify-content: center; padding: 10px; }
   .bgx-pic img { height: 100%; width: 100%; object-fit: contain; display: block; }
   .bgx-logo { flex: none; height: 46px; display: flex; align-items: center; justify-content: center; }
   .bgx-logo img { width: auto; max-width: 92%; display: block; }
   .bgx-model { flex: none; font-family: &quot;Poppins&quot;, Arial, sans-serif; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72); text-align: center; white-space: nowrap; }
-  @media (max-width: 640px) { .bgx-chip { font-size: 12px; padding: 5px 10px; } .bgx-chip img { height: 17px; } .bgx-logo { height: 40px; } .bgx-model { font-size: 11px; } }
+  @media (max-width: 640px) { .bgx-chip { width: 250px; height: 40px; gap: 7px; } .bgx-chip b { font-size: 15px; } .bgx-chip .lg { height: 19px; } .bgx-chip .tpl { height: 15px; } .bgx-chip .tps { height: 14px; } .bgx-chip .st { font-size: 13px; } .bgx-logo { height: 40px; } .bgx-model { font-size: 11px; } }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;bgx&quot;&gt;
   &lt;div class=&quot;bgx-head&quot;&gt;
     &lt;span class=&quot;bgx-eye&quot;&gt;Vaillant Registered Installers&lt;/span&gt;
-    &lt;p class=&quot;bgx-sub&quot;&gt;The boilers we install&lt;/p&gt;
+    &lt;p class=&quot;bgx-sub&quot;&gt;Boiler models we install&lt;/p&gt;
     &lt;div class=&quot;bgx-trust&quot;&gt;
-      &lt;span class=&quot;bgx-chip&quot;&gt;&lt;img src=&quot;https://book.bettergas.co.uk/img/google-g.svg&quot; alt=&quot;Google&quot;&gt;&lt;b&gt;4.9&lt;/b&gt;&lt;span class=&quot;st&quot;&gt;&amp;#9733;&amp;#9733;&amp;#9733;&amp;#9733;&amp;#9733;&lt;/span&gt;&lt;small&gt;60 Google reviews&lt;/small&gt;&lt;/span&gt;
-      &lt;span class=&quot;bgx-chip&quot;&gt;&lt;img src=&quot;https://book.bettergas.co.uk/img/accred/trustpilot.svg&quot; alt=&quot;Trustpilot&quot;&gt;&lt;img class=&quot;tps&quot; src=&quot;https://book.bettergas.co.uk/img/accred/trustpilot-stars-4.5.svg&quot; alt=&quot;TrustScore 4.5 out of 5&quot;&gt;&lt;small&gt;Excellent 4.6&lt;/small&gt;&lt;/span&gt;
+      &lt;span class=&quot;bgx-chip&quot;&gt;&lt;img class=&quot;lg&quot; src=&quot;https://book.bettergas.co.uk/img/google-g.svg&quot; alt=&quot;Google&quot;&gt;&lt;b&gt;4.9&lt;/b&gt;&lt;span class=&quot;st&quot;&gt;&amp;#9733;&amp;#9733;&amp;#9733;&amp;#9733;&amp;#9733;&lt;/span&gt;&lt;small&gt;(60)&lt;/small&gt;&lt;/span&gt;
+      &lt;span class=&quot;bgx-chip&quot;&gt;&lt;img class=&quot;lg tpl&quot; src=&quot;https://book.bettergas.co.uk/img/accred/trustpilot-white.svg&quot; alt=&quot;Trustpilot&quot;&gt;&lt;b&gt;4.6&lt;/b&gt;&lt;img class=&quot;tps&quot; src=&quot;https://book.bettergas.co.uk/img/accred/trustpilot-stars-4.5.svg&quot; alt=&quot;TrustScore 4.5 out of 5&quot;&gt;&lt;small&gt;(22)&lt;/small&gt;&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class=&quot;bgx-view&quot;&gt;
@@ -628,23 +631,30 @@ body {
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</textarea></div></div></section><section class="st ok"><div class="num">9</div><div class="c"><h2>&quot;Get your quote now&quot; navy band</h2>
-<p class="now"><span>ON YOUR PAGE NOW:</span> Button GET IN TOUCH.</p><p class="todo"><span>NOTHING TO DO:</span> Leave it as it is.</p></div></section><section class="st"><div class="num">10</div><div class="c"><h2>&quot;System Boiler Installation&quot; section: the TITLE IS MISSING</h2>
-<p class="now"><span>ON YOUR PAGE NOW:</span> A big empty gap between the small blue label SYSTEM BOILER INSTALLATION and the text &quot;Works with a hot water cylinder...&quot;.</p><p class="todo"><span>DO THIS:</span> Easiest: use this ready-made title. Click the empty title box &gt; delete it (Delete key). Then <b>+ Add</b> &gt; <b>Embed Code</b> &gt; <b>Embed HTML</b> &gt; Enter Code &gt; paste this &gt; Update. Drag it into the gap under the small label. Size: width of the text column, height <b>90</b> on phone, <b>130</b> on computer.</p><iframe loading="lazy" src="blocks/systitle.html" style="height:130px;background:#EEF2F6" title="preview"></iframe><div class="f"><div class="hd"><b>Code to paste</b><button onclick="cp(6,this)">Copy</button></div><textarea id="t6" readonly rows="6">&lt;!DOCTYPE html&gt;
+<p class="now"><span>ON YOUR PAGE NOW:</span> Button GET IN TOUCH.</p><p class="todo"><span>NOTHING TO DO:</span> Leave it as it is.</p></div></section><section class="st"><div class="num">10</div><div class="c"><h2>&quot;System Boiler Installation&quot; section: small label + title + text in ONE code box</h2>
+<p class="now"><span>ON YOUR PAGE NOW:</span> Small label SYSTEM BOILER INSTALLATION, an empty title gap, then &quot;Works with a hot water cylinder...&quot;.</p><p class="todo"><span>DO THIS:</span> Delete the 3 old pieces (click the small label &gt; Delete, the empty title box &gt; Delete, the text &gt; Delete). Then <b>+ Add</b> &gt; <b>Embed Code</b> &gt; <b>Embed HTML</b> &gt; Enter Code &gt; paste this &gt; Update. Put it where they were, width of the text column, height <b>250</b> on phone and <b>260</b> on computer. Nothing to type.</p><iframe loading="lazy" src="blocks/syshead.html" style="height:260px;background:#EEF2F6" title="preview"></iframe><div class="f"><div class="hd"><b>Code to paste</b><button onclick="cp(6,this)">Copy</button></div><textarea id="t6" readonly rows="6">&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;UTF-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&amp;family=Manrope:wght@500&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
 &lt;style&gt;
-  /* Better Gas: &quot;System Boiler Installations&quot; title (navy + orange), sized to fit the box width on every screen */
+  /* Better Gas: System Boiler section heading = small label + title + paragraph in ONE box */
   html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
-  h2 { margin: 0; font-family: &quot;Poppins&quot;, Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em;
-       line-height: 0.98; color: #0B1F3A; font-size: min(60px, 100vw / 7.6); }
-  h2 span { display: block; color: #FF8A00; }
+  .bgh { padding: 2px 0 6px; }
+  .bgh-eye { display: block; font-family: &quot;Poppins&quot;, Arial, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; color: #0B1F3A; margin: 0 0 10px; }
+  .bgh h2 { margin: 0; font-family: &quot;Poppins&quot;, Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 0.98; color: #0B1F3A; font-size: min(60px, 100vw / 7.6); }
+  .bgh h2 span { display: block; color: #FF8A00; }
+  .bgh p { margin: 14px 0 0; font-family: &quot;Manrope&quot;, Arial, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.55; color: #14182B; max-width: 620px; }
+  @media (max-width: 480px) { .bgh-eye { font-size: 13px; } .bgh p { font-size: 17px; } }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;h2&gt;System Boiler &lt;span&gt;Installations&lt;/span&gt;&lt;/h2&gt;
+&lt;div class=&quot;bgh&quot;&gt;
+  &lt;span class=&quot;bgh-eye&quot;&gt;System Boiler Installation&lt;/span&gt;
+  &lt;h2&gt;System Boiler &lt;span&gt;Installations&lt;/span&gt;&lt;/h2&gt;
+  &lt;p&gt;Works with a hot water cylinder. Ideal for larger homes with two or more bathrooms, so several taps and showers can run at the same time.&lt;/p&gt;
+&lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 </textarea></div></div></section><section class="st"><div class="num">11</div><div class="c"><h2>System section: the navy boxes 01 Assessment, 02 ...</h2>
