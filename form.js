@@ -165,9 +165,9 @@
     msg.className = 'msg show ' + (ok ? 'ok' : 'err');
   }
 
-  // 29 Nov: pay-now booking. Repair jobs inside the coverage area can pay the GBP 110 same-day call-out
+  // 29 Nov: pay-now booking. Repair jobs inside the coverage area can pay the GBP 85 same-day call-out
   // (his Stripe payment link) straight after sending; installs get a free survey call; outside the area: call us.
-  var PAY_URL = 'https://buy.stripe.com/8x28wR1AO30R02KdS5cMM03';
+  var PAY_URL = 'https://buy.stripe.com/dRmfZja7kcBraHoaFTcMM1H';   // 19 Dec: £85 call-out (was £110 link 8x28wR1AO30R02KdS5cMM03)
   var REPAIR = ['Boiler repair', 'No heating or hot water', 'Boiler leaking', 'Boiler breakdown', 'Boiler losing pressure',
     'Emergency plumbing', 'Leak or burst pipe', 'Blocked toilet or drain', 'Leak detection', 'Damp patch or stain',
     'General plumbing', 'Central heating repair', 'HIU repair', 'HIU service or repair', 'Heat pump service or repair'];
@@ -192,7 +192,7 @@
     if (payHref) {
       var a = document.createElement('a');
       a.className = 'btn btn-orange paynow'; a.href = payHref; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = 'Pay \u00a3110 now';
+      a.textContent = 'Pay \u00a385 now';
       msg.appendChild(document.createElement('br')); msg.appendChild(a);
     }
     msg.className = 'msg show ok';
@@ -256,7 +256,7 @@
         if (!inside) {
           sayBox('Thanks, we have your details. Your postcode is outside our usual coverage area, so please call us on 0800 059 9951 and we will see if we can help.');
         } else if (REPAIR.indexOf(job) >= 0 && when.indexOf('Today') === 0) {
-          sayBox('Thanks, we have your details. Need an engineer today? Pay the \u00a3110 first-hour call-out & diagnostics fee to book. As soon as your payment comes through, we will call you straight back to confirm your engineer\u2019s arrival time. If we cannot get to you today, we will contact you and arrange the next soonest appointment.',
+          sayBox('Thanks, we have your details. Need an engineer today? Pay the \u00a385 first-hour call-out & diagnostics fee to book. As soon as your payment comes through, we will call you straight back to confirm your engineer\u2019s arrival time. If we cannot get to you today, we will contact you and arrange the next soonest appointment.',
             PAY_URL + (email ? '?prefilled_email=' + encodeURIComponent(email) : ''));
         } else if (REPAIR.indexOf(job) >= 0) {
           sayBox('Thanks, we have your details. We will call you back to arrange a day that suits you.');
