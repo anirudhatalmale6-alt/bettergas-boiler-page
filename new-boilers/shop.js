@@ -26,7 +26,10 @@
         ins = D.installs.filter(function(i){ return i.id === si.value; })[0];
     var lab = D.labour[ins ? ins.labour : m.type];
     tot.textContent = s ? 'from ' + fmt(lab + s.price) : 'from ' + fmt(lab) + ' + boiler';
-    var summary = m.full + (s ? ' ' + s.kw + 'kW' : '') + ' / ' + (ins ? ins.name : '') + (s ? ' / from ' + fmt(lab + s.price) : '');
+    var ex = [], q = function(n){ var el = box.querySelector('[name=' + n + ']'); return el ? el.value : ''; };
+    ex.push('Flue: ' + q('flue')); ex.push('Controls: ' + q('controls')); ex.push('Cylinder: ' + q('cylinder'));
+    var ad = [].map.call(box.querySelectorAll('[name=addon]:checked'), function(c){ return c.value; }); if (ad.length) ex.push('Add-ons: ' + ad.join(', '));
+    var summary = m.full + (s ? ' ' + s.kw + 'kW' : '') + ' / ' + (ins ? ins.name : '') + (s ? ' / from ' + fmt(lab + s.price) : '') + ' / ' + ex.join(' / ');
     if (book) { var f = document.getElementById('qf'); var h = f && f.querySelector('[name=boiler_choice]'); if (h) h.value = summary;
       var d = document.getElementById('details'); if (d && !d.dataset.touched) d.value = 'I would like: ' + summary; }
     var link = D.pay[m.key + '|' + (s ? s.kw : '') + '|' + (ins ? ins.id : '')];
@@ -36,6 +39,7 @@
   if (sb) sb.addEventListener('change', function(){ fillModels(); fillSizes(); update(); });
   if (sm) sm.addEventListener('change', function(){ fillSizes(); update(); });
   sk.addEventListener('change', update); si.addEventListener('change', update);
+  [].forEach.call(box.querySelectorAll('[name=flue],[name=controls],[name=cylinder],[name=addon]'), function(x){ x.addEventListener('change', update); });
   if (sb && box.getAttribute('data-brand')) sb.value = box.getAttribute('data-brand');
   fillModels(box.getAttribute('data-model')); fillSizes(); update();
   // shop filters

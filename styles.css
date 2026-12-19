@@ -276,6 +276,12 @@
   .btn,.eyebrow,.card,.card .tag,.hero-art.photo img,.gallery li,.gallery li span,.sign,.note,.step,
   .alt a,form,input,select,textarea,.choice label,.msg,.brandbar li,.acc,.rev,.rv-box,.plan,.plan .flag,.others a{border-radius:0}
 
+  /* 19 Dec: Boiler Store link in the header */
+  .top .wrap{gap:12px}
+  .top-store{margin-left:auto;color:#fff;font-weight:800;text-decoration:none;border:2px solid var(--orange);padding:8px 12px;border-radius:8px;font-size:14px;white-space:nowrap}
+  .top-store:hover{background:var(--orange);color:var(--navy)}
+  @media (max-width:560px){.top-store{padding:6px 9px;font-size:12px}.top-call small{display:none}}
+
   /* plans */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .plan{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,30,70,.25)}
