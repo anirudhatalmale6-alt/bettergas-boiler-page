@@ -1,0 +1,36 @@
+
+.shop-hero{background:linear-gradient(160deg,#0B1F3A 0%,#12305A 70%,#1C3F73 100%);color:#fff;padding:46px 0 40px}
+.shop-hero h1{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+.shop-hero h1 span{color:#FF8A00}.shop-hero p{max-width:640px;color:rgba(255,255,255,.85);font-size:17px;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.chips li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.pricebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0 0}
+.pricebar div{background:#fff;color:#0B1F3A;padding:14px 16px;border-left:5px solid #FF8A00}.pricebar b{display:block;font-family:Poppins,Arial,sans-serif;font-size:22px}
+.pricebar small{color:#4A5A70;font-weight:600}
+.cfg{background:#fff;border:1px solid #E3E6EF;box-shadow:0 18px 40px -28px rgba(11,31,58,.5);padding:20px;margin:-26px auto 0;position:relative;max-width:1100px}
+.cfg h2{margin:0 0 12px;font-family:Poppins,Arial,sans-serif;font-size:22px;color:#0B1F3A}
+.cfg .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.cfg label{display:block;font-weight:800;font-size:13px;color:#0B1F3A;margin:0 0 4px}
+.cfg select{width:100%;padding:11px 10px;border:1px solid #CBD3DF;border-radius:8px;font:inherit;background:#fff}
+.cfg .total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid #E3E6EF}
+.cfg .total b{font-family:Poppins,Arial,sans-serif;font-size:30px;color:#0B1F3A}.cfg .total small{display:block;color:#4A5A70;font-weight:600}
+.cfg .note{font-size:13px;color:#4A5A70;margin:10px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}.filters button{border:1px solid #CBD3DF;background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;color:#0B1F3A}
+.filters button.on{background:#0B1F3A;color:#fff;border-color:#0B1F3A}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:0 0 30px}
+.mcard{background:#fff;border:1px solid #E3E6EF;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .2s}
+.mcard:hover{box-shadow:0 16px 30px -22px rgba(11,31,58,.6)}.mcard img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.mcard div{padding:12px 14px 14px;border-top:4px solid #FF8A00}.mcard small{color:#4A5A70;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.mcard h3{margin:2px 0 6px;font-family:Poppins,Arial,sans-serif;font-size:18px;color:#0B1F3A}.mcard p{margin:0;font-weight:800;color:#0B1F3A}.mcard p span{color:#FF8A00}
+.mcard em{display:block;font-style:normal;color:#4A5A70;font-size:13px;margin-top:2px}
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;padding:30px 0}
+@media(max-width:820px){.pdp{grid-template-columns:1fr}}
+.pdp .pic img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid #E3E6EF}.pdp h1{font-family:Poppins,Arial,sans-serif;font-size:clamp(28px,4vw,44px);line-height:1.05;margin:4px 0 10px;color:#0B1F3A}
+.pdp .crumbs{font-size:13px;color:#4A5A70}.pdp .crumbs a{color:#4A5A70}
+.pdp .from{font-family:Poppins,Arial,sans-serif;font-size:28px;font-weight:800;color:#0B1F3A;margin:8px 0}.pdp .from span{color:#FF8A00}
+.incl{list-style:none;padding:0;margin:14px 0}.incl li{padding:6px 0 6px 28px;position:relative}.incl li:before{content:"\2713";position:absolute;left:0;color:#FF8A00;font-weight:900}
+.sizes{width:100%;border-collapse:collapse;margin:12px 0}.sizes th,.sizes td{border-bottom:1px solid #E3E6EF;padding:9px 6px;text-align:left}.sizes td:last-child,.sizes th:last-child{text-align:right}
+.brandhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}.brandhead h1{min-width:0;overflow-wrap:anywhere}.brandhead img{height:40px;background:#fff;padding:8px 12px;border-radius:6px}
+.shopfaq details{background:#fff;border:1px solid #E3E6EF;padding:12px 16px;margin:0 0 10px}.shopfaq summary{font-weight:800;cursor:pointer;color:#0B1F3A}
+.plan{background:#0B1F3A;color:#fff;padding:22px;margin:24px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.plan b{font-family:Poppins,Arial,sans-serif;font-size:20px}.plan .btn{width:auto}.plan p{margin:4px 0 0;color:rgba(255,255,255,.8)}
+.paybtn{display:none}.paybtn.on{display:inline-flex}
