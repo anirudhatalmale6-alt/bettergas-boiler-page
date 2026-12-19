@@ -25,7 +25,10 @@
     var m = cur(), s = m.sizes.filter(function(x){ return String(x.kw) === sk.value; })[0],
         ins = D.installs.filter(function(i){ return i.id === si.value; })[0];
     var lab = D.labour[ins ? ins.labour : m.type];
-    tot.textContent = s ? 'from ' + fmt(lab + s.price) : 'from ' + fmt(lab) + ' + boiler';
+    var addSum = [].reduce.call(box.querySelectorAll('[name=addon]:checked'), function(a, c){ return a + (+c.getAttribute('data-price') || 0); }, 0);
+    tot.textContent = s ? 'from ' + fmt(lab + s.price + addSum) : 'from ' + fmt(lab + addSum) + ' + boiler';
+    var pn = box.querySelector('[data-paynote]');
+    if (pn) { pn.hidden = !(s && addSum); pn.textContent = s && addSum ? 'Pay now covers the boiler + installation (' + fmt(lab + s.price) + '). Your add-ons (' + fmt(addSum) + ') are added to your final invoice on installation day.' : ''; }
     var ex = [], q = function(n){ var el = box.querySelector('[name=' + n + ']'); return el ? el.value : ''; };
     ex.push('Flue: ' + q('flue')); ex.push('Controls: ' + q('controls')); ex.push('Cylinder: ' + q('cylinder'));
     var ad = [].map.call(box.querySelectorAll('[name=addon]:checked'), function(c){ return c.value; }); if (ad.length) ex.push('Add-ons: ' + ad.join(', '));

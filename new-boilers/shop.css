@@ -37,3 +37,6 @@
 .plan{background:#0B1F3A;color:#fff;padding:22px;margin:24px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .plan b{font-family:Poppins,Arial,sans-serif;font-size:20px}.plan .btn{width:auto}.plan p{margin:4px 0 0;color:rgba(255,255,255,.8)}
 .paybtn{display:none}.paybtn.on{display:inline-flex}
+.cta2{display:flex;flex-wrap:wrap;gap:10px}.cta2 .btn{width:230px;min-width:0;justify-content:center;text-align:center;margin:0}
+@media(max-width:560px){.cfg .total>div{width:100%}.cta2 .btn{width:100%}}
+.addons .ap{color:#FF8A00;margin-left:2px;white-space:nowrap}.paynote{font-size:13px;color:#0B1F3A;font-weight:700;margin:8px 0 0}
