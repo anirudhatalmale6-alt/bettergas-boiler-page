@@ -5,10 +5,10 @@ h1{margin:0;font-size:24px}main{max-width:760px;margin:0 auto;padding:16px}secti
 h2{font-size:20px;color:#1D2756;margin:0 0 12px}ol{font-size:17px;line-height:1.7;padding-left:22px}b{color:#1D2756}
 button{display:block;width:100%;margin:12px 0;padding:18px;font-size:19px;font-weight:700;background:#FFAB01;color:#1D2756;border:0;cursor:pointer}
 textarea{width:100%;height:220px;font-size:12px;font-family:monospace;box-sizing:border-box}</style></head><body>
-<header><h1>Better Gas &ndash; site code v5.4 (titles never split a word in two, e.g. "Installation-s")</h1></header><main>
+<header><h1>Better Gas &ndash; site code v5.5 (tidy menu when the phone is turned sideways + titles never split a word)</h1></header><main>
 <section><h2>What this does (version 3, 13 Dec)</h2><ol><li>All <b>titles/headings</b> in <b>Poppins</b> (the font of your new logo) on phone, tablet and computer.</li><li>All normal text in <b>Manrope</b>.</li><li>Any leftover old bright blue text becomes your new official navy <b>#0B1F3A</b>.</li></ol></section>
 <section><h2>1. Copy the code</h2><button onclick="cp(this)">Copy code</button>
-<textarea id="code" readonly>&lt;!-- Better Gas v5.4 (titles never split a word over two lines, page titles 10% bigger + closer to the top, man&#x27;s head out of the home picture on computers, orange Leave-a-review button): Poppins everywhere except paragraph text (Manrope), navy Services drop-down with orange writing, old navy/orange -&gt; new #0B1F3A / #FF8A00 - every page and screen size --&gt;
+<textarea id="code" readonly>&lt;!-- Better Gas v5.5 (tidy pop-out menu when the phone is turned sideways, titles never split a word over two lines, page titles 10% bigger + closer to the top, man&#x27;s head out of the home picture on computers, orange Leave-a-review button): Poppins everywhere except paragraph text (Manrope), navy Services drop-down with orange writing, old navy/orange -&gt; new #0B1F3A / #FF8A00 - every page and screen size --&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
 &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
@@ -44,6 +44,14 @@ html body:not(#bg-a):not(#bg-b):not(#bg-c) .wixui-dropdown-menu__item[aria-curre
   background-color: transparent !important;
   letter-spacing: 0.03em !important;
 }
+  /* v5.5: phone turned sideways / tablet (up to 1000px wide) - the pop-out menu panel is narrower than the Services list,
+     so the list ran off the side. Keep every menu list to ONE column that fits the panel. */
+  @media (max-width: 1000px) {
+    [id$=&quot;_r_comp-mtxc6hjb2&quot;] nav.wixui-horizontal-menu, [id$=&quot;_r_comp-mtxc6hjb2&quot;] nav.wixui-horizontal-menu ul { max-width: 100% !important; }
+    [id$=&quot;_r_comp-mtxc6hjb2&quot;] .wixui-dropdown-container { max-width: 100% !important; width: 100% !important; left: 0 !important; right: auto !important; }
+    [id$=&quot;_r_comp-mtxc6hjb2&quot;] ul.wixui-dropdown-menu { grid-template-columns: 1fr !important; width: 100% !important; max-width: 100% !important; }
+    [id$=&quot;_r_comp-mtxc6hjb2&quot;] .wixui-dropdown-menu__item, [id$=&quot;_r_comp-mtxc6hjb2&quot;] .wixui-dropdown-menu__item-label { white-space: normal !important; max-width: 100% !important; }
+  }
 &lt;/style&gt;
 &lt;script&gt;
 (function () {
