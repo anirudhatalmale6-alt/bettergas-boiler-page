@@ -1,0 +1,32 @@
+[
+ {
+  "key": "e1-boiler-not-working",
+  "date": "Tue 5 Jan 2027, 9:30",
+  "subject": "Boiler playing up? 8 checks before you call an engineer"
+ },
+ {
+  "key": "e2-gas-safety",
+  "date": "Tue 19 Jan 2027, 9:30",
+  "subject": "Would you know what to do if you smelled gas?"
+ },
+ {
+  "key": "e3-landlords",
+  "date": "Tue 2 Feb 2027, 9:30",
+  "subject": "Landlords: your gas safety certificate rules in one page"
+ },
+ {
+  "key": "e4-new-boiler-cost",
+  "date": "Tue 16 Feb 2027, 9:30",
+  "subject": "What a new boiler really costs in London (2026 prices)"
+ },
+ {
+  "key": "e5-stopcock",
+  "date": "Tue 2 Mar 2027, 9:30",
+  "subject": "Do you know where your stopcock is?"
+ },
+ {
+  "key": "e6-service",
+  "date": "Tue 16 Mar 2027, 9:30",
+  "subject": "Is your boiler due a service?"
+ }
+]
