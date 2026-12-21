@@ -18,6 +18,7 @@
 .g-cta{background:#0B1F3A;color:#fff;padding:22px;margin:30px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .g-cta b{font-family:Poppins,Arial,sans-serif;font-size:20px}.g-cta p{margin:4px 0 0;color:rgba(255,255,255,.82);font-size:15px}.g-cta .btns{display:flex;flex-wrap:wrap;gap:10px}
 .g-cta .btn{width:auto;margin:0}
+.g-cta .btn-navy{background:transparent;color:#fff;border:2px solid #fff}.g-cta .btn-navy:hover{background:#fff;color:#0B1F3A}
 .g-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 30px}
 .g-card{background:#fff;border:1px solid #E3E6EF;border-top:4px solid #FF8A00;padding:16px;text-decoration:none;color:#14182B;display:block}
 .g-card:hover{box-shadow:0 16px 30px -22px rgba(11,31,58,.6)}.g-card h3{font-family:Poppins,Arial,sans-serif;color:#0B1F3A;font-size:18px;margin:0 0 6px;line-height:1.25}
