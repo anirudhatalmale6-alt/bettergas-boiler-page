@@ -282,6 +282,14 @@
   .top-store:hover{background:var(--orange);color:var(--navy)}
   @media (max-width:560px){.top-store{padding:6px 9px;font-size:12px}.top-call small{display:none}}
 
+  /* 21 Dec: client asked for a modern orange GRADIENT OUTLINE (neon look) on the outlined boxes: Boiler Store + phone button */
+  .top-store,.btn-ghost{position:relative;border-color:transparent!important;background:transparent;
+    box-shadow:0 0 14px rgba(255,138,0,.35),inset 0 0 10px rgba(255,138,0,.12);transition:box-shadow .2s,background .2s}
+  .top-store::before,.btn-ghost::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;
+    background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .top-store:hover,.btn-ghost:hover{background:rgba(255,138,0,.12);color:#fff;box-shadow:0 0 22px rgba(255,138,0,.6),inset 0 0 12px rgba(255,138,0,.2)}
+
   /* plans */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .plan{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,30,70,.25)}

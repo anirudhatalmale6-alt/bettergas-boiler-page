@@ -1,0 +1,4 @@
+
+.cyl-badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.cyl-badges span{background:#fff;color:#0B1F3A;border-left:4px solid #FF8A00;padding:6px 10px;font-weight:800;font-size:13px}
+.cyl-note{font-size:13px;color:#4A5A70;margin:8px 0 0}
+.mcard .pic-ph{aspect-ratio:1/1;background:linear-gradient(160deg,#EEF1FA,#DCE2EE);display:flex;align-items:center;justify-content:center;color:#0B1F3A;font-weight:800}
