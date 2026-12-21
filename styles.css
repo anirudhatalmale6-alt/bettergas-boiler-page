@@ -290,6 +290,39 @@
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
   .top-store:hover,.btn-ghost:hover{background:rgba(255,138,0,.12);color:#fff;box-shadow:0 0 22px rgba(255,138,0,.6),inset 0 0 12px rgba(255,138,0,.2)}
 
+  /* 21 Dec (2): client: "change ALL the white boxes / white outlines to our new gradient orange outline" (booking site, stores, guides) */
+  html body .eyebrow, html body .chips li, html body .pricebar > div, html body .g-cta .btn-navy, html body .plan .btn-navy,
+  html body .cyl-badges span, html body .g-keys, html body .mcard, html body .g-card, html body .cfg, html body .revband,
+  html body .g-faq details, html body .shopfaq details, html body .g-box, html body .vri {
+    position:relative;border-color:transparent!important;border-left-color:transparent!important;border-top-color:transparent!important}
+  html body .eyebrow::before, html body .chips li::before, html body .pricebar > div::before, html body .g-cta .btn-navy::before, html body .plan .btn-navy::before,
+  html body .cyl-badges span::before, html body .g-keys::before, html body .mcard::before, html body .g-card::before, html body .cfg::before, html body .revband::before,
+  html body .g-faq details::before, html body .shopfaq details::before, html body .g-box::before, html body .vri::before {
+    content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;z-index:1;
+    background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  /* boxes that sit on navy: no white fill any more, navy glass + gradient outline + white writing */
+  html body .eyebrow, html body .chips li{background:rgba(11,31,58,.55);box-shadow:0 0 12px rgba(255,138,0,.28)}
+  html body .pricebar > div{background:rgba(11,31,58,.6);color:#fff;border:0;box-shadow:0 0 14px rgba(255,138,0,.25)}
+  html body .pricebar > div b{color:#fff}html body .pricebar > div small{color:rgba(255,255,255,.78)}html body .pricebar > div a{color:#FF8A00!important}
+  html body .g-cta .btn-navy, html body .plan .btn-navy{background:transparent;color:#fff;border:2px solid transparent;box-shadow:0 0 14px rgba(255,138,0,.35)}
+  html body .g-cta .btn-navy:hover, html body .plan .btn-navy:hover{background:rgba(255,138,0,.12)}
+  html body .g-keys{border:2px solid transparent;box-shadow:0 0 16px rgba(255,138,0,.22)}
+  /* boxes on white pages: keep the white card, swap the orange bar / grey line for the gradient outline */
+  html body .mcard, html body .g-card{border:2px solid transparent}html body .mcard div{border-top:0}
+  html body .cyl-badges span{background:#fff;border:2px solid transparent;border-radius:6px}
+  html body .g-faq details, html body .shopfaq details, html body .revband, html body .g-box{border:2px solid transparent;border-radius:6px}
+  html body .cfg{border:2px solid transparent}
+  /* home + service pages: cards, accreditation tiles, signs, steps, review slides, the quote form, brand cards */
+  html body .card, html body .acc, html body .sign, html body #qf, html body .alt a, html body .brandbar .bs-track li{
+    position:relative;border-color:transparent!important;border-bottom-color:transparent!important}
+  html body .card::before, html body .acc::before, html body .sign::before, html body #qf::before, html body .alt a::before, html body .brandbar .bs-track li::before{
+    content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;z-index:1;
+    background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  html body .alt a{box-shadow:0 0 12px rgba(255,138,0,.25)}
+  html body .step, html body .btn-ghost-dark{border:2px solid transparent;border-image:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%) 1}
+
   /* plans */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .plan{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,30,70,.25)}
