@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+
+  .bettergas-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    background: #FFFFFF;
+    border: 1px solid #E0E5EC;
+  }
+
+  .bettergas-stat {
+    position: relative;
+
+    min-height: 125px;
+    padding: 34px 34px 24px;
+
+    background: #FFFFFF;
+    border-right: 1px solid #E0E5EC;
+  }
+
+  .bettergas-stat:last-child {
+    border-right: none;
+  }
+
+  .bettergas-stat::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 34px;
+
+    width: 45px;
+    height: 3px;
+
+    background: #FF8A00;
+  }
+
+  .bettergas-stat-title {
+    margin: 0 0 18px;
+
+    color: #0B1F3A;
+
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.05;
+
+    letter-spacing: -0.03em;
+  }
+
+  .bettergas-stat-label {
+    margin: 0;
+
+    color: #748095;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .bettergas-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bettergas-stat:nth-child(2) {
+      border-right: none;
+    }
+
+    .bettergas-stat:nth-child(1),
+    .bettergas-stat:nth-child(2) {
+      border-bottom: 1px solid #E0E5EC;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .bettergas-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-stat {
+      min-height: 105px;
+      padding: 28px 24px 20px;
+
+      border-right: none;
+      border-bottom: 1px solid #E0E5EC;
+    }
+
+    .bettergas-stat:last-child {
+      border-bottom: none;
+    }
+
+    .bettergas-stat::before {
+      left: 24px;
+      width: 38px;
+    }
+
+    .bettergas-stat-title {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .bettergas-stat-label {
+      font-size: 11px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-stats">
+
+  <div class="bettergas-stat">
+    <h3 class="bettergas-stat-title">24 / 7</h3>
+    <p class="bettergas-stat-label">Emergency Availability</p>
+  </div>
+
+  <div class="bettergas-stat">
+    <h3 class="bettergas-stat-title">8 Years</h3>
+    <p class="bettergas-stat-label">Established Experience</p>
+  </div>
+
+  <div class="bettergas-stat">
+    <h3 class="bettergas-stat-title">Gas Safe</h3>
+    <p class="bettergas-stat-label">Registered No. 630941</p>
+  </div>
+
+  <div class="bettergas-stat">
+    <h3 class="bettergas-stat-title">Domestic + Commercial</h3>
+    <p class="bettergas-stat-label">Qualified Engineering</p>
+  </div>
+
+</div>
+
+<script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+<style>/* 21 Dec: Better Gas orange GRADIENT outline on white outlines, orange outlines and white cards */
+.bgx-g{border-color:transparent!important}
+.bgx-g::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bgx-g.bgx-a::before{content:none}
+.bgx-g.bgx-a::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+</style>
+<script>(function(){function P(c){var m=/rgba?\(([^)]+)\)/.exec(c||'');return m?m[1].split(',').map(parseFloat):null}
+function W(c){var p=P(c);return p&&p[0]>240&&p[1]>240&&p[2]>240&&(p.length<4||p[3]>.3)}
+function O(c){var p=P(c);return p&&p[0]>=250&&p[1]>=120&&p[1]<=180&&p[2]<30&&(p.length<4||p[3]>.5)}
+function G(c){var p=P(c);return p&&p[0]>190&&p[0]<250&&p[1]>190&&p[2]>190&&(p.length<4||p[3]>.3)}
+function C(c){var p=P(c);return !p||(p.length===4&&p[3]<.15)}
+function WB(c){var p=P(c);return p&&p[0]>=245&&p[1]>=245&&p[2]>=245&&(p.length<4||p[3]>.9)}
+function mark(e,cs){if(e.getAttribute('data-bgx'))return;var b=getComputedStyle(e,'::before').content;if(b&&b!=='none'&&b!=='normal'){var a=getComputedStyle(e,'::after').content;if(a&&a!=='none'&&a!=='normal')return;e.classList.add('bgx-a')}if(cs.position==='static')e.style.setProperty('position','relative','important');e.setAttribute('data-bgx','1');e.classList.add('bgx-g')}
+function run(){var els=document.body?document.body.querySelectorAll('*'):[];for(var i=0;i<els.length;i++){var e=els[i];if(/^(SCRIPT|STYLE|IMG|SVG|PATH|INPUT|SELECT|TEXTAREA|IFRAME|BR|HR)$/i.test(e.tagName))continue;var cs=getComputedStyle(e),bw=parseFloat(cs.borderTopWidth)||0;if(bw<1)continue;var r=e.getBoundingClientRect();if(r.width<40||r.height<24)continue;
+var bc=cs.borderTopColor,bg=cs.backgroundColor;
+if((W(bc)&&C(bg))||(O(bc)&&!O(bg)&&(r.height>50||e.tagName==='A'||e.tagName==='BUTTON'))||(G(bc)&&WB(bg)&&r.width>=150&&r.height>=80))mark(e,cs)}}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);setTimeout(run,800)})();</script>
+</body>
+</html>

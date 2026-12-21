@@ -1,0 +1,2380 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Better Gas - gradient outline boxes</title>
+<style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:22px}
+main{max-width:760px;margin:0 auto;padding:16px}section{background:#fff;padding:16px;margin:0 0 22px}h2{margin:0 0 6px;color:#0B1F3A;font-size:19px}
+iframe{width:100%;height:520px;border:1px solid #DDE2EE}button{display:block;width:100%;margin:10px 0 0;padding:16px;font-size:18px;font-weight:700;background:#FF8A00;color:#0B1F3A;border:0;cursor:pointer}
+textarea{position:absolute;left:-9999px;width:10px;height:10px}</style></head><body>
+<header><h1>Better Gas &ndash; 4 code boxes with the orange gradient outline (21 Dec)</h1></header><main>
+<section><p>The site code (v5.8) already changes the normal Wix buttons and boxes. These 4 are code boxes, so they need the new code pasted once each. Nothing else changes in them, only the outlines.</p></section>
+<section><h2>1. HOME page</h2><p>Box: the &quot;24/7 Emergency availability / 8 Years / Gas Safe&quot; stats box (near the top). Click it in Wix &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste &gt; <b>Update</b>.</p>
+<iframe loading="lazy" src="blocks/stats.html" style="background:#FFFFFF" title="stats"></iframe>
+<button onclick="cp('stats',this)">Copy code</button><textarea id="stats" readonly>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+  }
+
+  .bettergas-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    background: #FFFFFF;
+    border: 1px solid #E0E5EC;
+  }
+
+  .bettergas-stat {
+    position: relative;
+
+    min-height: 125px;
+    padding: 34px 34px 24px;
+
+    background: #FFFFFF;
+    border-right: 1px solid #E0E5EC;
+  }
+
+  .bettergas-stat:last-child {
+    border-right: none;
+  }
+
+  .bettergas-stat::before {
+    content: &quot;&quot;;
+
+    position: absolute;
+    top: 0;
+    left: 34px;
+
+    width: 45px;
+    height: 3px;
+
+    background: #FF8A00;
+  }
+
+  .bettergas-stat-title {
+    margin: 0 0 18px;
+
+    color: #0B1F3A;
+
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.05;
+
+    letter-spacing: -0.03em;
+  }
+
+  .bettergas-stat-label {
+    margin: 0;
+
+    color: #748095;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .bettergas-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bettergas-stat:nth-child(2) {
+      border-right: none;
+    }
+
+    .bettergas-stat:nth-child(1),
+    .bettergas-stat:nth-child(2) {
+      border-bottom: 1px solid #E0E5EC;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .bettergas-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-stat {
+      min-height: 105px;
+      padding: 28px 24px 20px;
+
+      border-right: none;
+      border-bottom: 1px solid #E0E5EC;
+    }
+
+    .bettergas-stat:last-child {
+      border-bottom: none;
+    }
+
+    .bettergas-stat::before {
+      left: 24px;
+      width: 38px;
+    }
+
+    .bettergas-stat-title {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .bettergas-stat-label {
+      font-size: 11px;
+    }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div class=&quot;bettergas-stats&quot;&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;24 / 7&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Emergency Availability&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;8 Years&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Established Experience&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Gas Safe&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Registered No. 630941&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Domestic + Commercial&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Qualified Engineering&lt;/p&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;style&gt;/* 21 Dec: Better Gas orange GRADIENT outline on white outlines, orange outlines and white cards */
+.bgx-g{border-color:transparent!important}
+.bgx-g::before{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bgx-g.bgx-a::before{content:none}
+.bgx-g.bgx-a::after{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+&lt;/style&gt;
+&lt;script&gt;(function(){function P(c){var m=/rgba?\(([^)]+)\)/.exec(c||&#x27;&#x27;);return m?m[1].split(&#x27;,&#x27;).map(parseFloat):null}
+function W(c){var p=P(c);return p&amp;&amp;p[0]&gt;240&amp;&amp;p[1]&gt;240&amp;&amp;p[2]&gt;240&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function O(c){var p=P(c);return p&amp;&amp;p[0]&gt;=250&amp;&amp;p[1]&gt;=120&amp;&amp;p[1]&lt;=180&amp;&amp;p[2]&lt;30&amp;&amp;(p.length&lt;4||p[3]&gt;.5)}
+function G(c){var p=P(c);return p&amp;&amp;p[0]&gt;190&amp;&amp;p[0]&lt;250&amp;&amp;p[1]&gt;190&amp;&amp;p[2]&gt;190&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function C(c){var p=P(c);return !p||(p.length===4&amp;&amp;p[3]&lt;.15)}
+function WB(c){var p=P(c);return p&amp;&amp;p[0]&gt;=245&amp;&amp;p[1]&gt;=245&amp;&amp;p[2]&gt;=245&amp;&amp;(p.length&lt;4||p[3]&gt;.9)}
+function mark(e,cs){if(e.getAttribute(&#x27;data-bgx&#x27;))return;var b=getComputedStyle(e,&#x27;::before&#x27;).content;if(b&amp;&amp;b!==&#x27;none&#x27;&amp;&amp;b!==&#x27;normal&#x27;){var a=getComputedStyle(e,&#x27;::after&#x27;).content;if(a&amp;&amp;a!==&#x27;none&#x27;&amp;&amp;a!==&#x27;normal&#x27;)return;e.classList.add(&#x27;bgx-a&#x27;)}if(cs.position===&#x27;static&#x27;)e.style.setProperty(&#x27;position&#x27;,&#x27;relative&#x27;,&#x27;important&#x27;);e.setAttribute(&#x27;data-bgx&#x27;,&#x27;1&#x27;);e.classList.add(&#x27;bgx-g&#x27;)}
+function run(){var els=document.body?document.body.querySelectorAll(&#x27;*&#x27;):[];for(var i=0;i&lt;els.length;i++){var e=els[i];if(/^(SCRIPT|STYLE|IMG|SVG|PATH|INPUT|SELECT|TEXTAREA|IFRAME|BR|HR)$/i.test(e.tagName))continue;var cs=getComputedStyle(e),bw=parseFloat(cs.borderTopWidth)||0;if(bw&lt;1)continue;var r=e.getBoundingClientRect();if(r.width&lt;40||r.height&lt;24)continue;
+var bc=cs.borderTopColor,bg=cs.backgroundColor;
+if((W(bc)&amp;&amp;C(bg))||(O(bc)&amp;&amp;!O(bg)&amp;&amp;(r.height&gt;50||e.tagName===&#x27;A&#x27;||e.tagName===&#x27;BUTTON&#x27;))||(G(bc)&amp;&amp;WB(bg)&amp;&amp;r.width&gt;=150&amp;&amp;r.height&gt;=80))mark(e,cs)}}
+if(document.readyState!==&#x27;loading&#x27;)run();else document.addEventListener(&#x27;DOMContentLoaded&#x27;,run);window.addEventListener(&#x27;load&#x27;,run);setTimeout(run,800)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></section>
+<section><h2>2. HOME page (and the same review box on the BOILER INSTALLATION page)</h2><p>Box: the Google review cards. Click it in Wix &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste &gt; <b>Update</b>.</p>
+<iframe loading="lazy" src="blocks/reviews.html" style="background:#FFFFFF" title="reviews"></iframe>
+<button onclick="cp('reviews',this)">Copy code</button><textarea id="reviews" readonly>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  background:transparent;
+  font-family:&quot;Manrope&quot;,Arial,sans-serif;
+}
+
+.bettergas-reviews-carousel{
+  width:100%;
+  overflow:hidden;
+  background:transparent;
+  padding:14px 0 24px;
+  position:relative;
+}
+
+
+/* subtle edge fades */
+
+.bettergas-reviews-carousel::before,
+.bettergas-reviews-carousel::after{
+  content:&quot;&quot;;
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:55px;
+  z-index:5;
+  pointer-events:none;
+}
+
+.bettergas-reviews-carousel::before{
+  left:0;
+
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,.95),
+    rgba(255,255,255,0)
+  );
+}
+
+.bettergas-reviews-carousel::after{
+  right:0;
+
+  background:linear-gradient(
+    270deg,
+    rgba(255,255,255,.95),
+    rgba(255,255,255,0)
+  );
+}
+
+
+/* ===============================
+   TRACK
+================================ */
+
+.reviews-track{
+  display:flex;
+  width:max-content;
+  will-change:transform;
+
+  animation:
+    reviewScroll 58s linear infinite;
+}
+
+.bettergas-reviews-carousel:hover .reviews-track{
+  animation-play-state:paused;
+}
+
+.reviews-set{
+  display:flex;
+  gap:15px;
+  padding-right:15px;
+  flex-shrink:0;
+}
+
+@keyframes reviewScroll{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-50%);
+  }
+
+}
+
+
+/* ===============================
+   CARD
+================================ */
+
+.review-card{
+  position:relative;
+
+  width:285px;
+  min-height:280px;
+
+  flex-shrink:0;
+
+  padding:26px;
+
+  display:flex;
+  flex-direction:column;
+
+  background:#FFFFFF;
+
+  border:1px solid #DFE5ED;
+
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease,
+    border-color .28s ease;
+}
+
+.review-card:hover{
+  transform:translateY(-5px);
+
+  border-color:rgba(11, 31, 58,.28);
+
+  box-shadow:
+    0 18px 45px rgba(4,34,78,.11);
+}
+
+
+/* amber top accent */
+
+.review-card::before{
+  content:&quot;&quot;;
+
+  position:absolute;
+
+  top:0;
+  left:26px;
+
+  width:38px;
+  height:3px;
+
+  background:#FF8A00;
+}
+
+
+/* ===============================
+   TOP
+================================ */
+
+.review-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:12px;
+
+  margin-bottom:22px;
+}
+
+.review-stars{
+  color:#FF8A00;
+
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.google-label{
+  color:#0B1F3A;
+
+  font-size:8.5px;
+  font-weight:800;
+
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+
+/* ===============================
+   REVIEW BODY
+================================ */
+
+.review-text{
+  margin:0;
+
+  flex-grow:1;
+
+  color:#0B1F3A;
+
+  font-size:13px;
+  font-weight:500;
+  line-height:1.72;
+}
+
+
+/* ===============================
+   AUTHOR
+================================ */
+
+.review-author{
+  display:flex;
+  align-items:center;
+
+  gap:11px;
+
+  margin-top:26px;
+  padding-top:17px;
+
+  border-top:1px solid #E5EAF0;
+}
+
+.author-circle{
+  width:34px;
+  height:34px;
+
+  flex-shrink:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  background: #0B1F3A;
+
+  color: #FF8A00;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.author-info strong{
+  display:block;
+
+  color:#0B1F3A;
+
+  font-size:10.5px;
+  font-weight:800;
+}
+
+.author-info span{
+  display:block;
+
+  margin-top:2px;
+
+  color:#7C8798;
+
+  font-size:8.5px;
+}
+
+
+/* ===============================
+   FEATURED NAVY CARDS
+================================ */
+
+.review-card.featured{
+  background:
+    linear-gradient(
+      145deg,
+      #0B1F3A,
+      #12305A
+    );
+
+  border-color:transparent;
+}
+
+.review-card.featured .review-text,
+.review-card.featured .author-info strong{
+  color:#FFFFFF;
+}
+
+.review-card.featured .author-info span{
+  color:rgba(255,255,255,.55);
+}
+
+.review-card.featured .review-author{
+  border-color:rgba(255,255,255,.15);
+}
+
+.review-card.featured .google-label{
+  color:#FF8A00;
+}
+
+.review-card.featured .author-circle{
+  background:rgba(255,255,255,.12);
+  color:#FFFFFF;
+}
+
+
+/* ===============================
+   MOBILE ONLY
+================================ */
+
+@media(max-width:700px){
+
+  html,
+  body{
+    width:100% !important;
+    max-width:100% !important;
+
+    height:auto !important;
+    min-height:0 !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    overflow:hidden !important;
+    overflow-x:hidden !important;
+    overflow-y:hidden !important;
+
+    overscroll-behavior:none !important;
+    overscroll-behavior-x:none !important;
+    overscroll-behavior-y:none !important;
+
+    -webkit-overflow-scrolling:auto !important;
+
+    scrollbar-width:none !important;
+    -ms-overflow-style:none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar{
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
+  }
+
+
+  .bettergas-reviews-carousel{
+    width:100%;
+    max-width:100%;
+
+    height:auto !important;
+    min-height:0 !important;
+
+    margin:0;
+    padding:6px 0 8px;
+
+    overflow:hidden !important;
+    overflow-x:hidden !important;
+    overflow-y:hidden !important;
+
+    overscroll-behavior:none !important;
+  }
+
+
+  .bettergas-reviews-carousel::before,
+  .bettergas-reviews-carousel::after{
+    width:18px;
+  }
+
+
+  .reviews-track{
+    width:max-content;
+
+    height:auto !important;
+    min-height:0 !important;
+
+    margin:0;
+    padding:0;
+
+    align-items:stretch;
+
+    animation-duration:48s;
+
+    overflow:visible !important;
+  }
+
+
+  .reviews-set{
+    height:auto !important;
+    min-height:0 !important;
+
+    gap:10px;
+    padding-right:10px;
+
+    margin:0;
+
+    align-items:stretch;
+
+    flex-shrink:0;
+  }
+
+
+  .review-card{
+    width:245px;
+
+    min-height:0 !important;
+    height:auto !important;
+
+    margin:0;
+    padding:18px;
+
+    overflow:hidden !important;
+    overflow-x:hidden !important;
+    overflow-y:hidden !important;
+
+    overscroll-behavior:none !important;
+  }
+
+
+  .review-card:hover{
+    transform:none;
+
+    border-color:#DFE5ED;
+
+    box-shadow:none;
+  }
+
+
+  .review-card.featured:hover{
+    border-color:transparent;
+  }
+
+
+  .review-card::before{
+    left:18px;
+
+    width:32px;
+    height:3px;
+  }
+
+
+  .review-top{
+    gap:8px;
+
+    margin-bottom:14px;
+  }
+
+
+  .review-stars{
+    font-size:11px;
+    letter-spacing:1.5px;
+  }
+
+
+  .google-label{
+    font-size:7.5px;
+  }
+
+
+  .review-text{
+    font-size:11px;
+    line-height:1.5;
+  }
+
+
+  .review-author{
+    gap:9px;
+
+    margin-top:18px;
+    padding-top:12px;
+  }
+
+
+  .author-circle{
+    width:30px;
+    height:30px;
+
+    font-size:8px;
+  }
+
+
+  .author-info strong{
+    font-size:9.5px;
+  }
+
+
+  .author-info span{
+    font-size:7.5px;
+  }
+
+}
+
+
+/* accessibility */
+
+@media(prefers-reduced-motion:reduce){
+
+  .reviews-track{
+    animation-play-state:paused;
+  }
+
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+
+&lt;body&gt;
+
+
+&lt;section class=&quot;bettergas-reviews-carousel&quot;&gt;
+
+
+  &lt;div class=&quot;reviews-track&quot; id=&quot;reviewsTrack&quot;&gt;
+
+
+    &lt;div class=&quot;reviews-set&quot; id=&quot;reviewsSet&quot;&gt;
+
+
+      &lt;!-- 01 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Impressed with the attention to detail and the finished work.
+          The project was completed within the agreed timeframe.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;JM&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Josh Murillo&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 02 --&gt;
+
+      &lt;article class=&quot;review-card featured&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Thorough, knowledgeable and professional service.
+          The issue was dealt with promptly and everything was left tidy.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;MG&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Mhamad Ghayad&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 03 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Brendan was punctual, skilled and efficient when resolving
+          the plumbing problem, with very clear communication throughout.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;JT&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Official JTempz&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 04 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Help was available at short notice over the weekend
+          and the work was completed brilliantly.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;WS&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;William Stewart&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 05 --&gt;
+
+      &lt;article class=&quot;review-card featured&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Great service from Brendan, with proactive problem solving
+          and a reassuring, professional approach.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;E&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Enrico&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 06 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Very professional and friendly service with an excellent
+          standard of work. Happy to recommend Better Gas.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;CG&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Chris Gordon&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 07 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          The team installed a new boiler quickly and also resolved
+          a leak. A service they would happily use again.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;DO&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Dionne Ower&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 08 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Straightforward, helpful service from a team that gets on
+          with the job efficiently.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;SM&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Simon Mumford&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 09 --&gt;
+
+      &lt;article class=&quot;review-card featured&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Friendly, available and punctual throughout a boiler replacement,
+          with strong professionalism and good value.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;PM&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Panita Mangkarudon&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 10 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          A perfect job and a company the customer would confidently recommend.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;CC&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Charnelle Campbell&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 11 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          A positive experience with Better Gas and a job completed
+          to a standard worth recommending.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;AM&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;Alex Miha&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;!-- 12 --&gt;
+
+      &lt;article class=&quot;review-card&quot;&gt;
+
+        &lt;div class=&quot;review-top&quot;&gt;
+          &lt;div class=&quot;review-stars&quot;&gt;★★★★★&lt;/div&gt;
+          &lt;div class=&quot;google-label&quot;&gt;Google Review&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;p class=&quot;review-text&quot;&gt;
+          Excellent work and a straightforward positive experience
+          with the Better Gas team.
+        &lt;/p&gt;
+
+        &lt;div class=&quot;review-author&quot;&gt;
+
+          &lt;div class=&quot;author-circle&quot;&gt;1C&lt;/div&gt;
+
+          &lt;div class=&quot;author-info&quot;&gt;
+            &lt;strong&gt;1click Srl&lt;/strong&gt;
+            &lt;span&gt;Google Customer&lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+    &lt;/div&gt;
+
+
+  &lt;/div&gt;
+
+
+&lt;/section&gt;
+
+
+&lt;script&gt;
+
+const track = document.getElementById(&quot;reviewsTrack&quot;);
+const originalSet = document.getElementById(&quot;reviewsSet&quot;);
+
+/*
+  Clone the entire review set.
+  Two identical sequences create the seamless loop.
+*/
+
+const clonedSet = originalSet.cloneNode(true);
+
+clonedSet.removeAttribute(&quot;id&quot;);
+clonedSet.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+
+track.appendChild(clonedSet);
+
+&lt;/script&gt;
+
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;style&gt;/* 21 Dec: Better Gas orange GRADIENT outline on white outlines, orange outlines and white cards */
+.bgx-g{border-color:transparent!important}
+.bgx-g::before{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bgx-g.bgx-a::before{content:none}
+.bgx-g.bgx-a::after{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+&lt;/style&gt;
+&lt;script&gt;(function(){function P(c){var m=/rgba?\(([^)]+)\)/.exec(c||&#x27;&#x27;);return m?m[1].split(&#x27;,&#x27;).map(parseFloat):null}
+function W(c){var p=P(c);return p&amp;&amp;p[0]&gt;240&amp;&amp;p[1]&gt;240&amp;&amp;p[2]&gt;240&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function O(c){var p=P(c);return p&amp;&amp;p[0]&gt;=250&amp;&amp;p[1]&gt;=120&amp;&amp;p[1]&lt;=180&amp;&amp;p[2]&lt;30&amp;&amp;(p.length&lt;4||p[3]&gt;.5)}
+function G(c){var p=P(c);return p&amp;&amp;p[0]&gt;190&amp;&amp;p[0]&lt;250&amp;&amp;p[1]&gt;190&amp;&amp;p[2]&gt;190&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function C(c){var p=P(c);return !p||(p.length===4&amp;&amp;p[3]&lt;.15)}
+function WB(c){var p=P(c);return p&amp;&amp;p[0]&gt;=245&amp;&amp;p[1]&gt;=245&amp;&amp;p[2]&gt;=245&amp;&amp;(p.length&lt;4||p[3]&gt;.9)}
+function mark(e,cs){if(e.getAttribute(&#x27;data-bgx&#x27;))return;var b=getComputedStyle(e,&#x27;::before&#x27;).content;if(b&amp;&amp;b!==&#x27;none&#x27;&amp;&amp;b!==&#x27;normal&#x27;){var a=getComputedStyle(e,&#x27;::after&#x27;).content;if(a&amp;&amp;a!==&#x27;none&#x27;&amp;&amp;a!==&#x27;normal&#x27;)return;e.classList.add(&#x27;bgx-a&#x27;)}if(cs.position===&#x27;static&#x27;)e.style.setProperty(&#x27;position&#x27;,&#x27;relative&#x27;,&#x27;important&#x27;);e.setAttribute(&#x27;data-bgx&#x27;,&#x27;1&#x27;);e.classList.add(&#x27;bgx-g&#x27;)}
+function run(){var els=document.body?document.body.querySelectorAll(&#x27;*&#x27;):[];for(var i=0;i&lt;els.length;i++){var e=els[i];if(/^(SCRIPT|STYLE|IMG|SVG|PATH|INPUT|SELECT|TEXTAREA|IFRAME|BR|HR)$/i.test(e.tagName))continue;var cs=getComputedStyle(e),bw=parseFloat(cs.borderTopWidth)||0;if(bw&lt;1)continue;var r=e.getBoundingClientRect();if(r.width&lt;40||r.height&lt;24)continue;
+var bc=cs.borderTopColor,bg=cs.backgroundColor;
+if((W(bc)&amp;&amp;C(bg))||(O(bc)&amp;&amp;!O(bg)&amp;&amp;(r.height&gt;50||e.tagName===&#x27;A&#x27;||e.tagName===&#x27;BUTTON&#x27;))||(G(bc)&amp;&amp;WB(bg)&amp;&amp;r.width&gt;=150&amp;&amp;r.height&gt;=80))mark(e,cs)}}
+if(document.readyState!==&#x27;loading&#x27;)run();else document.addEventListener(&#x27;DOMContentLoaded&#x27;,run);window.addEventListener(&#x27;load&#x27;,run);setTimeout(run,800)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></section>
+<section><h2>3. HOME page</h2><p>Box: the &quot;Qualifications &amp; Memberships&quot; box. Click it in Wix &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste &gt; <b>Update</b>.</p>
+<iframe loading="lazy" src="blocks/qualifications.html" style="background:#FFFFFF" title="qualifications"></iframe>
+<button onclick="cp('qualifications',this)">Copy code</button><textarea id="qualifications" readonly>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Poppins:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+    color: #0B1F3A;
+  }
+
+  .bettergas-certifications {
+    width: 100%;
+    background: #ffffff;
+    padding: 78px 20px 82px;
+  }
+
+  .bettergas-certifications-inner {
+    width: min(1040px, 100%);
+    margin: 0 auto;
+  }
+
+  .bettergas-certifications-head {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .bettergas-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 16px;
+
+    color: #0B1F3A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .bettergas-eyebrow::before {
+    content: &quot;&quot;;
+    width: 26px;
+    height: 2px;
+    background: #FF8A00;
+  }
+
+  .bettergas-certifications-head h2 {
+    margin: 0 0 16px;
+
+    color: #0B1F3A;
+    font-family: &quot;Poppins&quot;, Arial, sans-serif;
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .bettergas-certifications-head p {
+    margin: 0 auto;
+    max-width: 680px;
+
+    color: #6E798C;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  .bettergas-cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .bettergas-cert-card {
+    min-height: 250px;
+    padding: 28px;
+
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: center;
+    gap: 24px;
+
+    background: #F7F9FC;
+    border: 1px solid #DFE5ED;
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .bettergas-cert-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(11, 31, 58, 0.20);
+    box-shadow: 0 18px 45px rgba(4, 34, 78, 0.08);
+  }
+
+  .bettergas-cert-logo-box {
+    position: relative;
+
+    height: 115px;
+    padding: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 1px solid #E5EAF1;
+  }
+
+  .bettergas-cert-logo-box::before {
+    content: &quot;&quot;;
+    position: absolute;
+    top: 0;
+    left: 18px;
+
+    width: 34px;
+    height: 3px;
+
+    background: #FF8A00;
+  }
+
+  .bettergas-cert-logo-box img {
+    max-width: 100%;
+    max-height: 72px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .bettergas-cert-copy h3 {
+    margin: 0 0 10px;
+
+    color: #0B1F3A;
+    font-family: &quot;Poppins&quot;, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .bettergas-cert-copy p {
+    margin: 0;
+
+    color: #6E798C;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 850px) {
+    .bettergas-cert-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-cert-card {
+      min-height: 220px;
+    }
+  }
+
+
+  /* ==========================
+     MOBILE ONLY
+  ========================== */
+
+  @media (max-width: 560px) {
+
+    html,
+    body {
+      width: 100% !important;
+      max-width: 100% !important;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+      overscroll-behavior-x: none !important;
+      overscroll-behavior-y: none !important;
+
+      -webkit-overflow-scrolling: auto !important;
+
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    .bettergas-certifications {
+      width: 100%;
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 12px 10px 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-certifications-inner {
+      width: 100%;
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-certifications-head {
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0 auto 16px;
+      padding: 0;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-eyebrow {
+      gap: 7px;
+
+      margin: 0 0 8px;
+
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .bettergas-eyebrow::before {
+      width: 18px;
+      height: 2px;
+    }
+
+    .bettergas-certifications-head h2 {
+      margin: 0 0 8px;
+
+      font-size: 27px;
+      line-height: 1.02;
+
+      letter-spacing: -0.04em;
+    }
+
+    .bettergas-certifications-head p {
+      max-width: 100%;
+
+      margin: 0;
+
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .bettergas-cert-grid {
+      grid-template-columns: 1fr;
+
+      gap: 8px;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-cert-card {
+      grid-template-columns: 1fr;
+
+      gap: 9px;
+
+      min-height: 0 !important;
+      height: auto !important;
+
+      margin: 0;
+      padding: 12px;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-cert-card:hover {
+      transform: none;
+      border-color: #DFE5ED;
+      box-shadow: none;
+    }
+
+    .bettergas-cert-logo-box {
+      width: 100%;
+
+      height: 68px;
+      min-height: 0 !important;
+
+      padding: 9px;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-cert-logo-box::before {
+      left: 12px;
+
+      width: 24px;
+      height: 2px;
+    }
+
+    .bettergas-cert-logo-box img {
+      max-width: 150px;
+      max-height: 44px;
+    }
+
+    .bettergas-cert-copy {
+      min-width: 0;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-cert-copy h3 {
+      margin: 0 0 5px;
+
+      font-size: 14px;
+      line-height: 1.15;
+    }
+
+    .bettergas-cert-copy p {
+      margin: 0;
+
+      font-size: 9.5px;
+      line-height: 1.45;
+    }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;section class=&quot;bettergas-certifications&quot;&gt;
+
+  &lt;div class=&quot;bettergas-certifications-inner&quot;&gt;
+
+    &lt;div class=&quot;bettergas-certifications-head&quot;&gt;
+
+      &lt;div class=&quot;bettergas-eyebrow&quot;&gt;
+        Qualifications &amp;amp; Memberships
+      &lt;/div&gt;
+
+      &lt;h2&gt;
+        Qualified. Accredited. Trusted.
+      &lt;/h2&gt;
+
+      &lt;p&gt;
+        Professional gas, plumbing and heating work should always be carried out to recognised industry standards. Our certifications and memberships give customers added confidence in the quality, compliance and professionalism behind every job.
+      &lt;/p&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class=&quot;bettergas-cert-grid&quot;&gt;
+
+      &lt;article class=&quot;bettergas-cert-card&quot;&gt;
+
+        &lt;div class=&quot;bettergas-cert-logo-box&quot;&gt;
+
+          &lt;img
+            src=&quot;https://static.wixstatic.com/media/403ad3_0e66c59bdca1426f872b15f633ae4d2b~mv2.png&quot;
+            alt=&quot;Gas Safe Register&quot;
+          &gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;bettergas-cert-copy&quot;&gt;
+
+          &lt;h3&gt;
+            Gas Safe Registered
+          &lt;/h3&gt;
+
+          &lt;p&gt;
+            Gas work carried out by a properly qualified Gas Safe registered engineer, helping ensure safety, compliance and peace of mind for domestic and commercial customers across London.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;article class=&quot;bettergas-cert-card&quot;&gt;
+
+        &lt;div class=&quot;bettergas-cert-logo-box&quot;&gt;
+
+          &lt;img
+            src=&quot;https://static.wixstatic.com/media/403ad3_76e8f3dd51094896815b63990683e3ec~mv2.webp&quot;
+            alt=&quot;CIPHE&quot;
+          &gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;bettergas-cert-copy&quot;&gt;
+
+          &lt;h3&gt;
+            CIPHE Membership
+          &lt;/h3&gt;
+
+          &lt;p&gt;
+            Membership with the Chartered Institute of Plumbing and Heating Engineering reflects a commitment to recognised industry standards, professional workmanship and ongoing technical excellence.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;style&gt;/* 21 Dec: Better Gas orange GRADIENT outline on white outlines, orange outlines and white cards */
+.bgx-g{border-color:transparent!important}
+.bgx-g::before{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bgx-g.bgx-a::before{content:none}
+.bgx-g.bgx-a::after{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+&lt;/style&gt;
+&lt;script&gt;(function(){function P(c){var m=/rgba?\(([^)]+)\)/.exec(c||&#x27;&#x27;);return m?m[1].split(&#x27;,&#x27;).map(parseFloat):null}
+function W(c){var p=P(c);return p&amp;&amp;p[0]&gt;240&amp;&amp;p[1]&gt;240&amp;&amp;p[2]&gt;240&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function O(c){var p=P(c);return p&amp;&amp;p[0]&gt;=250&amp;&amp;p[1]&gt;=120&amp;&amp;p[1]&lt;=180&amp;&amp;p[2]&lt;30&amp;&amp;(p.length&lt;4||p[3]&gt;.5)}
+function G(c){var p=P(c);return p&amp;&amp;p[0]&gt;190&amp;&amp;p[0]&lt;250&amp;&amp;p[1]&gt;190&amp;&amp;p[2]&gt;190&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function C(c){var p=P(c);return !p||(p.length===4&amp;&amp;p[3]&lt;.15)}
+function WB(c){var p=P(c);return p&amp;&amp;p[0]&gt;=245&amp;&amp;p[1]&gt;=245&amp;&amp;p[2]&gt;=245&amp;&amp;(p.length&lt;4||p[3]&gt;.9)}
+function mark(e,cs){if(e.getAttribute(&#x27;data-bgx&#x27;))return;var b=getComputedStyle(e,&#x27;::before&#x27;).content;if(b&amp;&amp;b!==&#x27;none&#x27;&amp;&amp;b!==&#x27;normal&#x27;){var a=getComputedStyle(e,&#x27;::after&#x27;).content;if(a&amp;&amp;a!==&#x27;none&#x27;&amp;&amp;a!==&#x27;normal&#x27;)return;e.classList.add(&#x27;bgx-a&#x27;)}if(cs.position===&#x27;static&#x27;)e.style.setProperty(&#x27;position&#x27;,&#x27;relative&#x27;,&#x27;important&#x27;);e.setAttribute(&#x27;data-bgx&#x27;,&#x27;1&#x27;);e.classList.add(&#x27;bgx-g&#x27;)}
+function run(){var els=document.body?document.body.querySelectorAll(&#x27;*&#x27;):[];for(var i=0;i&lt;els.length;i++){var e=els[i];if(/^(SCRIPT|STYLE|IMG|SVG|PATH|INPUT|SELECT|TEXTAREA|IFRAME|BR|HR)$/i.test(e.tagName))continue;var cs=getComputedStyle(e),bw=parseFloat(cs.borderTopWidth)||0;if(bw&lt;1)continue;var r=e.getBoundingClientRect();if(r.width&lt;40||r.height&lt;24)continue;
+var bc=cs.borderTopColor,bg=cs.backgroundColor;
+if((W(bc)&amp;&amp;C(bg))||(O(bc)&amp;&amp;!O(bg)&amp;&amp;(r.height&gt;50||e.tagName===&#x27;A&#x27;||e.tagName===&#x27;BUTTON&#x27;))||(G(bc)&amp;&amp;WB(bg)&amp;&amp;r.width&gt;=150&amp;&amp;r.height&gt;=80))mark(e,cs)}}
+if(document.readyState!==&#x27;loading&#x27;)run();else document.addEventListener(&#x27;DOMContentLoaded&#x27;,run);window.addEventListener(&#x27;load&#x27;,run);setTimeout(run,800)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></section>
+<section><h2>4. LANDLORD COVER page</h2><p>Box: the Basic / Extra / Exclusive plan boxes. Click it in Wix &gt; <b>Edit Code</b> &gt; select all &gt; delete &gt; paste &gt; <b>Update</b>.</p>
+<iframe loading="lazy" src="blocks/plans.html" style="background:#FFFFFF" title="plans"></iframe>
+<button onclick="cp('plans',this)">Copy code</button><textarea id="plans" readonly>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:&quot;Manrope&quot;,Arial,sans-serif;
+}
+
+
+/* GRID */
+
+.bettergas-plans{
+  width:100%;
+  max-width:1180px;
+
+  margin:auto;
+}
+
+.bettergas-plans-grid{
+  width:100%;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  gap:14px;
+}
+
+
+/* CARD */
+
+.bettergas-plan-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:510px;
+
+  padding:31px 30px 28px;
+
+  display:flex;
+  flex-direction:column;
+
+  background:#FFFFFF;
+
+  border:1px solid #DCE3EC;
+
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease;
+}
+
+.bettergas-plan-card::after{
+  content:&quot;&quot;;
+
+  position:absolute;
+
+  width:175px;
+  height:175px;
+
+  top:-100px;
+  right:-80px;
+
+  border-radius:50%;
+
+  background: #0B1F3A;
+
+    color: #FF8A00;
+}
+
+.bettergas-plan-card:hover{
+  transform:translateY(-5px);
+
+  box-shadow:
+    0 20px 45px rgba(4,27,62,.08);
+}
+
+
+/* TOP */
+
+.bettergas-plan-top{
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.bettergas-plan-number{
+  color:#0B1F3A;
+
+  font-size:9px;
+  font-weight:800;
+}
+
+.bettergas-plan-name{
+  color:#708097;
+
+  font-size:9px;
+  font-weight:800;
+
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+
+/* PRICE */
+
+.bettergas-plan-price{
+  position:relative;
+  z-index:2;
+
+  margin-top:55px;
+
+  display:flex;
+  align-items:flex-end;
+}
+
+.bettergas-currency{
+  margin:0 4px 9px 0;
+
+  color:#0B1F3A;
+
+  font-size:17px;
+  font-weight:800;
+}
+
+.bettergas-plan-price strong{
+  color:#0B1F3A;
+
+  font-size:49px;
+  font-weight:800;
+  line-height:.9;
+
+  letter-spacing:-.055em;
+}
+
+.bettergas-period{
+  margin:0 0 5px 8px;
+
+  color:#7A899C;
+
+  font-size:9px;
+  font-weight:700;
+}
+
+
+/* LINE */
+
+.bettergas-plan-line{
+  width:100%;
+  height:1px;
+
+  margin:28px 0 24px;
+
+  background:#DCE3EC;
+}
+
+
+/* FEATURES */
+
+.bettergas-plan-card ul{
+  position:relative;
+  z-index:2;
+
+  padding:0;
+  margin:0;
+
+  list-style:none;
+}
+
+.bettergas-plan-card li{
+  min-height:35px;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  color:#43546A;
+
+  font-size:10.5px;
+
+  border-bottom:1px solid #EDF1F5;
+}
+
+.bettergas-plan-card li span{
+  color:#0B1F3A;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+
+/* BOTTOM */
+
+.bettergas-plan-bottom{
+  position:relative;
+  z-index:2;
+
+  margin-top:auto;
+
+  padding-top:32px;
+}
+
+.bettergas-plan-button{
+  width:100%;
+  min-height:50px;
+
+  padding:0 18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  background:#0B1F3A;
+
+  color:#FFFFFF;
+
+  font-size:10px;
+  font-weight:800;
+
+  text-decoration:none;
+
+  transition:.25s ease;
+}
+
+.bettergas-plan-button span{
+  font-size:15px;
+
+  transition:.25s ease;
+}
+
+.bettergas-plan-button:hover{
+  background:#0B1F3A;
+}
+
+.bettergas-plan-button:hover span{
+  transform:translateX(4px);
+}
+
+.bettergas-plan-bottom p{
+  margin:13px 0 0;
+
+  color:#8A98AA;
+
+  font-size:8px;
+  font-weight:700;
+
+  text-align:center;
+
+  letter-spacing:.04em;
+}
+
+
+/* FEATURED */
+
+.bettergas-plan-featured{
+  background:
+    linear-gradient(
+      145deg,
+      #0B1F3A 0%,
+      #12305A 56%,
+      #0B1F3A 100%
+    );
+
+  border-color:#0B1F3A;
+}
+
+.bettergas-plan-featured::after{
+  background:rgba(255,255,255,.06);
+
+  box-shadow:
+    0 0 0 40px rgba(255,255,255,.015),
+    0 0 0 80px rgba(255,255,255,.01);
+}
+
+.bettergas-plan-featured .bettergas-plan-number{
+  color:#FF8A00;
+}
+
+.bettergas-plan-featured .bettergas-plan-name,
+.bettergas-plan-featured .bettergas-period{
+  color:rgba(255,255,255,.55);
+}
+
+.bettergas-plan-featured .bettergas-currency,
+.bettergas-plan-featured .bettergas-plan-price strong{
+  color:#FFFFFF;
+}
+
+.bettergas-plan-featured .bettergas-plan-line{
+  background:rgba(255,255,255,.15);
+}
+
+.bettergas-plan-featured li{
+  color:rgba(255,255,255,.76);
+
+  border-bottom-color:rgba(255,255,255,.11);
+}
+
+.bettergas-plan-featured li span{
+  color:#FF8A00;
+}
+
+.bettergas-plan-featured .bettergas-plan-button{
+  background:#FF8A00;
+
+  color:#111111;
+}
+
+.bettergas-plan-featured .bettergas-plan-button:hover{
+  background:#FF9F2E;
+}
+
+.bettergas-plan-featured .bettergas-plan-bottom p{
+  color:rgba(255,255,255,.52);
+}
+
+
+/* NOTE */
+
+.bettergas-plan-note{
+  margin-top:18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:9px;
+}
+
+.bettergas-plan-note span{
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  background:#FF8A00;
+}
+
+.bettergas-plan-note p{
+  margin:0;
+
+  color:#748398;
+
+  font-size:9px;
+  font-weight:600;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+  .bettergas-plans-grid{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-plan-card{
+    min-height:460px;
+  }
+}
+
+
+@media(max-width:600px){
+
+  .bettergas-plan-card{
+    min-height:430px;
+
+    padding:26px 23px;
+  }
+
+  .bettergas-plan-price{
+    margin-top:40px;
+  }
+
+  .bettergas-plan-price strong{
+    font-size:43px;
+  }
+}
+
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;section class=&quot;bettergas-plans&quot;&gt;
+
+  &lt;div class=&quot;bettergas-plans-grid&quot;&gt;
+
+
+    &lt;!-- BASIC --&gt;
+    &lt;article class=&quot;bettergas-plan-card&quot;&gt;
+
+      &lt;div class=&quot;bettergas-plan-top&quot;&gt;
+
+        &lt;span class=&quot;bettergas-plan-number&quot;&gt;
+          01
+        &lt;/span&gt;
+
+        &lt;span class=&quot;bettergas-plan-name&quot;&gt;
+          Basic
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-price&quot;&gt;
+
+        &lt;span class=&quot;bettergas-currency&quot;&gt;£&lt;/span&gt;
+
+        &lt;strong&gt;12.99&lt;/strong&gt;
+
+        &lt;span class=&quot;bettergas-period&quot;&gt;
+          / month
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-line&quot;&gt;&lt;/div&gt;
+
+
+      &lt;ul&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Annual Boiler Service
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Gas Boiler &amp;amp; Controls
+        &lt;/li&gt;
+
+      &lt;/ul&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-bottom&quot;&gt;
+
+        &lt;a
+          href=&quot;https://buy.stripe.com/3cIcN793g44V3eW15jcMM00&quot;
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          class=&quot;bettergas-plan-button&quot;
+        &gt;
+          Subscribe
+          &lt;span&gt;→&lt;/span&gt;
+        &lt;/a&gt;
+
+        &lt;p&gt;
+          Apple Pay · Google Pay · Card
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/article&gt;
+
+
+
+    &lt;!-- EXTRA --&gt;
+    &lt;article class=&quot;bettergas-plan-card bettergas-plan-featured&quot;&gt;
+
+      &lt;div class=&quot;bettergas-plan-top&quot;&gt;
+
+        &lt;span class=&quot;bettergas-plan-number&quot;&gt;
+          02
+        &lt;/span&gt;
+
+        &lt;span class=&quot;bettergas-plan-name&quot;&gt;
+          Extra
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-price&quot;&gt;
+
+        &lt;span class=&quot;bettergas-currency&quot;&gt;£&lt;/span&gt;
+
+        &lt;strong&gt;19.99&lt;/strong&gt;
+
+        &lt;span class=&quot;bettergas-period&quot;&gt;
+          / month
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-line&quot;&gt;&lt;/div&gt;
+
+
+      &lt;ul&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Annual Boiler Service
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Gas Boiler &amp;amp; Controls
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Central Heating
+        &lt;/li&gt;
+
+      &lt;/ul&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-bottom&quot;&gt;
+
+        &lt;a
+          href=&quot;https://buy.stripe.com/fZu5kFcfscBraHoaFTcMM01&quot;
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          class=&quot;bettergas-plan-button&quot;
+        &gt;
+          Subscribe
+          &lt;span&gt;→&lt;/span&gt;
+        &lt;/a&gt;
+
+        &lt;p&gt;
+          Apple Pay · Google Pay · Card
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/article&gt;
+
+
+
+    &lt;!-- EXCLUSIVE --&gt;
+    &lt;article class=&quot;bettergas-plan-card&quot;&gt;
+
+      &lt;div class=&quot;bettergas-plan-top&quot;&gt;
+
+        &lt;span class=&quot;bettergas-plan-number&quot;&gt;
+          03
+        &lt;/span&gt;
+
+        &lt;span class=&quot;bettergas-plan-name&quot;&gt;
+          Exclusive
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-price&quot;&gt;
+
+        &lt;span class=&quot;bettergas-currency&quot;&gt;£&lt;/span&gt;
+
+        &lt;strong&gt;24.99&lt;/strong&gt;
+
+        &lt;span class=&quot;bettergas-period&quot;&gt;
+          / month
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-line&quot;&gt;&lt;/div&gt;
+
+
+      &lt;ul&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Annual Boiler Service
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Gas Boiler &amp;amp; Controls
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Central Heating
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Plumbing &amp;amp; Drains
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Home Electrics
+        &lt;/li&gt;
+
+      &lt;/ul&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-bottom&quot;&gt;
+
+        &lt;a
+          href=&quot;https://buy.stripe.com/28E3cx0wK9pf7vc3drcMM02&quot;
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          class=&quot;bettergas-plan-button&quot;
+        &gt;
+          Subscribe
+          &lt;span&gt;→&lt;/span&gt;
+        &lt;/a&gt;
+
+        &lt;p&gt;
+          Apple Pay · Google Pay · Card
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/article&gt;
+
+
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;bettergas-plan-note&quot;&gt;
+
+    &lt;span&gt;&lt;/span&gt;
+
+    &lt;p&gt;
+      Non-fixed-term contract. Cancel at any time.
+    &lt;/p&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;style&gt;/* 21 Dec: Better Gas orange GRADIENT outline on white outlines, orange outlines and white cards */
+.bgx-g{border-color:transparent!important}
+.bgx-g::before{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bgx-g.bgx-a::before{content:none}
+.bgx-g.bgx-a::after{content:&quot;&quot;;position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(120deg,#FFC14D 0%,#FF8A00 45%,#FF5A1F 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+&lt;/style&gt;
+&lt;script&gt;(function(){function P(c){var m=/rgba?\(([^)]+)\)/.exec(c||&#x27;&#x27;);return m?m[1].split(&#x27;,&#x27;).map(parseFloat):null}
+function W(c){var p=P(c);return p&amp;&amp;p[0]&gt;240&amp;&amp;p[1]&gt;240&amp;&amp;p[2]&gt;240&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function O(c){var p=P(c);return p&amp;&amp;p[0]&gt;=250&amp;&amp;p[1]&gt;=120&amp;&amp;p[1]&lt;=180&amp;&amp;p[2]&lt;30&amp;&amp;(p.length&lt;4||p[3]&gt;.5)}
+function G(c){var p=P(c);return p&amp;&amp;p[0]&gt;190&amp;&amp;p[0]&lt;250&amp;&amp;p[1]&gt;190&amp;&amp;p[2]&gt;190&amp;&amp;(p.length&lt;4||p[3]&gt;.3)}
+function C(c){var p=P(c);return !p||(p.length===4&amp;&amp;p[3]&lt;.15)}
+function WB(c){var p=P(c);return p&amp;&amp;p[0]&gt;=245&amp;&amp;p[1]&gt;=245&amp;&amp;p[2]&gt;=245&amp;&amp;(p.length&lt;4||p[3]&gt;.9)}
+function mark(e,cs){if(e.getAttribute(&#x27;data-bgx&#x27;))return;var b=getComputedStyle(e,&#x27;::before&#x27;).content;if(b&amp;&amp;b!==&#x27;none&#x27;&amp;&amp;b!==&#x27;normal&#x27;){var a=getComputedStyle(e,&#x27;::after&#x27;).content;if(a&amp;&amp;a!==&#x27;none&#x27;&amp;&amp;a!==&#x27;normal&#x27;)return;e.classList.add(&#x27;bgx-a&#x27;)}if(cs.position===&#x27;static&#x27;)e.style.setProperty(&#x27;position&#x27;,&#x27;relative&#x27;,&#x27;important&#x27;);e.setAttribute(&#x27;data-bgx&#x27;,&#x27;1&#x27;);e.classList.add(&#x27;bgx-g&#x27;)}
+function run(){var els=document.body?document.body.querySelectorAll(&#x27;*&#x27;):[];for(var i=0;i&lt;els.length;i++){var e=els[i];if(/^(SCRIPT|STYLE|IMG|SVG|PATH|INPUT|SELECT|TEXTAREA|IFRAME|BR|HR)$/i.test(e.tagName))continue;var cs=getComputedStyle(e),bw=parseFloat(cs.borderTopWidth)||0;if(bw&lt;1)continue;var r=e.getBoundingClientRect();if(r.width&lt;40||r.height&lt;24)continue;
+var bc=cs.borderTopColor,bg=cs.backgroundColor;
+if((W(bc)&amp;&amp;C(bg))||(O(bc)&amp;&amp;!O(bg)&amp;&amp;(r.height&gt;50||e.tagName===&#x27;A&#x27;||e.tagName===&#x27;BUTTON&#x27;))||(G(bc)&amp;&amp;WB(bg)&amp;&amp;r.width&gt;=150&amp;&amp;r.height&gt;=80))mark(e,cs)}}
+if(document.readyState!==&#x27;loading&#x27;)run();else document.addEventListener(&#x27;DOMContentLoaded&#x27;,run);window.addEventListener(&#x27;load&#x27;,run);setTimeout(run,800)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></section>
+</main>
+<script>function cp(id,b){var t=document.getElementById(id);t.select();t.setSelectionRange(0,9999999);
+(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='Copied!'},function(){document.execCommand('copy');b.textContent='Copied!'});}</script>
+</body></html>
