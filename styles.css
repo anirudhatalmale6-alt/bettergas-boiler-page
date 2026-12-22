@@ -295,6 +295,14 @@
   .top img{object-fit:contain;object-position:left center}
   @media (max-width:420px){.top .wrap{gap:8px;padding:0 12px}.top-call{gap:6px}.top-call span{font-size:14px}.top img{height:34px}.ic{width:34px;height:34px}}
 
+  /* 22 Dec: client - push "pay now to secure today's booking" */
+  .paynote{margin:10px 0 0;padding:12px 14px;background:#FFF4E5;border-left:4px solid #FF8A00;font-size:14.5px;line-height:1.45;color:#14182B}
+  .paynote b{display:block;color:#0B1F3A;margin-bottom:2px}
+  .msg.urgent{background:#0B1F3A;color:#fff;border-left:6px solid #FF8A00;font-weight:600;line-height:1.5}
+  .msg.urgent .paynow{font-size:19px;padding:16px;animation:bgpulse 1.4s ease-in-out infinite}
+  .msg .paycount{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.8);text-align:center}
+  @keyframes bgpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.7)}50%{box-shadow:0 0 0 10px rgba(255,138,0,0)}}
+
   /* plans */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .plan{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,30,70,.25)}

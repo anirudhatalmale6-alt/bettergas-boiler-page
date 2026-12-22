@@ -187,15 +187,16 @@
     whenf.hidden = !rep;
     if (!rep) form.querySelectorAll('input[name=when]').forEach(function (r) { r.checked = false; });
   });
-  function sayBox(text, payHref) {
+  function sayBox(text, payHref, urgent) {
     msg.textContent = text;
     if (payHref) {
       var a = document.createElement('a');
-      a.className = 'btn btn-orange paynow'; a.href = payHref; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = 'Pay \u00a385 now';
+      a.className = 'btn btn-orange paynow'; a.href = payHref; a.rel = 'noopener';
+      a.textContent = 'Pay \u00a385 now to secure today';
       msg.appendChild(document.createElement('br')); msg.appendChild(a);
     }
-    msg.className = 'msg show ok';
+    msg.className = 'msg show ' + (urgent ? 'urgent' : 'ok');
+    if (urgent && msg.scrollIntoView) msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   form.addEventListener('submit', function (e) {
@@ -256,8 +257,12 @@
         if (!inside) {
           sayBox('Thanks, we have your details. Your postcode is outside our usual coverage area, so please call us on 0800 059 9951 and we will see if we can help.');
         } else if (REPAIR.indexOf(job) >= 0 && when.indexOf('Today') === 0) {
-          sayBox('Thanks, we have your details. Need an engineer today? Pay the \u00a385 first-hour call-out & diagnostics fee to book. As soon as your payment comes through, we will call you straight back to confirm your engineer\u2019s arrival time. If we cannot get to you today, we will contact you and arrange the next soonest appointment.',
-            PAY_URL + (email ? '?prefilled_email=' + encodeURIComponent(email) : ''));
+          // 22 Dec: client - "we need to prompt them to pay immediately": urgent box + take them straight to the secure payment page
+          var payHref = PAY_URL + (email ? '?prefilled_email=' + encodeURIComponent(email) : '');
+          sayBox('ONE MORE STEP: your booking for today is NOT secured until you pay. Please pay the \u00a385 call-out & diagnostics fee now to secure your booking for today. As soon as your payment comes through, we will call you straight back to confirm your engineer\u2019s arrival time. If we are fully booked today, we will arrange another day with you, and if another day does not work for you, a full refund will be given.',
+            payHref, true);
+          var left = 5, cd = document.createElement('p'); cd.className = 'paycount'; msg.appendChild(cd);
+          (function tick() { cd.textContent = 'Taking you to secure payment in ' + left + '...'; if (left-- <= 0) { window.location.href = payHref; return; } setTimeout(tick, 1000); })();
         } else if (REPAIR.indexOf(job) >= 0) {
           sayBox('Thanks, we have your details. We will call you back to arrange a day that suits you.');
         } else if (INSTALL.indexOf(job) >= 0) {
