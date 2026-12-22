@@ -70,5 +70,83 @@
   "date": "Tue 9 Mar 2027, 9:30",
   "iso": "2027-03-09T09:30:00",
   "subject": "Underfloor heating: wet or electric?"
+ },
+ {
+  "key": "e13-hiu",
+  "date": "Tue 16 Mar 2027, 9:30",
+  "iso": "2027-03-16T09:30:00",
+  "subject": "No boiler in your flat? How your HIU works (and what to do when it stops)"
+ },
+ {
+  "key": "e14-fault-codes",
+  "date": "Tue 23 Mar 2027, 9:30",
+  "iso": "2027-03-23T09:30:00",
+  "subject": "What does your boiler fault code mean?"
+ },
+ {
+  "key": "e15-combi-vs-system",
+  "date": "Tue 30 Mar 2027, 9:30",
+  "iso": "2027-03-30T09:30:00",
+  "subject": "Combi or system boiler: which is right for your home?"
+ },
+ {
+  "key": "e16-commercial-kitchens",
+  "date": "Tue 6 Apr 2027, 9:30",
+  "iso": "2027-04-06T09:30:00",
+  "subject": "Restaurants and cafes: is your CP42 gas safety check up to date?"
+ },
+ {
+  "key": "e17-pressure",
+  "date": "Tue 13 Apr 2027, 9:30",
+  "iso": "2027-04-13T09:30:00",
+  "subject": "Boiler keeps losing pressure? Here\u2019s what it means"
+ },
+ {
+  "key": "e18-carbon-monoxide",
+  "date": "Tue 20 Apr 2027, 9:30",
+  "iso": "2027-04-20T09:30:00",
+  "subject": "Carbon monoxide: the warning signs everyone should know"
+ },
+ {
+  "key": "e19-boiler-size",
+  "date": "Tue 27 Apr 2027, 9:30",
+  "iso": "2027-04-27T09:30:00",
+  "subject": "What size boiler do you actually need?"
+ },
+ {
+  "key": "e20-landlord-cover",
+  "date": "Tue 4 May 2027, 9:30",
+  "iso": "2027-05-04T09:30:00",
+  "subject": "Landlords: boiler service, gas safety check and repairs from \u00a312.99 a month"
+ },
+ {
+  "key": "e21-vented-unvented",
+  "date": "Tue 11 May 2027, 9:30",
+  "iso": "2027-05-11T09:30:00",
+  "subject": "Vented or unvented cylinder: which one suits your home?"
+ },
+ {
+  "key": "e22-install-time",
+  "date": "Tue 18 May 2027, 9:30",
+  "iso": "2027-05-18T09:30:00",
+  "subject": "Summer is the best time to replace your boiler. Here\u2019s how long it takes"
+ },
+ {
+  "key": "e23-cylinder-size",
+  "date": "Tue 25 May 2027, 9:30",
+  "iso": "2027-05-25T09:30:00",
+  "subject": "What size hot water cylinder do you need?"
+ },
+ {
+  "key": "e24-cylinder-service",
+  "date": "Tue 1 Jun 2027, 9:30",
+  "iso": "2027-06-01T09:30:00",
+  "subject": "Does your unvented cylinder get a yearly service?"
+ },
+ {
+  "key": "e25-powerflush",
+  "date": "Tue 8 Jun 2027, 9:30",
+  "iso": "2027-06-08T09:30:00",
+  "subject": "Summer powerflush: a cleaner, cheaper-to-run heating system"
  }
 ]
