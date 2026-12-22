@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - gradient add-on code</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:22px}
+main{max-width:760px;margin:0 auto;padding:16px}section{background:#fff;padding:16px;margin:0 0 18px}ol li{margin:0 0 9px;line-height:1.45}b{color:#0B1F3A}
+button{display:block;width:100%;padding:18px;font-size:19px;font-weight:700;background:#FF8A00;color:#0B1F3A;border:0;cursor:pointer}textarea{width:100%;height:160px;font:12px monospace;margin-top:10px}</style></head><body>
+<header><h1>Better Gas &ndash; gradient ADD-ON (small code, 4,800 characters)</h1></header><main>
+<section><p>Wix refused the big v5.8 code because it was too long for one Custom Code box. So the gradient part is now its own small code. <b>Leave your existing "Better Gas font and navy" code exactly as it is</b> and add this one as a NEW custom code:</p>
+<ol><li>Press <b>Copy code</b> below.</li>
+<li>Wix Dashboard &gt; <b>Settings</b> &gt; <b>Custom Code</b> &gt; <b>+ Add Custom Code</b> (top right).</li>
+<li>Paste it into the box. Name: <b>Better Gas gradients</b>.</li>
+<li>Add Code to Pages: <b>All pages</b>, <b>Load code once</b>. Place Code in: <b>Head</b>.</li>
+<li>Press <b>Apply</b>. Then open your site on your phone and refresh.</li></ol></section>
+<section><button onclick="cp(this)">Copy code</button><textarea id="code" readonly>&lt;!-- Better Gas gradients v5.8 (ADD-ON: paste as a NEW custom code, keep the main &quot;Better Gas font and navy&quot; code as it is). Orange gradient outlines on white/orange outlined buttons + boxes, area buttons outlined, logo room on phones --&gt;
+&lt;style&gt;
+  /* v5.8: client - every white outline / white box gets the new ORANGE GRADIENT outline (and the area buttons become outlined) */
+  .bgx-glow, .bgx-light { border-color: transparent !important; }
+  .bgx-glow::before, .bgx-light::before, .bgx-glow.bgx-after::after, .bgx-light.bgx-after::after {
+    content: &quot;&quot;; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 2;
+    background: linear-gradient(120deg, #FFC14D 0%, #FF8A00 45%, #FF5A1F 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .bgx-glow.bgx-after::before, .bgx-light.bgx-after::before { content: none; }
+  .bgx-btn { box-shadow: 0 0 14px rgba(255,138,0,.35); }
+  .bgx-light { background: transparent !important; }
+  .bgx-light, .bgx-light * { color: #0B1F3A !important; }
+  /* v5.8: header logo a little smaller on phones so it has room from the menu button (the logo itself is not distorted) */
+  @media (max-width: 1000px) { header img[src*=&quot;bdd9b1274c2648f483ac4ce99ed45be0&quot;], #SITE_HEADER img[src*=&quot;bdd9b1274c2648f483ac4ce99ed45be0&quot;] { transform: scale(.88); transform-origin: left center; } }
+&lt;/style&gt;
+&lt;script&gt;
+(function () {
+  /* v5.8: gradient outlines - white-outlined buttons, white/orange outlined boxes (FAQ, booking form), area buttons outlined */
+  function rgbaParts(c) { var m = /rgba?\(([^)]+)\)/.exec(c || &#x27;&#x27;); return m ? m[1].split(&#x27;,&#x27;).map(function (x) { return parseFloat(x); }) : null; }
+  function isWhite(c) { var p = rgbaParts(c); return p &amp;&amp; p[0] &gt; 240 &amp;&amp; p[1] &gt; 240 &amp;&amp; p[2] &gt; 240 &amp;&amp; (p.length &lt; 4 || p[3] &gt; 0.3); }
+  function isOrange(c) { var p = rgbaParts(c); return p &amp;&amp; p[0] === 255 &amp;&amp; (p[1] === 138 || p[1] === 171) &amp;&amp; p[2] &lt; 10 &amp;&amp; (p.length &lt; 4 || p[3] &gt; 0.5); }
+  function clear(c) { var p = rgbaParts(c); return !p || (p.length === 4 &amp;&amp; p[3] &lt; 0.15); }
+  function mark(el, cls, cs) {
+    if (el.getAttribute(&#x27;data-bgx&#x27;)) return;
+    var b = getComputedStyle(el, &#x27;::before&#x27;).content;
+    if (b &amp;&amp; b !== &#x27;none&#x27; &amp;&amp; b !== &#x27;normal&#x27;) { var a = getComputedStyle(el, &#x27;::after&#x27;).content; if (a &amp;&amp; a !== &#x27;none&#x27; &amp;&amp; a !== &#x27;normal&#x27;) return; el.classList.add(&#x27;bgx-after&#x27;); }
+    if (cs.position === &#x27;static&#x27;) el.style.setProperty(&#x27;position&#x27;, &#x27;relative&#x27;, &#x27;important&#x27;);
+    el.setAttribute(&#x27;data-bgx&#x27;, &#x27;1&#x27;); el.classList.add(cls);
+  }
+  function gradients() {
+    var els = document.querySelectorAll(&#x27;a[class*=&quot;wixui-button&quot;], button, div[class*=&quot;theme-3-box&quot;]&#x27;);
+    for (var i = 0; i &lt; els.length; i++) {
+      var el = els[i]; if (el.getAttribute(&#x27;data-bgx&#x27;) || el.closest(&#x27;#SITE_HEADER, header&#x27;)) continue;
+      var cs = getComputedStyle(el), bw = parseFloat(cs.borderTopWidth) || 0, r = el.getBoundingClientRect();
+      if (r.width &lt; 40 || r.height &lt; 24) continue;
+      var href = el.getAttribute(&#x27;href&#x27;) || &#x27;&#x27;;
+      if (/-locations\//.test(href) &amp;&amp; isOrange(cs.backgroundColor)) { mark(el, &#x27;bgx-light&#x27;, cs); continue; }   /* solid orange area buttons -&gt; outlined */
+      if (bw &lt; 1) continue;
+      if (isWhite(cs.borderTopColor) &amp;&amp; clear(cs.backgroundColor)) { mark(el, &#x27;bgx-glow&#x27;, cs); if (el.tagName === &#x27;A&#x27;) el.classList.add(&#x27;bgx-btn&#x27;); continue; }
+      if (isOrange(cs.borderTopColor) &amp;&amp; !isOrange(cs.backgroundColor) &amp;&amp; r.height &gt; 60) mark(el, &#x27;bgx-glow&#x27;, cs);   /* orange-outlined boxes (FAQ) */
+    }
+    /* white cards with a thin light-grey outline (review cards, stats boxes) -&gt; gradient outline */
+    var boxes = document.querySelectorAll(&#x27;div, li, article&#x27;);
+    for (var k = 0; k &lt; boxes.length; k++) {
+      var bx = boxes[k]; if (bx.getAttribute(&#x27;data-bgx&#x27;) || bx.closest(&#x27;#SITE_HEADER, header&#x27;)) continue;
+      var bcs = getComputedStyle(bx), bbw = parseFloat(bx.style &amp;&amp; bcs.borderTopWidth) || 0; if (bbw &lt; 1) continue;
+      var bp = rgbaParts(bcs.borderTopColor), bg = rgbaParts(bcs.backgroundColor);
+      if (!bp || !bg || bg[0] &lt; 245 || bg[1] &lt; 245 || bg[2] &lt; 245 || (bg.length === 4 &amp;&amp; bg[3] &lt; 0.9)) continue;   /* white card only */
+      if (!(bp[0] &gt; 190 &amp;&amp; bp[0] &lt; 250 &amp;&amp; bp[1] &gt; 190 &amp;&amp; bp[2] &gt; 190)) continue;                                  /* light grey outline only */
+      var br = bx.getBoundingClientRect(); if (br.width &lt; 150 || br.height &lt; 80) continue;
+      mark(bx, &#x27;bgx-glow&#x27;, bcs);
+    }
+  }
+  function run() { try { gradients(); } catch (e) {} }
+  run(); setTimeout(run, 800); setTimeout(run, 2500); window.addEventListener(&#x27;load&#x27;, run);
+  var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 300); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+&lt;/script&gt;
+</textarea></section></main>
+<script>function cp(b){var t=document.getElementById('code');t.select();t.setSelectionRange(0,9999999);
+(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='Copied!'},function(){document.execCommand('copy');b.textContent='Copied!'});}</script></body></html>
