@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - area buttons navy</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:22px}
+main{max-width:760px;margin:0 auto;padding:16px}section{background:#fff;padding:16px;margin:0 0 18px}ol li{margin:0 0 9px;line-height:1.45}b{color:#0B1F3A}
+button{display:block;width:100%;padding:18px;font-size:19px;font-weight:700;background:#FF8A00;color:#0B1F3A;border:0;cursor:pointer}textarea{width:100%;height:140px;font:12px monospace;margin-top:10px}</style></head><body>
+<header><h1>Better Gas &ndash; area buttons in company navy (tiny code)</h1></header><main>
+<section><p>Makes the "Choose Your Service Area" buttons (Kensington, Chelsea, Islington...) solid company navy with white writing, on every page. Nothing else changes.</p>
+<ol><li>Press <b>Copy code</b> below.</li>
+<li>Wix Dashboard &gt; <b>Settings</b> &gt; <b>Custom Code</b>. You can <b>delete</b> the "Better Gas gradients" code you turned off.</li>
+<li><b>+ Add Custom Code</b> &gt; paste. Name: <b>Better Gas area buttons</b>.</li>
+<li><b>All pages</b>, <b>Load code once</b>, Place Code in: <b>Head</b> &gt; <b>Apply</b>.</li></ol></section>
+<section><button onclick="cp(this)">Copy code</button><textarea id="code" readonly>&lt;!-- Better Gas area buttons navy v1 (22 Dec): the &quot;Choose Your Service Area&quot; buttons in the company navy with white writing --&gt;
+&lt;style&gt;
+  html body a.wixui-button[href*=&quot;-locations/&quot;] { background-color: #0B1F3A !important; border-color: #0B1F3A !important; }
+  html body a.wixui-button[href*=&quot;-locations/&quot;] * { color: #FFFFFF !important; }
+  html body a.wixui-button[href*=&quot;-locations/&quot;]:hover { background-color: #FF8A00 !important; border-color: #FF8A00 !important; }
+  html body a.wixui-button[href*=&quot;-locations/&quot;]:hover * { color: #0B1F3A !important; }
+&lt;/style&gt;
+</textarea></section></main>
+<script>function cp(b){var t=document.getElementById('code');t.select();t.setSelectionRange(0,9999999);
+(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='Copied!'},function(){document.execCommand('copy');b.textContent='Copied!'});}</script></body></html>
