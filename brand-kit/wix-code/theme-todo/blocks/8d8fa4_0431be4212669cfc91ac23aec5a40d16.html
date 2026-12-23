@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-ufh-services{
+  width:100%;
+  max-width:1180px;
+
+  margin:auto;
+
+  border-top:1px solid #DCE3EC;
+}
+
+.bettergas-ufh-services article{
+  min-height:122px;
+
+  display:grid;
+  grid-template-columns:70px 1fr 46px;
+  align-items:center;
+
+  border-bottom:1px solid #DCE3EC;
+
+  transition:.25s ease;
+}
+
+.bettergas-ufh-services article:hover{
+  padding-left:16px;
+
+  background:#F5F8FC;
+}
+
+.bettergas-ufh-services .number{
+  color:#0B1F3A;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.bettergas-ufh-services h3{
+  margin:0 0 7px;
+
+  color:#0B1F3A;
+
+  font-size:21px;
+  font-weight:800;
+
+  letter-spacing:-.03em;
+}
+
+.bettergas-ufh-services p{
+  max-width:760px;
+
+  margin:0;
+
+  color:#708097;
+
+  font-size:11.5px;
+  line-height:1.65;
+}
+
+.bettergas-ufh-services .arrow{
+  width:44px;
+  height:44px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1px solid #DCE3EC;
+
+  color:#0B1F3A;
+
+  font-size:15px;
+}
+
+@media(max-width:650px){
+
+  .bettergas-ufh-services article{
+    min-height:110px;
+
+    grid-template-columns:32px 1fr 38px;
+
+    gap:8px;
+  }
+
+  .bettergas-ufh-services h3{
+    font-size:16px;
+  }
+
+  .bettergas-ufh-services p{
+    font-size:10px;
+  }
+
+  .bettergas-ufh-services .arrow{
+    width:36px;
+    height:36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-ufh-services">
+
+  <article>
+    <span class="number">01</span>
+
+    <div class="copy">
+      <h3>Underfloor Heating Installation</h3>
+      <p>
+        Professional installation of wet underfloor heating systems
+        for residential and commercial properties.
+      </p>
+    </div>
+
+    <span class="arrow">→</span>
+  </article>
+
+
+  <article>
+    <span class="number">02</span>
+
+    <div class="copy">
+      <h3>Servicing &amp; Maintenance</h3>
+      <p>
+        Routine checks covering manifolds, pumps, valves,
+        controls and heating circuits.
+      </p>
+    </div>
+
+    <span class="arrow">→</span>
+  </article>
+
+
+  <article>
+    <span class="number">03</span>
+
+    <div class="copy">
+      <h3>Underfloor Heating Repairs</h3>
+      <p>
+        Repair support for systems experiencing poor heat,
+        circulation problems or component faults.
+      </p>
+    </div>
+
+    <span class="arrow">→</span>
+  </article>
+
+
+  <article>
+    <span class="number">04</span>
+
+    <div class="copy">
+      <h3>Fault Finding &amp; Diagnostics</h3>
+      <p>
+        Diagnosis of cold zones, irregular temperatures,
+        control faults and poor system flow.
+      </p>
+    </div>
+
+    <span class="arrow">→</span>
+  </article>
+
+
+  <article>
+    <span class="number">05</span>
+
+    <div class="copy">
+      <h3>Manifold &amp; Pump Repairs</h3>
+      <p>
+        Inspection and repair of manifolds, pumps,
+        actuators, valves and associated components.
+      </p>
+    </div>
+
+    <span class="arrow">→</span>
+  </article>
+
+
+  <article>
+    <span class="number">06</span>
+
+    <div class="copy">
+      <h3>Controls &amp; System Balancing</h3>
+      <p>
+        Support with thermostats, zoning, actuators
+        and balancing for improved heat distribution.
+      </p>
+    </div>
+
+    <span class="arrow">→</span>
+  </article>
+
+</div>
+
+<script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+</body>
+</html>

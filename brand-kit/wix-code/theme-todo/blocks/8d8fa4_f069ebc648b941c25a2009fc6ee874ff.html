@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-gas-areas{
+  width:100%;
+  max-width:1180px;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+
+  border-top:1px solid #DCE3EC;
+  border-left:1px solid #DCE3EC;
+}
+
+.bettergas-gas-areas article{
+  min-height:142px;
+
+  padding:25px 28px;
+
+  border-right:1px solid #DCE3EC;
+  border-bottom:1px solid #DCE3EC;
+
+  transition:.25s ease;
+}
+
+.bettergas-gas-areas article:hover{
+  background:#0B1F3A;
+  transform:translateY(-2px);
+}
+
+.bettergas-gas-areas h3{
+  margin:0 0 8px;
+
+  color:#0B1F3A;
+
+  font-size:17px;
+
+  transition:.25s ease;
+}
+
+.bettergas-gas-areas p{
+  margin:0;
+
+  color:#708097;
+
+  font-size:10.5px;
+  line-height:1.6;
+
+  transition:.25s ease;
+}
+
+.bettergas-gas-areas article:hover h3{
+  color:#fff;
+}
+
+.bettergas-gas-areas article:hover p{
+  color:rgba(255,255,255,.72);
+}
+
+
+@media(max-width:900px){
+
+  .bettergas-gas-areas{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+
+@media(max-width:550px){
+
+  .bettergas-gas-areas{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-gas-areas article{
+    min-height:110px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="bettergas-gas-areas">
+
+  <article>
+    <h3>Islington</h3>
+    <p>Gas safety, appliance installation and repairs.</p>
+  </article>
+
+  <article>
+    <h3>Camden</h3>
+    <p>Gas services for homeowners and landlords.</p>
+  </article>
+
+  <article>
+    <h3>Hackney</h3>
+    <p>Gas safety checks, servicing and fault diagnosis.</p>
+  </article>
+
+  <article>
+    <h3>Haringey</h3>
+    <p>Domestic and commercial gas engineering.</p>
+  </article>
+
+  <article>
+    <h3>Westminster</h3>
+    <p>Professional Gas Safe services.</p>
+  </article>
+
+  <article>
+    <h3>City of London</h3>
+    <p>Gas engineering for businesses and managed properties.</p>
+  </article>
+
+  <article>
+    <h3>Tower Hamlets</h3>
+    <p>Gas appliance servicing and repairs.</p>
+  </article>
+
+  <article>
+    <h3>Barnet</h3>
+    <p>Professional gas services across North London.</p>
+  </article>
+
+</div>
+
+<script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+</body>
+</html>

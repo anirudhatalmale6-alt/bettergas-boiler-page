@@ -1,0 +1,254 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<div class="bettergas-process-grid">
+
+  <article class="bettergas-process-card">
+    <span class="bettergas-process-number">01</span>
+
+    <div class="bettergas-process-content">
+      <h3>Assessment</h3>
+
+      <p>
+        We inspect the boiler and heating system to understand
+        the issue, condition or installation requirements.
+      </p>
+    </div>
+  </article>
+
+
+  <article class="bettergas-process-card">
+    <span class="bettergas-process-number">02</span>
+
+    <div class="bettergas-process-content">
+      <h3>Clear Recommendation</h3>
+
+      <p>
+        You receive straightforward advice on the most appropriate
+        service, repair or replacement option.
+      </p>
+    </div>
+  </article>
+
+
+  <article class="bettergas-process-card">
+    <span class="bettergas-process-number">03</span>
+
+    <div class="bettergas-process-content">
+      <h3>Professional Work</h3>
+
+      <p>
+        The required boiler work is completed carefully,
+        efficiently and with safety in mind.
+      </p>
+    </div>
+  </article>
+
+
+  <article class="bettergas-process-card">
+    <span class="bettergas-process-number">04</span>
+
+    <div class="bettergas-process-content">
+      <h3>Final Checks</h3>
+
+      <p>
+        We test the boiler and controls and confirm correct
+        operation before completion.
+      </p>
+    </div>
+  </article>
+
+</div>
+
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+
+  .bettergas-process-grid {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    background: transparent;
+
+    border-top: 1px solid rgba(255,255,255,0.15);
+
+    position: relative;
+  }
+
+  /* amber line above first section */
+  .bettergas-process-grid::before {
+    content: "";
+
+    position: absolute;
+    top: -1px;
+    left: 0;
+
+    width: 25%;
+    height: 2px;
+
+    background: #FF8A00;
+  }
+
+  .bettergas-process-card {
+    min-height: 275px;
+
+    padding: 38px 28px 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: transparent;
+
+    border-right: 1px solid rgba(255,255,255,0.12);
+
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .bettergas-process-card:last-child {
+    border-right: none;
+  }
+
+  .bettergas-process-card:hover {
+    background: rgba(255,255,255,0.035);
+    transform: translateY(-3px);
+  }
+
+  .bettergas-process-number {
+    display: block;
+
+    color: #FF8A00;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+
+    letter-spacing: 0.04em;
+  }
+
+  .bettergas-process-content {
+    margin-top: 76px;
+  }
+
+  .bettergas-process-content h3 {
+    margin: 0 0 12px;
+
+    color: #FFFFFF;
+
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+
+    letter-spacing: -0.03em;
+  }
+
+  .bettergas-process-content p {
+    margin: 0;
+
+    max-width: 245px;
+
+    color: rgba(255,255,255,0.60);
+
+    font-size: 11.5px;
+    line-height: 1.7;
+  }
+
+
+  @media (max-width: 900px) {
+    .bettergas-process-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bettergas-process-grid::before {
+      width: 50%;
+    }
+
+    .bettergas-process-card {
+      min-height: 220px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .bettergas-process-card:nth-child(2) {
+      border-right: none;
+    }
+
+    .bettergas-process-content {
+      margin-top: 45px;
+    }
+  }
+
+
+  @media (max-width: 600px) {
+    .bettergas-process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-process-grid::before {
+      width: 100%;
+    }
+
+    .bettergas-process-card {
+      min-height: 170px;
+
+      padding: 26px 22px;
+
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .bettergas-process-card:last-child {
+      border-bottom: none;
+    }
+
+    .bettergas-process-content {
+      margin-top: 30px;
+    }
+
+    .bettergas-process-content h3 {
+      font-size: 19px;
+    }
+
+    .bettergas-process-content p {
+      font-size: 10.5px;
+    }
+  }
+</style><script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>

@@ -1,0 +1,221 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<section class="bettergas-heating-callout">
+
+  <div class="bettergas-heating-callout-inner">
+
+    <div>
+
+      <span class="bettergas-callout-label">
+        Heating Support
+      </span>
+
+      <h2>
+        Heating Not Working Properly?
+      </h2>
+
+      <p>
+        Cold radiators, uneven heating, unreliable controls or a system
+        that takes too long to warm up can indicate an underlying problem.
+        Better Gas can assess the system and recommend the appropriate repair.
+      </p>
+
+    </div>
+
+
+    <a href="tel:08000599951">
+      Call 0800 059 9951
+      <span>→</span>
+    </a>
+
+  </div>
+
+</section>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:transparent;
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-heating-callout{
+  width:100%;
+  background:transparent;
+}
+
+.bettergas-heating-callout-inner{
+  width:100%;
+  max-width:1180px;
+  min-height:210px;
+
+  margin:auto;
+  padding:38px 44px;
+
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:40px;
+
+  position:relative;
+  overflow:hidden;
+
+  background:
+    linear-gradient(
+      110deg,
+      #0B1F3A,
+      #12305A 55%,
+      #0B1F3A
+    );
+
+  color:#fff;
+}
+
+.bettergas-heating-callout-inner::before{
+  content:"";
+
+  position:absolute;
+  left:0;
+  top:0;
+
+  width:6px;
+  height:100%;
+
+  background:#FF8A00;
+}
+
+.bettergas-heating-callout-inner::after{
+  content:"";
+
+  position:absolute;
+  right:-70px;
+  top:-90px;
+
+  width:220px;
+  height:220px;
+
+  border-radius:50%;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+    0 0 0 45px rgba(255,255,255,.02),
+    0 0 0 90px rgba(255,255,255,.015);
+}
+
+.bettergas-callout-label{
+  display:block;
+
+  margin-bottom:10px;
+
+  color:#FF8A00;
+
+  font-size:9px;
+  font-weight:800;
+
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.bettergas-heating-callout h2{
+  margin:0 0 10px;
+
+  color:#fff;
+
+  font-size:30px;
+  letter-spacing:-.035em;
+}
+
+.bettergas-heating-callout p{
+  max-width:700px;
+  margin:0;
+
+  color:rgba(255,255,255,.67);
+
+  font-size:12px;
+  line-height:1.7;
+}
+
+.bettergas-heating-callout a{
+  position:relative;
+  z-index:2;
+
+  min-height:50px;
+
+  padding:0 22px;
+
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  background:#FF8A00;
+
+  color:#111;
+
+  font-size:11px;
+  font-weight:800;
+
+  text-decoration:none;
+  white-space:nowrap;
+
+  transition:.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) { .bettergas-heating-callout a:hover {
+  transform:translateY(-2px);
+
+  background:#FF9F2E;
+} }
+
+.bettergas-heating-callout a span{
+  transition:.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) { .bettergas-heating-callout a:hover span {
+  transform:translateX(4px);
+} }
+
+@media(max-width:750px){
+  .bettergas-heating-callout-inner{
+    grid-template-columns:1fr;
+    padding:30px 24px;
+  }
+
+  .bettergas-heating-callout h2{
+    font-size:24px;
+  }
+
+  .bettergas-heating-callout a{
+    width:fit-content;
+  }
+}
+</style><script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>

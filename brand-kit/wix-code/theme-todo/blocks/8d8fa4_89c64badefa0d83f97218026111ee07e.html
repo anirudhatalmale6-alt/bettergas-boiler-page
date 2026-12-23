@@ -1,0 +1,199 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<div class="bettergas-subservices">
+
+  <div class="bettergas-subservice">
+    <span>01</span>
+    <div>
+      <h3>Commercial Boiler Installation</h3>
+      <p>Professional commercial boiler installation and replacement for businesses and managed properties.</p>
+    </div>
+    <a href="#">→</a>
+  </div>
+
+  <div class="bettergas-subservice">
+    <span>02</span>
+    <div>
+      <h3>Commercial Boiler Servicing</h3>
+      <p>Planned servicing and system checks to support safe, reliable commercial boiler operation.</p>
+    </div>
+    <a href="#">→</a>
+  </div>
+
+  <div class="bettergas-subservice">
+    <span>03</span>
+    <div>
+      <h3>Commercial Boiler Repairs</h3>
+      <p>Fault diagnosis and repair for commercial boilers experiencing breakdowns or performance problems.</p>
+    </div>
+    <a href="#">→</a>
+  </div>
+
+  <div class="bettergas-subservice">
+    <span>04</span>
+    <div>
+      <h3>Commercial Gas Safety &amp; Compliance</h3>
+      <p>Professional gas safety work and support with maintaining compliant commercial gas installations.</p>
+    </div>
+    <a href="#">→</a>
+  </div>
+
+  <div class="bettergas-subservice">
+    <span>05</span>
+    <div>
+      <h3>Commercial Heating Pumps</h3>
+      <p>Diagnosis, repair and replacement of circulating pumps and associated heating components.</p>
+    </div>
+    <a href="#">→</a>
+  </div>
+
+  <div class="bettergas-subservice">
+    <span>06</span>
+    <div>
+      <h3>Commercial Plumbing &amp; Plant Room Maintenance</h3>
+      <p>Professional plumbing, pipework and mechanical maintenance for commercial plant rooms.</p>
+    </div>
+    <a href="#">→</a>
+  </div>
+
+</div>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:transparent;
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-subservices{
+  width:100%;
+  max-width:1180px;
+  margin:auto;
+
+  border-top:1px solid #DCE3EC;
+}
+
+.bettergas-subservice{
+  min-height:122px;
+
+  display:grid;
+  grid-template-columns:70px 1fr 46px;
+  align-items:center;
+  gap:28px;
+
+  padding:22px 0;
+
+  border-bottom:1px solid #DCE3EC;
+
+  transition:.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) { .bettergas-subservice:hover {
+  padding-left:16px;
+  padding-right:16px;
+
+  background:rgba(11, 31, 58,.035);
+} }
+
+.bettergas-subservice > span{
+  color:#0B1F3A;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.bettergas-subservice h3{
+  margin:0 0 7px;
+
+  color:#0B1F3A;
+
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+
+.bettergas-subservice p{
+  margin:0;
+
+  color:#708097;
+
+  font-size:11.5px;
+  line-height:1.65;
+}
+
+.bettergas-subservice a{
+  width:44px;
+  height:44px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1px solid #D8E0EA;
+
+  color:#0B1F3A;
+  text-decoration:none;
+
+  transition:.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) { .bettergas-subservice:hover a {
+  background:#0B1F3A;
+  border-color:#0B1F3A;
+  color:#fff;
+
+  transform:translateX(3px);
+} }
+
+@media(max-width:700px){
+
+  .bettergas-subservice{
+    grid-template-columns:32px 1fr 38px;
+    gap:13px;
+
+    min-height:105px;
+  }
+
+  .bettergas-subservice h3{
+    font-size:16px;
+  }
+
+  .bettergas-subservice p{
+    font-size:10px;
+  }
+
+  .bettergas-subservice a{
+    width:36px;
+    height:36px;
+  }
+}
+</style><script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>

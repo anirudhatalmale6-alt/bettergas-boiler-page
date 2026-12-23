@@ -1,0 +1,152 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<div class="bettergas-why-list">
+
+  <div class="bettergas-why-item">
+
+    <span>01</span>
+
+    <div>
+      <h3>Whole-System Heating Expertise</h3>
+
+      <p>
+        We work across radiators, pipework, cylinders, controls and
+        central heating systems rather than treating components in isolation.
+      </p>
+    </div>
+
+  </div>
+
+
+  <div class="bettergas-why-item">
+
+    <span>02</span>
+
+    <div>
+      <h3>Domestic &amp; Commercial Experience</h3>
+
+      <p>
+        Heating support for homeowners, landlords, managed properties
+        and businesses throughout London.
+      </p>
+    </div>
+
+  </div>
+
+
+  <div class="bettergas-why-item">
+
+    <span>03</span>
+
+    <div>
+      <h3>Practical Upgrades &amp; Repairs</h3>
+
+      <p>
+        We focus on improving reliability and performance with solutions
+        appropriate to the existing system and property.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:transparent;
+  font-family:"Manrope",Arial,sans-serif;
+}
+
+.bettergas-why-list{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+
+  border-top:1px solid rgba(255,255,255,.16);
+}
+
+.bettergas-why-item{
+  display:grid;
+  grid-template-columns:46px 1fr;
+  gap:24px;
+
+  padding:24px 0;
+
+  border-bottom:1px solid rgba(255,255,255,.16);
+
+  transition:.25s ease;
+}
+
+.bettergas-why-item:hover{
+  padding-left:10px;
+  background:rgba(255,255,255,.03);
+}
+
+.bettergas-why-item > span{
+  padding-top:3px;
+
+  color:#FF8A00;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+.bettergas-why-item h3{
+  margin:0 0 8px;
+
+  color:#fff;
+
+  font-size:18px;
+  font-weight:800;
+}
+
+.bettergas-why-item p{
+  margin:0;
+
+  color:rgba(255,255,255,.60);
+
+  font-size:11px;
+  line-height:1.7;
+}
+
+@media(max-width:600px){
+  .bettergas-why-item{
+    grid-template-columns:30px 1fr;
+    gap:14px;
+  }
+
+  .bettergas-why-item h3{
+    font-size:16px;
+  }
+}
+</style><script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
