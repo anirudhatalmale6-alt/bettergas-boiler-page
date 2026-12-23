@@ -172,6 +172,10 @@
     'Emergency plumbing', 'Leak or burst pipe', 'Blocked toilet or drain', 'Leak detection', 'Damp patch or stain',
     'General plumbing', 'Central heating repair', 'HIU repair', 'HIU service or repair', 'Heat pump service or repair'];
   var INSTALL = ['New boiler installation', 'Heat pump installation'];
+  // 23 Dec: client - "add call-out pay now to ALL" (same-day booking). Only installs / quotes / cover questions stay free.
+  var ADVICE_JOB = 'Phone advice only (\u00a325)', ADVICE_URL = 'https://buy.stripe.com/fZudRbbbo44VaHoaFTcMM1I';
+  var NOPAY = INSTALL.concat(['New hot water cylinder', 'Not sure yet', 'New radiators', 'Question about cover plans', 'Cover for a rental property', 'Cover for several properties']);
+  function payKind(job) { if (!job) return ''; if (job === ADVICE_JOB) return '25'; return NOPAY.indexOf(job) >= 0 ? '' : '85'; }
   function inArea(pc) {
     var o = pc.toUpperCase().replace(/\s+/g, '');
     o = o.slice(0, o.length - 3);
@@ -183,18 +187,20 @@
   function jobVal() { var j = form.querySelector('input[name=job]:checked'); return j ? j.value : ''; }
   form.addEventListener('change', function (e) {
     if (!whenf || e.target.name !== 'job') return;
-    var rep = REPAIR.indexOf(jobVal()) >= 0;
-    whenf.hidden = !rep;
+    var k = payKind(jobVal());
+    whenf.hidden = !k;
+    document.getElementById('paynote85').hidden = k !== '85';
+    document.getElementById('paynote25').hidden = k !== '25';
   });
   function sayBox(text, payHref, urgent) {
     msg.textContent = text;
     if (payHref) {
       var a = document.createElement('a');
       a.className = 'btn btn-orange paynow'; a.href = payHref; a.rel = 'noopener';
-      a.textContent = 'Pay \u00a385 now to secure your booking';
+      a.textContent = urgent === '25' ? 'Pay \u00a325 for phone advice' : 'Pay \u00a385 now to book';
       msg.appendChild(document.createElement('br')); msg.appendChild(a);
     }
-    msg.className = 'msg show ' + (urgent ? 'urgent' : 'ok');
+    msg.className = 'msg show ' + (urgent ? 'urgent' : 'ok');   // urgent = '85' | '25' | true
     if (urgent && msg.scrollIntoView) msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -239,7 +245,9 @@
     data.set('came_from', cameFrom);
     var job = jobVal();
     // 22 Dec: client - every repair booking is prompted to pay the call-out/diagnostics fee now (not only 'today')
-    if (REPAIR.indexOf(job) >= 0) data.set('when', 'Booking: asked to pay the \u00a385 call-out/diagnostics fee now (today if available, else next available)');
+    var pk = payKind(job);
+    if (pk === '85') data.set('when', 'Asked to pay the \u00a385 call-out fee now (same-day booking)');
+    if (pk === '25') data.set('when', 'Asked to pay \u00a325 for phone advice');
     var inside = inArea(pc), email = (data.get('email') || '').toString().trim();
     data.set('area', inside ? 'Inside coverage' : 'OUTSIDE coverage area');
     fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
@@ -256,11 +264,13 @@
         if (whenf) whenf.hidden = true;
         if (!inside) {
           sayBox('Thanks, we have your details. Your postcode is outside our usual coverage area, so please call us on 0800 059 9951 and we will see if we can help.');
-        } else if (REPAIR.indexOf(job) >= 0) {
-          // 22 Dec: client - "we need to prompt them to pay immediately": urgent box + take them straight to the secure payment page
-          var payHref = PAY_URL + (email ? '?prefilled_email=' + encodeURIComponent(email) : '');
-          sayBox('ONE MORE STEP: your booking is NOT secured until you pay. Please pay the \u00a385 call-out & diagnostics fee now to secure it. As soon as your payment comes through, we will call you straight back: your engineer is booked for today if we have availability, and if not, for the next available appointment. Not happy with that? You can request a refund of the call-out/diagnostics fee. For any further work, a full quotation will be issued before we start.',
-            payHref, true);
+        } else if (pk) {
+          // 22-23 Dec: client - "we need to prompt them to pay immediately": urgent box + straight to the secure payment page
+          var payHref = (pk === '25' ? ADVICE_URL : PAY_URL) + (email ? '?prefilled_email=' + encodeURIComponent(email) : '');
+          sayBox(pk === '25'
+            ? 'ONE MORE STEP: pay the \u00a325 phone advice fee now. As soon as your payment comes through, a qualified Gas Safe engineer will call you back.'
+            : 'ONE MORE STEP: pay the \u00a385 call-out fee now to book your same-day engineer. As soon as your payment comes through, we will call you straight back.',
+            payHref, pk);
           var left = 5, cd = document.createElement('p'); cd.className = 'paycount'; msg.appendChild(cd);
           (function tick() { cd.textContent = 'Taking you to secure payment in ' + left + '...'; if (left-- <= 0) { window.location.href = payHref; return; } setTimeout(tick, 1000); })();
         } else if (INSTALL.indexOf(job) >= 0) {

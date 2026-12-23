@@ -303,6 +303,11 @@
   .msg .paycount{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.8);text-align:center}
   @keyframes bgpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.7)}50%{box-shadow:0 0 0 10px rgba(255,138,0,0)}}
 
+  /* 23 Dec: paid phone advice box in the contact column */
+  .advice{margin-top:16px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff}
+  .advice b{display:block;font-size:17px;margin-bottom:4px}.advice p{margin:0 0 12px;color:rgba(255,255,255,.85);font-size:15px;line-height:1.45}
+  .advice .btn{display:inline-flex;justify-content:center}
+
   /* plans */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .plan{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,30,70,.25)}
