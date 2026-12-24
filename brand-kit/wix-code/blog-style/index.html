@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - blog style code</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:22px}
+main{max-width:760px;margin:0 auto;padding:16px}section{background:#fff;padding:16px;margin:0 0 18px}ol li{margin:0 0 9px;line-height:1.45}
+button{display:block;width:100%;padding:18px;font-size:19px;font-weight:700;background:#FF8A00;color:#0B1F3A;border:0;cursor:pointer}textarea{position:absolute;left:-9999px;width:10px;height:10px}</style></head><body>
+<header><h1>Better Gas &ndash; blog posts in the company look</h1></header><main>
+<section><p>Makes every blog post (including all the Soro articles) use your fonts and colours: navy Poppins titles and headings, orange links, and long titles never split in the middle of a word.</p><ol>
+<li>Press <b>Copy code</b>.</li><li>Wix Dashboard &gt; Settings &gt; <b>Custom Code</b> &gt; <b>+ Add Custom Code</b> &gt; paste.</li>
+<li>Name: <b>Better Gas blog</b>. All pages, Load code once, Head &gt; Apply.</li></ol></section>
+<section><button onclick="cp(this)">Copy code</button><textarea id="code" readonly>&lt;!-- Better Gas blog v1 (25 Dec): blog posts in the company look - navy Poppins headings, orange links, titles never split mid-word --&gt;
+&lt;style&gt;
+  html body [data-hook=&quot;post-title&quot;] h1, html body [data-hook=&quot;post-title&quot;] { font-family: &quot;Poppins&quot;, Arial, sans-serif !important; color: #0B1F3A !important; word-break: normal !important; overflow-wrap: normal !important; hyphens: none !important; line-height: 1.12 !important; letter-spacing: -0.3px !important; }
+  @media (max-width: 750px) { html body [data-hook=&quot;post-title&quot;] h1 { font-size: 30px !important; } }
+  html body [data-hook=&quot;post-description&quot;] h2, html body [data-hook=&quot;post-description&quot;] h3, html body [data-hook=&quot;post-description&quot;] h4,
+  html body [data-hook=&quot;post-description&quot;] h2 *, html body [data-hook=&quot;post-description&quot;] h3 *, html body [data-hook=&quot;post-description&quot;] h4 * { font-family: &quot;Poppins&quot;, Arial, sans-serif !important; color: #0B1F3A !important; font-weight: 800 !important; letter-spacing: -0.2px; }
+  html body [data-hook=&quot;post-description&quot;] h2 { font-size: 26px !important; line-height: 1.2 !important; margin-top: 28px !important; }
+  html body [data-hook=&quot;post-description&quot;] h3 { font-size: 21px !important; line-height: 1.25 !important; }
+  html body [data-hook=&quot;post-description&quot;] p, html body [data-hook=&quot;post-description&quot;] li { color: #14182B !important; }
+  html body [data-hook=&quot;post-description&quot;] a, html body [data-hook=&quot;post-description&quot;] a * { color: #FF8A00 !important; font-weight: 700 !important; text-decoration: underline !important; }
+  html body [data-hook=&quot;post-description&quot;] h2:first-of-type { border-top: 0; }
+&lt;/style&gt;
+</textarea></section></main>
+<script>function cp(b){var t=document.getElementById('code');t.select();t.setSelectionRange(0,9999999);(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='Copied!'},function(){document.execCommand('copy');b.textContent='Copied!'});}</script></body></html>
