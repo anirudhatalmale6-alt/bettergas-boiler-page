@@ -4,16 +4,16 @@ main{max-width:780px;margin:0 auto;padding:16px}section{background:#fff;padding:
 iframe{width:100%;height:560px;border:1px solid #DDE2EE;margin:10px 0}button{background:#FF8A00;color:#0B1F3A;border:0;padding:8px 14px;font-weight:700;cursor:pointer}.big{display:block;width:100%;padding:16px;font-size:18px}
 .q{border-top:1px solid #E3E7EF;padding:12px 0;line-height:1.5}textarea{position:absolute;left:-9999px;width:10px;height:10px}</style></head><body>
 <header><h1>Better Gas &ndash; fixes (24 Dec)</h1></header><main>
-<section><h2>1. Phone menu: flame small in the bottom-left corner</h2><ol>
+<section><h2>1. Phone menu: big flame peeping out of the bottom-left corner (v3)</h2><ol>
 <li>Wix Dashboard &gt; Settings &gt; Custom Code &gt; open your <b>Better Gas menu</b> code (from earlier) &gt; Edit.</li>
 <li>Select all, delete, paste this new code &gt; Apply. (If you hadn't added it yet: + Add Custom Code, All pages, Head.)</li></ol>
-<button class="big" onclick="cp('menu',this)">Copy code</button><textarea id="menu" readonly>&lt;!-- Better Gas menu + landscape v2 (24 Dec, flame small in the bottom-left corner): phone menu close X in white, company flame in the open menu, iPhone landscape hero shows the back of the shirt (no head) --&gt;
+<button class="big" onclick="cp('menu',this)">Copy code</button><textarea id="menu" readonly>&lt;!-- Better Gas menu + landscape v3 (25 Dec, big flame half peeping out of the bottom-left corner): phone menu close X in white, company flame in the open menu, iPhone landscape hero shows the back of the shirt (no head) --&gt;
 &lt;style&gt;
   html body button[aria-label=&quot;Close Menu&quot;] { background-color: transparent !important; border-color: transparent !important; }
   html body button[aria-label=&quot;Close Menu&quot;] svg, html body button[aria-label=&quot;Close Menu&quot;] svg * { fill: #FFFFFF !important; color: #FFFFFF !important; }
   html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] {
     background-image: url(&quot;https://book.bettergas.co.uk/img/flame-menu.png&quot;) !important; background-repeat: no-repeat !important;
-    background-position: left 24px bottom 36px !important; background-size: auto 150px !important; }
+    background-position: left -120px bottom -150px !important; background-size: auto 440px !important; }
   @media (orientation: landscape) and (max-height: 600px) {
     html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] { background-position: right 120px bottom 30px !important; background-size: auto 120px !important; }
     #img_comp-mpd7lkim img { content: url(&quot;https://static.wixstatic.com/media/8d8fa4_969b5730378a400e841b0c50bf400465~mv2.png/v1/fill/w_1100,h_1000,al_b,q_85,enc_auto/better-gas-back.png&quot;) !important; object-fit: cover !important; object-position: 50% 100% !important; }
