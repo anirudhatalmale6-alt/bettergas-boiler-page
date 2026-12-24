@@ -1,0 +1,210 @@
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<div class="bettergas-service-intro">
+
+  <div class="bettergas-service-intro-wrap">
+
+    <div class="bettergas-service-intro-image-wrap">
+
+      <img
+        class="bettergas-service-intro-image"
+        src="https://book.bettergas.co.uk/img/stock2/pexels-8488035.jpg"
+        alt="Better Gas emergency plumbing and heating services in London"
+      >
+
+      <div class="bettergas-service-intro-accent"></div>
+
+      <div class="bettergas-service-intro-panel">
+
+        <span class="bettergas-service-intro-eyebrow">
+          Emergency Support
+        </span>
+
+        <h2>
+          Urgent Plumbing &amp; Heating Support Across London
+        </h2>
+
+        <p>
+          From burst pipes and boiler breakdowns to heating,
+          hot water and HIU faults, Better Gas provides responsive
+          support when problems cannot wait.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+
+  .bettergas-service-intro {
+    width: 100%;
+    padding: 28px 20px 42px;
+    background: transparent;
+  }
+
+  .bettergas-service-intro-wrap {
+    width: min(760px, 100%);
+    margin: auto;
+  }
+
+  .bettergas-service-intro-image-wrap {
+    position: relative;
+    padding: 0 18px 18px 0;
+  }
+
+  .bettergas-service-intro-image {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 430px;
+
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .bettergas-service-intro-accent {
+    position: absolute;
+    z-index: 1;
+
+    right: 0;
+    bottom: 0;
+
+    width: 52%;
+    height: 47%;
+
+    background: #FF8A00;
+  }
+
+  .bettergas-service-intro-panel {
+    position: absolute;
+    z-index: 4;
+
+    left: 16px;
+    bottom: 28px;
+
+    width: min(470px, calc(100% - 64px));
+
+    padding: 28px 30px;
+
+    background: #0B1F3A;
+    color: #FFFFFF;
+
+    box-shadow: 0 18px 45px rgba(0, 35, 90, 0.14);
+  }
+
+  .bettergas-service-intro-eyebrow {
+    display: block;
+    margin-bottom: 13px;
+
+    color: #FF8A00;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .bettergas-service-intro-panel h2 {
+    margin: 0 0 11px;
+
+    color: #FFFFFF;
+
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.08;
+
+    letter-spacing: -0.035em;
+  }
+
+  .bettergas-service-intro-panel p {
+    margin: 0;
+
+    color: rgba(255,255,255,0.76);
+
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 700px) {
+
+    .bettergas-service-intro {
+      padding: 20px 14px 28px;
+    }
+
+    .bettergas-service-intro-image-wrap {
+      padding: 0 10px 10px 0;
+    }
+
+    .bettergas-service-intro-image {
+      height: 340px;
+    }
+
+    .bettergas-service-intro-accent {
+      width: 58%;
+      height: 42%;
+    }
+
+    .bettergas-service-intro-panel {
+      position: relative;
+
+      left: 0;
+      bottom: auto;
+
+      width: calc(100% - 28px);
+
+      margin: -58px 0 0 14px;
+      padding: 23px 22px;
+    }
+
+    .bettergas-service-intro-panel h2 {
+      font-size: 22px;
+    }
+
+    .bettergas-service-intro-panel p {
+      font-size: 11px;
+    }
+  }
+</style><script>
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = '"Poppins", Arial, sans-serif';
+  function bottom() { var H = 0, a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height > 0 && b.bottom > H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i < rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] && !seen[k - 1] && !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName('*');
+    for (var i = 0; i < a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest('h1,h2,h3,h4,h5,h6') || parseFloat(cs.fontWeight) >= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-family', T, 'important');
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i < list.length; i++) { var x = list[i];
+      for (var j = 1; j <= 5 && lines(x[0], x[1]) > x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty('font-size', x[1].toFixed(2) + 'px', 'important'); } }
+    for (var k = 1; k <= 5 && (bottom() > limitH || document.documentElement.scrollWidth > limitW); k++)
+      for (i = 0; i < list.length; i++) list[i][0].style.setProperty('font-size', (list[i][1] * (1 - 0.04 * k)).toFixed(2) + 'px', 'important');
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f && f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f && f.load ? Promise.all([f.load('800 20px Poppins'), f.load('700 20px Poppins'), f.load('600 20px Poppins')]) : null; }).then(go, go); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>

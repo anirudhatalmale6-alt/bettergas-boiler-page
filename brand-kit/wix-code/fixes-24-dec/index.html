@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - fixes 24 Dec</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:22px}
+main{max-width:780px;margin:0 auto;padding:16px}section{background:#fff;padding:16px;margin:0 0 20px}h2{margin:0 0 8px;color:#0B1F3A;font-size:19px}ol li{margin:0 0 8px;line-height:1.45}
+iframe{width:100%;height:560px;border:1px solid #DDE2EE;margin:10px 0}button{background:#FF8A00;color:#0B1F3A;border:0;padding:8px 14px;font-weight:700;cursor:pointer}.big{display:block;width:100%;padding:16px;font-size:18px}
+.q{border-top:1px solid #E3E7EF;padding:12px 0;line-height:1.5}textarea{position:absolute;left:-9999px;width:10px;height:10px}</style></head><body>
+<header><h1>Better Gas &ndash; fixes (24 Dec)</h1></header><main>
+<section><h2>1. Phone menu: flame small in the bottom-left corner</h2><ol>
+<li>Wix Dashboard &gt; Settings &gt; Custom Code &gt; open your <b>Better Gas menu</b> code (from earlier) &gt; Edit.</li>
+<li>Select all, delete, paste this new code &gt; Apply. (If you hadn't added it yet: + Add Custom Code, All pages, Head.)</li></ol>
+<button class="big" onclick="cp('menu',this)">Copy code</button><textarea id="menu" readonly>&lt;!-- Better Gas menu + landscape v2 (24 Dec, flame small in the bottom-left corner): phone menu close X in white, company flame in the open menu, iPhone landscape hero shows the back of the shirt (no head) --&gt;
+&lt;style&gt;
+  html body button[aria-label=&quot;Close Menu&quot;] { background-color: transparent !important; border-color: transparent !important; }
+  html body button[aria-label=&quot;Close Menu&quot;] svg, html body button[aria-label=&quot;Close Menu&quot;] svg * { fill: #FFFFFF !important; color: #FFFFFF !important; }
+  html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] {
+    background-image: url(&quot;https://book.bettergas.co.uk/img/flame-menu.png&quot;) !important; background-repeat: no-repeat !important;
+    background-position: left 24px bottom 36px !important; background-size: auto 150px !important; }
+  @media (orientation: landscape) and (max-height: 600px) {
+    html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] { background-position: right 120px bottom 30px !important; background-size: auto 120px !important; }
+    #img_comp-mpd7lkim img { content: url(&quot;https://static.wixstatic.com/media/8d8fa4_969b5730378a400e841b0c50bf400465~mv2.png/v1/fill/w_1100,h_1000,al_b,q_85,enc_auto/better-gas-back.png&quot;) !important; object-fit: cover !important; object-position: 50% 100% !important; }
+  }
+&lt;/style&gt;
+</textarea></section>
+<section><h2>2. EMERGENCY PLUMBING page: new picture in the "Urgent Plumbing &amp; Heating Support" box</h2><ol>
+<li>Wix Editor &gt; Emergency Plumbing &amp; Heating page &gt; click the box with the picture and "Urgent Plumbing &amp; Heating Support Across London" &gt; Edit Code.</li>
+<li>Select all, delete, paste &gt; Update &gt; Publish.</li></ol>
+<iframe src="emergency-box.html" title="preview"></iframe>
+<button class="big" onclick="cp('emer',this)">Copy code</button><textarea id="emer" readonly>&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;div class=&quot;bettergas-service-intro&quot;&gt;
+
+  &lt;div class=&quot;bettergas-service-intro-wrap&quot;&gt;
+
+    &lt;div class=&quot;bettergas-service-intro-image-wrap&quot;&gt;
+
+      &lt;img
+        class=&quot;bettergas-service-intro-image&quot;
+        src=&quot;https://book.bettergas.co.uk/img/stock2/pexels-8488035.jpg&quot;
+        alt=&quot;Better Gas emergency plumbing and heating services in London&quot;
+      &gt;
+
+      &lt;div class=&quot;bettergas-service-intro-accent&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;bettergas-service-intro-panel&quot;&gt;
+
+        &lt;span class=&quot;bettergas-service-intro-eyebrow&quot;&gt;
+          Emergency Support
+        &lt;/span&gt;
+
+        &lt;h2&gt;
+          Urgent Plumbing &amp;amp; Heating Support Across London
+        &lt;/h2&gt;
+
+        &lt;p&gt;
+          From burst pipes and boiler breakdowns to heating,
+          hot water and HIU faults, Better Gas provides responsive
+          support when problems cannot wait.
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;style&gt;
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+  }
+
+  .bettergas-service-intro {
+    width: 100%;
+    padding: 28px 20px 42px;
+    background: transparent;
+  }
+
+  .bettergas-service-intro-wrap {
+    width: min(760px, 100%);
+    margin: auto;
+  }
+
+  .bettergas-service-intro-image-wrap {
+    position: relative;
+    padding: 0 18px 18px 0;
+  }
+
+  .bettergas-service-intro-image {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 430px;
+
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .bettergas-service-intro-accent {
+    position: absolute;
+    z-index: 1;
+
+    right: 0;
+    bottom: 0;
+
+    width: 52%;
+    height: 47%;
+
+    background: #FF8A00;
+  }
+
+  .bettergas-service-intro-panel {
+    position: absolute;
+    z-index: 4;
+
+    left: 16px;
+    bottom: 28px;
+
+    width: min(470px, calc(100% - 64px));
+
+    padding: 28px 30px;
+
+    background: #0B1F3A;
+    color: #FFFFFF;
+
+    box-shadow: 0 18px 45px rgba(0, 35, 90, 0.14);
+  }
+
+  .bettergas-service-intro-eyebrow {
+    display: block;
+    margin-bottom: 13px;
+
+    color: #FF8A00;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .bettergas-service-intro-panel h2 {
+    margin: 0 0 11px;
+
+    color: #FFFFFF;
+
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.08;
+
+    letter-spacing: -0.035em;
+  }
+
+  .bettergas-service-intro-panel p {
+    margin: 0;
+
+    color: rgba(255,255,255,0.76);
+
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 700px) {
+
+    .bettergas-service-intro {
+      padding: 20px 14px 28px;
+    }
+
+    .bettergas-service-intro-image-wrap {
+      padding: 0 10px 10px 0;
+    }
+
+    .bettergas-service-intro-image {
+      height: 340px;
+    }
+
+    .bettergas-service-intro-accent {
+      width: 58%;
+      height: 42%;
+    }
+
+    .bettergas-service-intro-panel {
+      position: relative;
+
+      left: 0;
+      bottom: auto;
+
+      width: calc(100% - 28px);
+
+      margin: -58px 0 0 14px;
+      padding: 23px 22px;
+    }
+
+    .bettergas-service-intro-panel h2 {
+      font-size: 22px;
+    }
+
+    .bettergas-service-intro-panel p {
+      font-size: 11px;
+    }
+  }
+&lt;/style&gt;&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;</textarea></section>
+<section><h2>3. BOILER INSTALLATION page: FAQ says "Boiler Services"</h2>
+<p>The FAQ box is the Wix FAQ app, and that page was copied from Boiler Services, so it still shows the Boiler Services questions. To fix:</p><ol>
+<li>Wix Editor &gt; Boiler Installation page &gt; click the FAQ box &gt; <b>Manage FAQs</b>.</li>
+<li><b>+ Add Category</b> &gt; name it <b>Boiler Installation</b>.</li>
+<li>In that category, add these 6 questions and answers (Copy buttons below).</li>
+<li>Back on the page: click the FAQ box &gt; <b>Settings</b> (or Layout) &gt; Categories to display &gt; choose <b>Boiler Installation</b> only &gt; Publish.</li></ol>
+<div class="q"><b>Question 1:</b> <span id="q1">How long does a new boiler installation take?</span> <button onclick="cp('q1',this)">Copy</button><br><b>Answer:</b> <span id="a1">Most like-for-like combi swaps are done in one day. Moving the boiler to a new place usually takes one to two days, and conversions or system boilers with a new cylinder take two to three days. We confirm the time at your survey.</span> <button onclick="cp('a1',this)">Copy</button></div><div class="q"><b>Question 2:</b> <span id="q2">Do you do a survey before fitting a new boiler?</span> <button onclick="cp('q2',this)">Copy</button><br><b>Answer:</b> <span id="a2">Yes. We look at your home, your hot water use and your mains water flow, then recommend the right boiler and give you a fixed price before any work starts.</span> <button onclick="cp('a2',this)">Copy</button></div><div class="q"><b>Question 3:</b> <span id="q3">Which boiler brands do you install?</span> <button onclick="cp('q3',this)">Copy</button><br><b>Answer:</b> <span id="a3">We install Vaillant, Worcester Bosch, Ideal, Baxi, Viessmann, Glow-worm, Alpha, Ariston and Navien. We are Vaillant Registered Installers, and we register your manufacturer guarantee for you.</span> <button onclick="cp('a3',this)">Copy</button></div><div class="q"><b>Question 4:</b> <span id="q4">Combi or system boiler: which do I need?</span> <button onclick="cp('q4',this)">Copy</button><br><b>Answer:</b> <span id="a4">A combi suits flats and homes with one bathroom. If two or more bathrooms are used at the same time, a system boiler with a hot water cylinder is usually the better choice. We check this at the survey.</span> <button onclick="cp('a4',this)">Copy</button></div><div class="q"><b>Question 5:</b> <span id="q5">Do you take the old boiler away?</span> <button onclick="cp('q5',this)">Copy</button><br><b>Answer:</b> <span id="a5">Yes. We remove and dispose of your old boiler, flush and protect your system, and leave everything tested and working.</span> <button onclick="cp('a5',this)">Copy</button></div><div class="q"><b>Question 6:</b> <span id="q6">Can I see prices and pay online?</span> <button onclick="cp('q6',this)">Copy</button><br><b>Answer:</b> <span id="a6">Yes. Our Boiler Store at book.bettergas.co.uk shows real fitted prices. Choose your boiler, build your price and pay online, and we call you to arrange your survey and installation day.</span> <button onclick="cp('a6',this)">Copy</button></div></section></main>
+<script>function cp(id,b){var el=document.getElementById(id);var t=el.value!==undefined?el.value:el.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied!'},function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied!'});}</script></body></html>
