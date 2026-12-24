@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - van section + menu code</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:22px}
+main{max-width:780px;margin:0 auto;padding:16px}section{background:#fff;padding:16px;margin:0 0 20px}h2{margin:0 0 8px;color:#0B1F3A;font-size:19px}ol li{margin:0 0 8px;line-height:1.45}
+iframe{width:100%;height:820px;border:1px solid #DDE2EE;margin:10px 0}button{display:block;width:100%;padding:16px;font-size:18px;font-weight:700;background:#FF8A00;color:#0B1F3A;border:0;cursor:pointer}textarea{position:absolute;left:-9999px;width:10px;height:10px}</style></head><body>
+<header><h1>Better Gas &ndash; van section + phone menu (24 Dec)</h1></header><main>
+<section><h2>1. HOME page: van + "Trusted Boiler &amp; Heating Expertise" (one code box)</h2><ol>
+<li>Wix Editor > Home > select the van picture, the "&mdash; BETTER GAS" line, the "Trusted Boiler &amp; Heating Expertise Across London" title and the 2 paragraphs, and <b>delete</b> them.</li>
+<li>Add (+) > Embed code > <b>Embed HTML</b> (Code). Put it where they were.</li>
+<li>Press <b>Copy code</b> below > in Wix: Edit Code > paste > Update.</li>
+<li>Size: make it full width. Height: <b>840 px on phone</b>, <b>430 px on computer</b> (switch to the phone view in Wix to set the phone height).</li>
+<li>Publish.</li></ol>
+<iframe src="van-section.html" title="preview"></iframe>
+<button onclick="cp('van',this)">Copy code</button><textarea id="van" readonly>&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&amp;family=Manrope:wght@500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#FFFFFF}
+.bgv{font-family:Manrope,Arial,sans-serif;color:#14182B;display:flex;flex-direction:column;gap:22px;padding:0 0 8px}
+.bgv img{width:100%;height:auto;display:block;border-radius:0}
+.bgv .t{padding:0 24px}
+.bgv .eb{display:flex;align-items:center;gap:14px;font-family:Poppins,Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#0B1F3A;margin-bottom:12px}
+.bgv .eb:before{content:&quot;&quot;;width:22px;height:2px;background:#0B1F3A}
+.bgv h2{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:clamp(34px,9.6vw,54px);line-height:1.04;letter-spacing:-.5px;color:#0B1F3A;margin-bottom:18px}
+.bgv h2 span{color:#FF8A00}
+.bgv p{font-size:18px;line-height:1.6;margin-bottom:16px}
+@media (min-width:760px){.bgv{flex-direction:row-reverse;align-items:center;gap:40px}.bgv .pic{flex:1 1 50%}.bgv .t{flex:1 1 50%;padding:0}.bgv h2{font-size:clamp(34px,3.6vw,50px)}.bgv p{font-size:17px}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class=&quot;bgv&quot;&gt;
+  &lt;div class=&quot;pic&quot;&gt;&lt;img src=&quot;https://book.bettergas.co.uk/img/van-better-gas-wrap.jpg&quot; alt=&quot;Better Gas van&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;t&quot;&gt;
+    &lt;div class=&quot;eb&quot;&gt;Better Gas&lt;/div&gt;
+    &lt;h2&gt;Trusted &lt;span&gt;Boiler&lt;/span&gt; &amp;amp; Heating Expertise Across London&lt;/h2&gt;
+    &lt;p&gt;Better Gas Plumbing &amp;amp; Heating provides dependable gas, plumbing and heating solutions for homeowners, landlords, property managers and businesses throughout London.&lt;/p&gt;
+    &lt;p&gt;Based in Islington, we combine domestic and commercial engineering experience with a practical, straightforward approach. Whether you need a boiler serviced, a leak traced, an HIU repaired or a commercial heating installation, you can expect professional advice and quality workmanship.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;
+</textarea></section>
+<section><h2>2. Phone menu: white X + flame, and landscape photo without the head (all pages)</h2><ol>
+<li>Wix Dashboard > Settings > <b>Custom Code</b> > <b>+ Add Custom Code</b>.</li>
+<li>Paste this code. Name: <b>Better Gas menu</b>. All pages, Load code once, Head > Apply.</li></ol>
+<button onclick="cp('menu',this)">Copy code</button><textarea id="menu" readonly>&lt;!-- Better Gas menu + landscape v1 (24 Dec): phone menu close X in white, company flame in the open menu, iPhone landscape hero shows the back of the shirt (no head) --&gt;
+&lt;style&gt;
+  html body button[aria-label=&quot;Close Menu&quot;] { background-color: transparent !important; border-color: transparent !important; }
+  html body button[aria-label=&quot;Close Menu&quot;] svg, html body button[aria-label=&quot;Close Menu&quot;] svg * { fill: #FFFFFF !important; color: #FFFFFF !important; }
+  html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] {
+    background-image: url(&quot;https://book.bettergas.co.uk/img/flame-menu.png&quot;) !important; background-repeat: no-repeat !important;
+    background-position: -60px 58% !important; background-size: auto 56% !important; }
+  @media (orientation: landscape) and (max-height: 600px) {
+    html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] { background-position: right 90px top 70px !important; background-size: auto 260px !important; background-attachment: local !important; }
+    #img_comp-mpd7lkim img { content: url(&quot;https://static.wixstatic.com/media/8d8fa4_969b5730378a400e841b0c50bf400465~mv2.png/v1/fill/w_1100,h_1000,al_b,q_85,enc_auto/better-gas-back.png&quot;) !important; object-fit: cover !important; object-position: 50% 100% !important; }
+  }
+&lt;/style&gt;
+</textarea></section></main>
+<script>function cp(id,b){var t=document.getElementById(id);t.select();t.setSelectionRange(0,9999999);
+(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent='Copied!'},function(){document.execCommand('copy');b.textContent='Copied!'});}</script></body></html>
