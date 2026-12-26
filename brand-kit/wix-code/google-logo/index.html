@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - new logo for Google</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:21px}header p{margin:6px 0 0;opacity:.85;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:14px}section{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px}h2{margin:0 0 8px;font-size:18px;color:#0B1F3A}.num{display:inline-block;background:#FF8A00;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-weight:700;margin-right:8px}
+li{margin:5px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;margin:10px 0;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;background:#F4F6FB;padding:8px 10px}button{background:#FF8A00;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;font-size:15px}textarea{width:100%;box-sizing:border-box;border:0;padding:10px;font:13px monospace;resize:vertical}.why{font-size:14px;color:#4b5468}img.p{width:160px;border-radius:8px}</style></head><body>
+<header><h1>Put the NEW logo into Google's data</h1><p>Your website still tells Google your logo is the OLD one (the purple and orange drop). 3 steps, about 10 minutes.</p></header><main>
+<section><h2><span class="num">1</span>Wix Business Info logo</h2><p class="why">This is the logo Wix gives to Google, Soro and other connected apps.</p><img class="p" src="../../../img/better-gas-logo-google.png" alt="Better Gas logo">
+<ol><li>Wix Dashboard &gt; <b>Settings</b> &gt; <b>Business Info</b>.</li><li>Logo &gt; replace it with the picture I sent you: <b>Better-Gas-logo-on-COMPANY-NAVY-square</b> (or download it from the link below).</li><li>Save.</li></ol>
+<div class="f"><div class="hd"><b>Logo picture link (open, then save it)</b><button onclick="cp(1,this)">Copy</button></div><textarea id="t1" readonly rows="1">https://book.bettergas.co.uk/img/better-gas-logo-google.png</textarea></div></section>
+<section><h2><span class="num">2</span>Swap the old logo link in your "Structured data"</h2><p class="why">Your pages have Google code (written before the rebrand) that still points to the old logo. Wherever you find the OLD link, replace it with the NEW link.</p>
+<ol><li>Wix Dashboard &gt; <b>Marketing &amp; SEO</b> &gt; <b>SEO</b> &gt; <b>SEO Settings</b> (tools and settings).</li>
+<li>Open each page type (Main pages, Blog posts, etc.) &gt; <b>Edit</b> &gt; <b>Structured data markup</b>. Open each markup and look for the old link below.</li>
+<li>Also: Editor &gt; Pages menu &gt; <b>Home</b> &gt; the 3 dots &gt; <b>SEO basics</b> &gt; <b>Advanced SEO</b> &gt; <b>Structured data markup</b>. Same thing there.</li>
+<li>Replace the OLD link with the NEW link exactly (keep the quotes around it) &gt; Save &gt; Publish.</li></ol>
+<div class="f"><div class="hd"><b>OLD link (find this)</b><button onclick="cp(2,this)">Copy</button></div><textarea id="t2" readonly rows="1">https://static.wixstatic.com/media/403ad3_cfcbf27697ff471f92b40ec1324e4588~mv2.jpeg</textarea></div><div class="f"><div class="hd"><b>NEW link (paste this instead)</b><button onclick="cp(3,this)">Copy</button></div><textarea id="t3" readonly rows="1">https://book.bettergas.co.uk/img/better-gas-logo-google.png</textarea></div></section>
+<section><h2><span class="num">3</span>Add the company card for Google (home page only)</h2><p class="why">This tells Google exactly which business is "Better Gas" in London: your logo, number, Companies House number, Facebook, Instagram and Trustpilot. It helps Google stop mixing you up with the other "Better Gas" companies abroad.</p>
+<ol><li>Editor &gt; Pages menu &gt; <b>Home</b> &gt; 3 dots &gt; <b>SEO basics</b> &gt; <b>Advanced SEO</b> &gt; <b>Structured data markup</b> &gt; <b>+ Add New Markup</b>.</li><li>Paste the code below &gt; Apply &gt; Publish.</li></ol>
+<div class="f"><div class="hd"><b>Company card (paste as new markup)</b><button onclick="cp(4,this)">Copy</button></div><textarea id="t4" readonly rows="22">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Organization&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#organization&quot;,
+  &quot;name&quot;: &quot;Better Gas Ltd&quot;,
+  &quot;alternateName&quot;: [
+    &quot;Better Gas&quot;,
+    &quot;Better Gas London&quot;,
+    &quot;Better Gas Plumbing &amp; Heating&quot;
+  ],
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+  &quot;logo&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+  &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+  &quot;description&quot;: &quot;Gas Safe registered gas, heating, boiler and plumbing engineers in London (Gas Safe No. 630941).&quot;,
+  &quot;telephone&quot;: &quot;+448000599951&quot;,
+  &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+  &quot;areaServed&quot;: {
+    &quot;@type&quot;: &quot;City&quot;,
+    &quot;name&quot;: &quot;London&quot;
+  },
+  &quot;address&quot;: {
+    &quot;@type&quot;: &quot;PostalAddress&quot;,
+    &quot;addressLocality&quot;: &quot;London&quot;,
+    &quot;addressCountry&quot;: &quot;GB&quot;
+  },
+  &quot;identifier&quot;: {
+    &quot;@type&quot;: &quot;PropertyValue&quot;,
+    &quot;propertyID&quot;: &quot;Companies House&quot;,
+    &quot;value&quot;: &quot;12338743&quot;
+  },
+  &quot;sameAs&quot;: [
+    &quot;https://www.facebook.com/BetterGasLtd&quot;,
+    &quot;https://www.instagram.com/bettergasltd&quot;,
+    &quot;https://uk.trustpilot.com/review/bettergas.co.uk&quot;,
+    &quot;https://book.bettergas.co.uk/&quot;
+  ]
+}</textarea></div></section>
+<section><h2>Then</h2><p class="why">Google picks up the change over the next days and weeks. You can ask it to hurry: Google Search Console &gt; URL inspection &gt; paste https://www.bettergas.co.uk/ &gt; Request indexing.</p></section>
+</main><script>function cp(i,b){const t=document.getElementById('t'+i);t.select();t.setSelectionRange(0,99999);navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{document.execCommand('copy');b.textContent='Copied'})}</script></body></html>
