@@ -1,0 +1,1239 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - tidy-up 28 Dec</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:21px}header p{margin:6px 0 0;opacity:.85;font-size:14px}main{max-width:900px;margin:0 auto;padding:14px}section{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px}h2{margin:0 0 8px;font-size:18px;color:#0B1F3A}li{margin:6px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;margin:10px 0;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F4F6FB;padding:8px 10px}button{background:#FF8A00;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;font-size:15px;flex:none}textarea{width:100%;box-sizing:border-box;border:0;padding:10px;font:13px monospace}img{max-width:100%;border-radius:8px;border:1px solid #D5DAE6}.why{font-size:14px;color:#4b5468}a.dl{display:inline-block;background:#0B1F3A;color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700;margin:4px 0}</style></head><body>
+<header><h1>Website tidy-up (28 Dec)</h1><p>Empty gaps, cut-off boxes, 8+ years, footer font, no colour change on touch, menu flame. All tested on your live site.</p></header><main>
+<section><h2>Part A: 3 codes in Settings &gt; Custom Code</h2>
+<p class="why"><b>A1. NEW code:</b> + Add Custom Code &gt; paste box 1 &gt; name it <b>Better Gas site tidy v1</b> &gt; All pages, Load code once, <b>Head</b> &gt; Apply. It does three things: boxes fit their content (no empty gaps, nothing cut off), less empty space above the footer on phones, and no colour changes when menus, links or buttons are touched or hovered.</p><div class="f"><div class="hd"><b>Site tidy v1 (NEW code)</b><button onclick="cp(1,this)">Copy</button></div><textarea id="t1" readonly rows="8">&lt;!-- Better Gas site tidy v1 (28 Dec): 1) code boxes fit their content (no empty gaps, nothing cut off) 2) phones: no big empty space above the footer 3) colours never change when you hover or tap (menus, links, buttons) --&gt;
+&lt;style&gt;
+  html body, html body * { -webkit-tap-highlight-color: transparent !important; }
+  html body nav [class*=&quot;item&quot;], html body nav [class*=&quot;item&quot;] *, html body .wixui-button, html body .wixui-button * { transition: none !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  /* 1) auto-height for code boxes that send their height */
+  function fit(ifr,h){
+    var w=ifr.closest(&#x27;[id^=&quot;comp-&quot;]&#x27;); if(!w) return;
+    w.style.setProperty(&#x27;height&#x27;,h+&#x27;px&#x27;,&#x27;important&#x27;); w.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);
+    ifr.style.setProperty(&#x27;height&#x27;,h+&#x27;px&#x27;,&#x27;important&#x27;);
+    var c=w.parentElement, s=w.closest(&#x27;section&#x27;);
+    if(c&amp;&amp;/-container/.test(c.className)){ c.style.setProperty(&#x27;height&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;); c.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;); c.style.setProperty(&#x27;grid-template-rows&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;); }
+    if(s){ s.style.setProperty(&#x27;height&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;); s.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;); }
+  }
+  window.addEventListener(&#x27;message&#x27;,function(e){
+    var d=e.data; if(!d||typeof d.bgEmbedHeight!==&#x27;number&#x27;) return;
+    var fr=document.querySelectorAll(&#x27;iframe&#x27;);
+    for(var i=0;i&lt;fr.length;i++){ if(fr[i].contentWindow===e.source){ fit(fr[i],d.bgEmbedHeight); break; } }
+  });
+
+  /* 2) phones: last section before the footer shrinks to its content */
+  function cb(el){var m=0;el.querySelectorAll(&#x27;p,h1,h2,h3,h4,h5,h6,a,span,img,svg,button,input,textarea,select,iframe,li&#x27;).forEach(function(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.height&gt;1&amp;&amp;r.width&gt;1&amp;&amp;cs.visibility!==&#x27;hidden&#x27;&amp;&amp;cs.display!==&#x27;none&#x27;&amp;&amp;cs.opacity!==&#x27;0&#x27;)m=Math.max(m,r.bottom)});return m}
+  function shrink(el){el.style.setProperty(&#x27;height&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;);el.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);if(/-container/.test(el.className))el.style.setProperty(&#x27;grid-template-rows&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;)}
+  function tidyLast(){
+    if(!window.matchMedia(&#x27;(max-width: 750px)&#x27;).matches) return;
+    var secs=[].slice.call(document.querySelectorAll(&#x27;main section, #PAGES_CONTAINER section&#x27;)).filter(function(s){return !s.closest(&#x27;footer&#x27;)&amp;&amp;!s.closest(&#x27;header&#x27;)&amp;&amp;s.getBoundingClientRect().height&gt;40});
+    var last=secs[secs.length-1]; if(!last) return;
+    var c=[].slice.call(last.children).filter(function(k){return /-container/.test(k.className)})[0]; if(!c) return;
+    [].slice.call(c.children).forEach(function(item){var r=item.getBoundingClientRect(),b=cb(item);if(b&amp;&amp;r.bottom-b&gt;40){shrink(item);item.querySelectorAll(&#x27;[id^=&quot;comp-&quot;],[class*=&quot;-container&quot;]&#x27;).forEach(function(q){if(q.getBoundingClientRect().bottom-cb(q)&gt;40&amp;&amp;!q.querySelector(&#x27;iframe&#x27;))shrink(q)})}});
+    shrink(c); shrink(last); last.style.setProperty(&#x27;padding-bottom&#x27;,&#x27;10px&#x27;,&#x27;important&#x27;);
+  }
+
+  /* 3) no colour change on hover / tap / current page */
+  function plain(el){return !el.closest(&#x27;[data-selected=&quot;true&quot;],[aria-current=&quot;page&quot;],[aria-current=&quot;true&quot;],.selected&#x27;)}
+  function lockMenus(){
+    document.querySelectorAll(&#x27;nav.wixui-horizontal-menu, nav.wixui-vertical-menu, ul.wixui-dropdown-menu, [class*=&quot;wixui-dropdown-menu&quot;]&#x27;).forEach(function(m){
+      var labs=[].slice.call(m.querySelectorAll(&#x27;[class*=&quot;item-label&quot;]&#x27;)); if(!labs.length) return;
+      var ref=labs.filter(plain)[0]; if(!ref) return;
+      if(!m.getAttribute(&#x27;data-bg-c&#x27;)){ m.setAttribute(&#x27;data-bg-c&#x27;,getComputedStyle(ref).color); }
+      var col=m.getAttribute(&#x27;data-bg-c&#x27;);
+      labs.forEach(function(l){ l.style.setProperty(&#x27;color&#x27;,col,&#x27;important&#x27;); l.style.setProperty(&#x27;text-decoration&#x27;,&#x27;none&#x27;,&#x27;important&#x27;); });
+      var items=[].slice.call(m.querySelectorAll(&#x27;[class*=&quot;menu__item&quot;]&#x27;)).filter(function(i){return !/item-label/.test(i.className)});
+      var refi=items.filter(plain)[0];
+      if(refi){ if(!m.getAttribute(&#x27;data-bg-b&#x27;)) m.setAttribute(&#x27;data-bg-b&#x27;,getComputedStyle(refi).backgroundColor);
+        items.forEach(function(i){ i.style.setProperty(&#x27;background-color&#x27;,m.getAttribute(&#x27;data-bg-b&#x27;),&#x27;important&#x27;); i.style.setProperty(&#x27;box-shadow&#x27;,&#x27;none&#x27;,&#x27;important&#x27;); }); }
+    });
+  }
+  function lockButtons(){
+    document.querySelectorAll(&#x27;.wixui-button&#x27;).forEach(function(b){
+      if(b.getAttribute(&#x27;data-bg-locked&#x27;)) return; b.setAttribute(&#x27;data-bg-locked&#x27;,&#x27;1&#x27;);
+      var cs=getComputedStyle(b); b.style.setProperty(&#x27;background-color&#x27;,cs.backgroundColor,&#x27;important&#x27;); b.style.setProperty(&#x27;border-color&#x27;,cs.borderColor,&#x27;important&#x27;);
+      b.querySelectorAll(&#x27;.wixui-button__label, span&#x27;).forEach(function(l){ l.style.setProperty(&#x27;color&#x27;,getComputedStyle(l).color,&#x27;important&#x27;); });
+    });
+  }
+  var t; function run(){ clearTimeout(t); t=setTimeout(function(){ lockMenus(); lockButtons(); },150); }
+  window.addEventListener(&#x27;load&#x27;,function(){ run(); setTimeout(run,1500); setTimeout(run,4000); setTimeout(tidyLast,800); setTimeout(tidyLast,3000);
+    if(window.MutationObserver) new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); });
+})();
+&lt;/script&gt;
+</textarea></div>
+<p class="why"><b>A2. Replace footer v3:</b> find <b>Better Gas footer v3</b> &gt; Edit &gt; Cmd+A &gt; delete &gt; paste box 2 &gt; rename v4 &gt; Apply. All footer links are now the same normal font, with no orange on the current page, and the logo comes straight after the page.</p><div class="f"><div class="hd"><b>Footer v4</b><button onclick="cp(2,this)">Copy</button></div><textarea id="t2" readonly rows="8">&lt;!-- Better Gas footer v4 (28 Dec): whole footer company navy, white text, orange titles, all links the same normal font, no colour change on hover/current page, phones: neat stacking + logo straight after the page --&gt;
+&lt;style&gt;
+  html body footer, html body footer section.wixui-footer { background: #0B1F3A !important; }
+  html body footer [data-testid=&quot;colorUnderlay&quot;] { background-color: #0B1F3A !important; }
+  html body footer .wixui-box { background-color: transparent !important; }
+  html body footer nav.wixui-horizontal-menu { background: transparent !important; }
+  html body footer nav.wixui-horizontal-menu ul { row-gap: 1px !important; }
+  html body footer nav.wixui-horizontal-menu a { padding-top: 0 !important; padding-bottom: 0 !important; }
+  html body footer nav.wixui-horizontal-menu .wixui-horizontal-menu__item,
+  html body footer nav.wixui-horizontal-menu .wixui-horizontal-menu__item * { background: transparent !important; box-shadow: none !important; }
+  html body footer nav.wixui-horizontal-menu .wixui-horizontal-menu__item-label { color: #FFFFFF !important; line-height: 1.35 !important; }
+  html body footer nav.wixui-horizontal-menu .wixui-horizontal-menu__item-label { font-family: Poppins, sans-serif !important; font-weight: 400 !important; font-size: 12px !important; text-transform: uppercase !important; }
+  html body footer .wixui-rich-text__text, html body footer .wixui-rich-text__text a, html body footer .wixui-rich-text__text span { color: #FFFFFF; }
+  html body footer .bg-orange-title { color: #FF8A00 !important; }
+  html body footer [class*=&quot;wixui-horizontal-line&quot;] { border-top-color: rgba(255,255,255,.25) !important; border-color: rgba(255,255,255,.25) !important; }
+  @media (max-width: 750px) {
+    html body footer [class*=&quot;_r_comp-mpelvfp94-container&quot;] { display: flex !important; flex-direction: column !important; height: auto !important; }
+    html body footer [id$=&quot;_r_comp-mpelvfp94&quot;] { height: auto !important; min-height: 0 !important; }
+    html body footer [class*=&quot;_r_comp-mpes4jeh-container&quot;] { grid-template-rows: auto auto auto !important; height: auto !important; min-height: 0 !important; }
+    html body footer [id$=&quot;_r_comp-mpes4jeh&quot;], html body footer { height: auto !important; min-height: 0 !important; }
+    html body footer [class*=&quot;_r_comp-mpelvfp94-container&quot;] &gt; div { margin: 30px 0 0 0 !important; align-self: flex-start !important; }
+    html body footer [class*=&quot;_r_comp-mpelvfp94-container&quot;] &gt; div:first-child { margin-top: 8px !important; }
+    html body footer [class*=&quot;_r_comp-mpelvfp94-container&quot;] &gt; div:last-child { align-self: stretch !important; }
+    html body footer [class*=&quot;_r_comp-mpes4jeh-container&quot;] { padding-top: 14px !important; }
+    html body footer [id$=&quot;_r_comp-mpelvfp43&quot;] { height: auto !important; min-height: 0 !important; margin-top: 0 !important; }
+    html body footer [id$=&quot;_r_comp-mpelvfp43&quot;] [class*=&quot;-container&quot;] { grid-template-rows: auto !important; height: auto !important; }
+    html body footer [id$=&quot;_r_comp-mpelvfp43&quot;] [class*=&quot;-container&quot;] &gt; * { margin-top: 0 !important; }
+  }
+&lt;/style&gt;
+&lt;script&gt;
+  /* keep the section titles (Useful links, Services, Contact us) orange */
+  (function(){function f(){document.querySelectorAll(&#x27;footer .wixui-rich-text__text&#x27;).forEach(function(p){if(/^\s*(USEFUL LINKS|SERVICES|CONTACT US)\s*$/i.test(p.textContent)){p.classList.add(&#x27;bg-orange-title&#x27;);p.querySelectorAll(&#x27;*&#x27;).forEach(function(c){c.classList.add(&#x27;bg-orange-title&#x27;)})}})}
+  if(document.readyState!==&#x27;loading&#x27;)f();document.addEventListener(&#x27;DOMContentLoaded&#x27;,f);window.addEventListener(&#x27;load&#x27;,f);setTimeout(f,1500);setTimeout(f,4000);})();
+&lt;/script&gt;
+</textarea></div>
+<p class="why"><b>A3. Replace menu v3:</b> find <b>Better Gas menu + landscape v3</b> &gt; Edit &gt; Cmd+A &gt; delete &gt; paste box 3 &gt; rename v4 &gt; Apply. The flame now stays exactly where it is when you open Services.</p><div class="f"><div class="hd"><b>Menu v4</b><button onclick="cp(3,this)">Copy</button></div><textarea id="t3" readonly rows="8">&lt;!-- Better Gas menu + landscape v4 (28 Dec): flame stays exactly in the same place when the Services drop-down opens (anchored to the screen, not the menu length), close X white, landscape hero shows the back of the shirt --&gt;
+&lt;style&gt;
+  html body button[aria-label=&quot;Close Menu&quot;] { background-color: transparent !important; border-color: transparent !important; }
+  html body button[aria-label=&quot;Close Menu&quot;] svg, html body button[aria-label=&quot;Close Menu&quot;] svg * { fill: #FFFFFF !important; color: #FFFFFF !important; }
+  html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] {
+    background-image: url(&quot;https://book.bettergas.co.uk/img/flame-menu.png&quot;) !important; background-repeat: no-repeat !important;
+    background-size: auto 440px !important;
+    background-position: left -120px top calc(100vh - 290px) !important;
+    background-position: left -120px top calc(100svh - 290px) !important; }
+  @media (orientation: landscape) and (max-height: 600px) {
+    html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] { background-size: auto 120px !important; background-position: right 120px top calc(100vh - 150px) !important; background-position: right 120px top calc(100svh - 150px) !important; }
+    #img_comp-mpd7lkim img { content: url(&quot;https://static.wixstatic.com/media/8d8fa4_969b5730378a400e841b0c50bf400465~mv2.png/v1/fill/w_1100,h_1000,al_b,q_85,enc_auto/better-gas-back.png&quot;) !important; object-fit: cover !important; object-position: 50% 100% !important; }
+  }
+&lt;/style&gt;
+</textarea></div>
+<p><img src="footer-menu-after.png" alt="Footer and menu after"></p></section>
+<section><h2>Part B: 4 code boxes on your pages (stops the gaps and cut-offs)</h2><p class="why">For each one: open the page in the editor &gt; click the box &gt; <b>Edit Code</b> &gt; Cmd+A &gt; delete &gt; paste &gt; <b>Update</b>. Then Publish. Each one now tells the page its exact height, so there's no white gap under it and nothing gets cut off (like Westminster). Box 4 also changes "8 Years" to "8+ Years".</p>
+<div class="f"><div class="hd"><b>Home: stats box (24/7, 8+ Years, Gas Safe, Domestic + Commercial)</b><button onclick="cp(4,this)">Copy</button></div><textarea id="t4" readonly rows="6">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+  }
+
+  .bettergas-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    background: #FFFFFF;
+    border: 0;
+  }
+
+  .bettergas-stat {
+    position: relative;
+
+    min-height: 125px;
+    padding: 34px 34px 24px;
+
+    background: #FFFFFF;
+    border-right: 1px solid #E0E5EC;
+  }
+
+  .bettergas-stat:last-child {
+    border-right: none;
+  }
+
+  .bettergas-stat::before {
+    content: &quot;&quot;;
+
+    position: absolute;
+    top: 0;
+    left: 34px;
+
+    width: 45px;
+    height: 3px;
+
+    background: #FF8A00;
+  }
+
+  .bettergas-stat-title {
+    margin: 0 0 18px;
+
+    color: #0B1F3A;
+
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.05;
+
+    letter-spacing: -0.03em;
+  }
+
+  .bettergas-stat-label {
+    margin: 0;
+
+    color: #748095;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .bettergas-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bettergas-stat:nth-child(2) {
+      border-right: none;
+    }
+
+    .bettergas-stat:nth-child(1),
+    .bettergas-stat:nth-child(2) {
+      border-bottom: 1px solid #E0E5EC;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .bettergas-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-stat {
+      min-height: 105px;
+      padding: 28px 24px 20px;
+
+      border-right: none;
+      border-bottom: 1px solid #E0E5EC;
+    }
+
+    .bettergas-stat:last-child {
+      border-bottom: none;
+    }
+
+    .bettergas-stat::before {
+      left: 24px;
+      width: 38px;
+    }
+
+    .bettergas-stat-title {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .bettergas-stat-label {
+      font-size: 11px;
+    }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div class=&quot;bettergas-stats&quot;&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;24 / 7&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Emergency Availability&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;8+ Years&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Established Experience&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Gas Safe&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Registered No. 630941&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;bettergas-stat&quot;&gt;
+    &lt;h3 class=&quot;bettergas-stat-title&quot;&gt;Domestic + Commercial&lt;/h3&gt;
+    &lt;p class=&quot;bettergas-stat-label&quot;&gt;Qualified Engineering&lt;/p&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;script&gt;/* Better Gas auto-height: tells the page how tall this box really is */(function(){var last=0;function h(){var b=document.body;if(!b)return;var m=0;for(var i=0;i&lt;b.children.length;i++){var c=b.children[i];if(c.tagName===&#x27;SCRIPT&#x27;||c.tagName===&#x27;STYLE&#x27;)continue;var r=c.getBoundingClientRect();if(r.height&gt;0)m=Math.max(m,r.bottom+(window.scrollY||0))}var cs=getComputedStyle(b);m=Math.ceil(m+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.marginBottom)||0));if(m&gt;20&amp;&amp;Math.abs(m-last)&gt;1){last=m;try{parent.postMessage({bgEmbedHeight:m},&#x27;*&#x27;)}catch(e){}}}window.addEventListener(&#x27;load&#x27;,h);window.addEventListener(&#x27;resize&#x27;,h);setTimeout(h,200);setTimeout(h,1000);setTimeout(h,3000);if(document.fonts&amp;&amp;document.fonts.ready)document.fonts.ready.then(h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></div><div class="f"><div class="hd"><b>Home: "Qualified. Accredited. Trusted." box (Gas Safe + CIPHE cards)</b><button onclick="cp(5,this)">Copy</button></div><textarea id="t5" readonly rows="6">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+    color: #172033;
+  }
+
+  .bettergas-certifications {
+    width: 100%;
+    background: #ffffff;
+    padding: 78px 20px 82px;
+  }
+
+  .bettergas-certifications-inner {
+    width: min(1040px, 100%);
+    margin: 0 auto;
+  }
+
+  .bettergas-certifications-head {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .bettergas-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 16px;
+
+    color: #1D2756;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .bettergas-eyebrow::before {
+    content: &quot;&quot;;
+    width: 26px;
+    height: 2px;
+    background: #FFAB01;
+  }
+
+  .bettergas-certifications-head h2 {
+    margin: 0 0 16px;
+
+    color: #041B3E;
+    font-family: &quot;Space Grotesk&quot;, Arial, sans-serif;
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .bettergas-certifications-head p {
+    margin: 0 auto;
+    max-width: 680px;
+
+    color: #6E798C;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  .bettergas-cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .bettergas-cert-card {
+    min-height: 250px;
+    padding: 28px;
+
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: center;
+    gap: 24px;
+
+    background: #F7F9FC;
+    border: 1px solid #DFE5ED;
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .bettergas-cert-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(29, 39, 86, 0.20);
+    box-shadow: 0 18px 45px rgba(4, 34, 78, 0.08);
+  }
+
+  .bettergas-cert-logo-box {
+    position: relative;
+
+    height: 115px;
+    padding: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 1px solid #E5EAF1;
+  }
+
+  .bettergas-cert-logo-box::before {
+    content: &quot;&quot;;
+    position: absolute;
+    top: 0;
+    left: 18px;
+
+    width: 34px;
+    height: 3px;
+
+    background: #FFAB01;
+  }
+
+  .bettergas-cert-logo-box img {
+    max-width: 100%;
+    max-height: 72px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .bettergas-cert-copy h3 {
+    margin: 0 0 10px;
+
+    color: #041B3E;
+    font-family: &quot;Space Grotesk&quot;, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .bettergas-cert-copy p {
+    margin: 0;
+
+    color: #6E798C;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 850px) {
+    .bettergas-cert-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-cert-card {
+      min-height: 220px;
+    }
+  }
+
+
+  /* ==========================
+     MOBILE ONLY
+  ========================== */
+
+  @media (max-width: 560px) {
+
+    html,
+    body {
+      width: 100% !important;
+      max-width: 100% !important;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+      overscroll-behavior-x: none !important;
+      overscroll-behavior-y: none !important;
+
+      -webkit-overflow-scrolling: auto !important;
+
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    .bettergas-certifications {
+      width: 100%;
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 12px 10px 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-certifications-inner {
+      width: 100%;
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-certifications-head {
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0 auto 16px;
+      padding: 0;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-eyebrow {
+      gap: 7px;
+
+      margin: 0 0 8px;
+
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .bettergas-eyebrow::before {
+      width: 18px;
+      height: 2px;
+    }
+
+    .bettergas-certifications-head h2 {
+      margin: 0 0 8px;
+
+      font-size: 27px;
+      line-height: 1.02;
+
+      letter-spacing: -0.04em;
+    }
+
+    .bettergas-certifications-head p {
+      max-width: 100%;
+
+      margin: 0;
+
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .bettergas-cert-grid {
+      grid-template-columns: 1fr;
+
+      gap: 8px;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-cert-card {
+      grid-template-columns: 1fr;
+
+      gap: 9px;
+
+      min-height: 0 !important;
+      height: auto !important;
+
+      margin: 0;
+      padding: 12px;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-cert-card:hover {
+      transform: none;
+      border-color: #DFE5ED;
+      box-shadow: none;
+    }
+
+    .bettergas-cert-logo-box {
+      width: 100%;
+
+      height: 68px;
+      min-height: 0 !important;
+
+      padding: 9px;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-cert-logo-box::before {
+      left: 12px;
+
+      width: 24px;
+      height: 2px;
+    }
+
+    .bettergas-cert-logo-box img {
+      max-width: 150px;
+      max-height: 44px;
+    }
+
+    .bettergas-cert-copy {
+      min-width: 0;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-cert-copy h3 {
+      margin: 0 0 5px;
+
+      font-size: 14px;
+      line-height: 1.15;
+    }
+
+    .bettergas-cert-copy p {
+      margin: 0;
+
+      font-size: 9.5px;
+      line-height: 1.45;
+    }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;section class=&quot;bettergas-certifications&quot;&gt;
+
+  &lt;div class=&quot;bettergas-certifications-inner&quot;&gt;
+
+    &lt;div class=&quot;bettergas-certifications-head&quot;&gt;
+
+      &lt;div class=&quot;bettergas-eyebrow&quot;&gt;
+        Qualifications &amp;amp; Memberships
+      &lt;/div&gt;
+
+      &lt;h2&gt;
+        Qualified. Accredited. Trusted.
+      &lt;/h2&gt;
+
+      &lt;p&gt;
+        Professional gas, plumbing and heating work should always be carried out to recognised industry standards. Our certifications and memberships give customers added confidence in the quality, compliance and professionalism behind every job.
+      &lt;/p&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class=&quot;bettergas-cert-grid&quot;&gt;
+
+      &lt;article class=&quot;bettergas-cert-card&quot;&gt;
+
+        &lt;div class=&quot;bettergas-cert-logo-box&quot;&gt;
+
+          &lt;img
+            src=&quot;https://static.wixstatic.com/media/403ad3_0e66c59bdca1426f872b15f633ae4d2b~mv2.png&quot;
+            alt=&quot;Gas Safe Register&quot;
+          &gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;bettergas-cert-copy&quot;&gt;
+
+          &lt;h3&gt;
+            Gas Safe Registered
+          &lt;/h3&gt;
+
+          &lt;p&gt;
+            Gas work carried out by a properly qualified Gas Safe registered engineer, helping ensure safety, compliance and peace of mind for domestic and commercial customers across London.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;article class=&quot;bettergas-cert-card&quot;&gt;
+
+        &lt;div class=&quot;bettergas-cert-logo-box&quot;&gt;
+
+          &lt;img
+            src=&quot;https://static.wixstatic.com/media/403ad3_76e8f3dd51094896815b63990683e3ec~mv2.webp&quot;
+            alt=&quot;CIPHE&quot;
+          &gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;bettergas-cert-copy&quot;&gt;
+
+          &lt;h3&gt;
+            CIPHE Membership
+          &lt;/h3&gt;
+
+          &lt;p&gt;
+            Membership with the Chartered Institute of Plumbing and Heating Engineering reflects a commitment to recognised industry standards, professional workmanship and ongoing technical excellence.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;script&gt;/* Better Gas auto-height: tells the page how tall this box really is */(function(){var last=0;function h(){var b=document.body;if(!b)return;var m=0;for(var i=0;i&lt;b.children.length;i++){var c=b.children[i];if(c.tagName===&#x27;SCRIPT&#x27;||c.tagName===&#x27;STYLE&#x27;)continue;var r=c.getBoundingClientRect();if(r.height&gt;0)m=Math.max(m,r.bottom+(window.scrollY||0))}var cs=getComputedStyle(b);m=Math.ceil(m+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.marginBottom)||0));if(m&gt;20&amp;&amp;Math.abs(m-last)&gt;1){last=m;try{parent.postMessage({bgEmbedHeight:m},&#x27;*&#x27;)}catch(e){}}}window.addEventListener(&#x27;load&#x27;,h);window.addEventListener(&#x27;resize&#x27;,h);setTimeout(h,200);setTimeout(h,1000);setTimeout(h,3000);if(document.fonts&amp;&amp;document.fonts.ready)document.fonts.ready.then(h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></div><div class="f"><div class="hd"><b>Home: "Areas we cover" cards box (Islington, Camden ... Lambeth)</b><button onclick="cp(6,this)">Copy</button></div><textarea id="t6" readonly rows="6">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+h1,h2,h3{font-family:&quot;Poppins&quot;,Arial,sans-serif !important;}
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    max-width: 100%;
+
+    background: transparent;
+
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+
+    overscroll-behavior: none !important;
+    overscroll-behavior-x: none !important;
+    overscroll-behavior-y: none !important;
+
+    -webkit-overflow-scrolling: auto !important;
+
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  body {
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+  }
+
+  .bettergas-area-grid {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    border-top: 1px solid #DCE3EC;
+    border-left: 1px solid #DCE3EC;
+
+    background: transparent;
+  }
+
+  .bettergas-area-card {
+    position: relative;
+    min-height: 154px;
+
+    padding: 26px 24px;
+
+    background: #FFFFFF;
+
+    border-right: 1px solid #DCE3EC;
+    border-bottom: 1px solid #DCE3EC;
+
+    overflow: hidden;
+
+    transition:
+      transform 0.28s ease,
+      background-color 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+
+  .bettergas-area-card::after {
+    content: &quot;&quot;;
+
+    position: absolute;
+    top: -38px;
+    right: -38px;
+
+    width: 78px;
+    height: 78px;
+
+    border-radius: 50%;
+
+    background: #0B1F3A;
+
+    transition:
+      transform 0.35s ease,
+      background-color 0.35s ease;
+  
+    color: #FF8A00;
+}
+
+  .bettergas-area-card h3 {
+    position: relative;
+    z-index: 2;
+
+    margin: 0 0 8px;
+
+    color: #0B1F3A;
+
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    letter-spacing: -0.025em;
+
+    transition: color 0.28s ease;
+  }
+
+  .bettergas-area-card p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 280px;
+
+    margin: 0;
+
+    color: #718096;
+
+    font-size: 10.5px;
+    line-height: 1.65;
+
+    transition: color 0.28s ease;
+  }
+
+  .bettergas-area-card:hover {
+    background: #0B1F3A;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 15px 35px rgba(0, 50, 120, 0.12);
+  }
+
+  .bettergas-area-card:hover::after {
+    background: rgba(255, 138, 0, 0.22);
+    transform: scale(1.22);
+  }
+
+  .bettergas-area-card:hover h3 {
+    color: #FFFFFF;
+  }
+
+  .bettergas-area-card:hover p {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+
+  /* ==========================
+     MOBILE
+     ONLY STACK THE CARDS
+     VISUAL VALUES UNCHANGED
+  ========================== */
+
+  @media (max-width: 650px) {
+
+    .bettergas-area-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div class=&quot;bettergas-area-grid&quot;&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Islington&lt;/h3&gt;
+    &lt;p&gt;Local plumbing, gas, boiler and heating services for homes and businesses.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Camden&lt;/h3&gt;
+    &lt;p&gt;Professional gas, plumbing and heating services throughout Camden.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Hackney&lt;/h3&gt;
+    &lt;p&gt;Boiler, plumbing, heating and emergency engineering services.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Haringey&lt;/h3&gt;
+    &lt;p&gt;Domestic and commercial plumbing and heating solutions.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;City of London&lt;/h3&gt;
+    &lt;p&gt;Commercial gas, plumbing and heating support for businesses and managed properties.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Westminster&lt;/h3&gt;
+    &lt;p&gt;Boiler, heating and plumbing engineering for London properties.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Kensington &amp;amp; Chelsea&lt;/h3&gt;
+    &lt;p&gt;Gas, heating and plumbing services for homes, landlords and businesses.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Tower Hamlets&lt;/h3&gt;
+    &lt;p&gt;Boiler, HIU, plumbing and heating expertise across East London.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Southwark&lt;/h3&gt;
+    &lt;p&gt;Plumbing and heating services for residential and commercial properties.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Barnet&lt;/h3&gt;
+    &lt;p&gt;Gas, boiler and central heating services across North London.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Enfield&lt;/h3&gt;
+    &lt;p&gt;Reliable plumbing, gas and heating services throughout Enfield.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Lambeth&lt;/h3&gt;
+    &lt;p&gt;Professional boiler, gas, plumbing and heating solutions.&lt;/p&gt;
+  &lt;/article&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;/* Better Gas auto-height: tells the page how tall this box really is */(function(){var last=0;function h(){var b=document.body;if(!b)return;var m=0;for(var i=0;i&lt;b.children.length;i++){var c=b.children[i];if(c.tagName===&#x27;SCRIPT&#x27;||c.tagName===&#x27;STYLE&#x27;)continue;var r=c.getBoundingClientRect();if(r.height&gt;0)m=Math.max(m,r.bottom+(window.scrollY||0))}var cs=getComputedStyle(b);m=Math.ceil(m+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.marginBottom)||0));if(m&gt;20&amp;&amp;Math.abs(m-last)&gt;1){last=m;try{parent.postMessage({bgEmbedHeight:m},&#x27;*&#x27;)}catch(e){}}}window.addEventListener(&#x27;load&#x27;,h);window.addEventListener(&#x27;resize&#x27;,h);setTimeout(h,200);setTimeout(h,1000);setTimeout(h,3000);if(document.fonts&amp;&amp;document.fonts.ready)document.fonts.ready.then(h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></div><div class="f"><div class="hd"><b>Boiler Installation page: areas cards box (Islington ... Westminster)</b><button onclick="cp(7,this)">Copy</button></div><textarea id="t7" readonly rows="6">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  max-width: 100%;
+
+  background: transparent;
+
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+
+  overscroll-behavior: none !important;
+  overscroll-behavior-x: none !important;
+  overscroll-behavior-y: none !important;
+
+  -webkit-overflow-scrolling: auto !important;
+
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+body {
+  font-family: &quot;Manrope&quot;, Arial, sans-serif;
+}
+
+.bettergas-boiler-areas {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  background: transparent;
+
+  border-top: 1px solid #DCE3EC;
+  border-left: 1px solid #DCE3EC;
+}
+
+.bettergas-area-card {
+  min-height: 142px;
+
+  padding: 25px 28px;
+
+  background: transparent;
+
+  border-right: 1px solid #DCE3EC;
+  border-bottom: 1px solid #DCE3EC;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.bettergas-area-card h3 {
+  margin: 0 0 8px;
+
+  color: #0B1F3A;
+
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+
+  letter-spacing: -0.025em;
+
+  transition: color 0.25s ease;
+}
+
+.bettergas-area-card p {
+  margin: 0;
+
+  color: #708097;
+
+  font-size: 10.5px;
+  line-height: 1.6;
+
+  transition: color 0.25s ease;
+}
+
+.bettergas-area-card:hover {
+  background: #0B1F3A;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px rgba(0, 40, 100, 0.08);
+}
+
+.bettergas-area-card:hover h3 {
+  color: #FFFFFF;
+}
+
+.bettergas-area-card:hover p {
+  color: rgba(255,255,255,0.72);
+}
+
+
+@media (max-width: 900px) {
+  .bettergas-boiler-areas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ==========================
+   ORIGINAL MOBILE LAYOUT
+========================== */
+
+@media (max-width: 600px) {
+
+  .bettergas-boiler-areas {
+    grid-template-columns: 1fr;
+  }
+
+  .bettergas-area-card {
+    min-height: 110px;
+  }
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;div class=&quot;bettergas-boiler-areas&quot;&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Islington&lt;/h3&gt;
+    &lt;p&gt;New boilers fitted in Angel, Highbury and Holloway.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Camden&lt;/h3&gt;
+    &lt;p&gt;Combi and system boilers for homes and landlords.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Hackney&lt;/h3&gt;
+    &lt;p&gt;Boiler replacements and upgrades.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Haringey&lt;/h3&gt;
+    &lt;p&gt;New boiler installation and moves.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Westminster&lt;/h3&gt;
+    &lt;p&gt;Boiler installation for flats and houses.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;City of London&lt;/h3&gt;
+    &lt;p&gt;New boilers for flats and managed properties.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Tower Hamlets&lt;/h3&gt;
+    &lt;p&gt;Combi swaps and new system boilers.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article class=&quot;bettergas-area-card&quot;&gt;
+    &lt;h3&gt;Barnet&lt;/h3&gt;
+    &lt;p&gt;New boilers across North London.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;script&gt;/* Better Gas auto-height: tells the page how tall this box really is */(function(){var last=0;function h(){var b=document.body;if(!b)return;var m=0;for(var i=0;i&lt;b.children.length;i++){var c=b.children[i];if(c.tagName===&#x27;SCRIPT&#x27;||c.tagName===&#x27;STYLE&#x27;)continue;var r=c.getBoundingClientRect();if(r.height&gt;0)m=Math.max(m,r.bottom+(window.scrollY||0))}var cs=getComputedStyle(b);m=Math.ceil(m+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.marginBottom)||0));if(m&gt;20&amp;&amp;Math.abs(m-last)&gt;1){last=m;try{parent.postMessage({bgEmbedHeight:m},&#x27;*&#x27;)}catch(e){}}}window.addEventListener(&#x27;load&#x27;,h);window.addEventListener(&#x27;resize&#x27;,h);setTimeout(h,200);setTimeout(h,1000);setTimeout(h,3000);if(document.fonts&amp;&amp;document.fonts.ready)document.fonts.ready.then(h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></div><p><img src="boxes-after.png" alt="Boxes after"></p></section>
+<section><h2>Part C: 2 pictures</h2>
+<p class="why"><b>Business Info logo</b> (Settings &gt; Business Info &gt; Logo &gt; Replace Image). Use this square version: the whole logo fits inside, nothing cut off.</p><a class="dl" href="business-info-logo-square.png" download>Download square logo</a>
+<p class="why" style="margin-top:14px"><b>Social share picture</b> (what Google, Facebook and WhatsApp show for your home page). Editor &gt; Pages &gt; Home &gt; 3 dots &gt; <b>SEO basics</b> &gt; <b>Social share</b> &gt; upload this picture &gt; Publish.</p><a class="dl" href="social-share-image.jpg" download>Download share picture</a><p><img src="social-share-image.jpg" alt="Share picture"></p></section>
+</main><script>function cp(i,b){const t=document.getElementById('t'+i);t.select();navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{document.execCommand('copy');b.textContent='Copied'})}</script></body></html>
