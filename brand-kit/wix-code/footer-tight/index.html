@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - footer links closer together</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:21px}header p{margin:6px 0 0;opacity:.85;font-size:14px}main{max-width:860px;margin:0 auto;padding:14px}section{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px}li{margin:6px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;margin:10px 0;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;background:#F4F6FB;padding:8px 10px}button{background:#FF8A00;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;font-size:15px}textarea{width:100%;box-sizing:border-box;border:0;padding:10px;font:13px monospace}img{max-width:100%;border-radius:8px;border:1px solid #D5DAE6}</style></head><body>
+<header><h1>Footer links closer together</h1><p>Removes the big gaps between the links in the footer (Useful links + Services), on phone and computer.</p></header><main>
+<section><b>Before (left) and after (right)</b><p><img src="before-after.png" alt="Before and after"></p></section>
+<section><b>How to add it (new small code box, 2 minutes)</b><ol><li>Wix Dashboard &gt; <b>Settings</b> &gt; <b>Custom Code</b> &gt; <b>+ Add Custom Code</b>.</li><li>Paste the code below. Name it <b>Better Gas footer tight v1</b>.</li><li>Add code to pages: <b>All pages</b>, Load code once. Place code in: <b>Head</b>.</li><li>Apply. Then refresh your website.</li></ol>
+<div class="f"><div class="hd"><b>Footer code</b><button onclick="cp(this)">Copy</button></div><textarea id="t1" readonly rows="8">&lt;!-- Better Gas footer tight v1 (27 Dec): footer link lists closer together (no big gaps between the links) --&gt;
+&lt;style&gt;
+  html body footer nav.wixui-horizontal-menu ul { row-gap: 1px !important; }
+  html body footer nav.wixui-horizontal-menu a { padding-top: 0 !important; padding-bottom: 0 !important; }
+  html body footer nav.wixui-horizontal-menu .wixui-horizontal-menu__item-label { line-height: 1.35 !important; }
+&lt;/style&gt;
+</textarea></div>
+<p style="font-size:14px;color:#4b5468">The headings (Services, Contact us) stay where they are, so there may be a little extra space under each list. If you want that gone too, in the Wix editor drag the "Services" and "Contact us" blocks up a bit.</p></section>
+</main><script>function cp(b){const t=document.getElementById('t1');t.select();navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{document.execCommand('copy');b.textContent='Copied'})}</script></body></html>
