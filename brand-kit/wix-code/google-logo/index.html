@@ -6,12 +6,13 @@ li{margin:5px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;
 <section><h2><span class="num">1</span>Wix Business Info logo</h2><p class="why">This is the logo Wix gives to Google, Soro and other connected apps.</p><img class="p" src="../../../img/better-gas-logo-google.png" alt="Better Gas logo">
 <ol><li>Wix Dashboard &gt; <b>Settings</b> &gt; <b>Business Info</b>.</li><li>Logo &gt; replace it with the picture I sent you: <b>Better-Gas-logo-on-COMPANY-NAVY-square</b> (or download it from the link below).</li><li>Save.</li></ol>
 <div class="f"><div class="hd"><b>Logo picture link (open, then save it)</b><button onclick="cp(1,this)">Copy</button></div><textarea id="t1" readonly rows="1">https://book.bettergas.co.uk/img/better-gas-logo-google.png</textarea></div></section>
-<section><h2><span class="num">2</span>Replace the 2 old Google markups (easy way)</h2><p class="why">No need to hunt for the link. Just replace each whole markup with my ready version (same as yours, only the logo changed).</p>
-<ol><li>Go to the same place where you pasted the company card: Editor &gt; Pages menu &gt; <b>Home</b> &gt; 3 dots &gt; <b>SEO basics</b> &gt; <b>Advanced SEO</b> &gt; <b>Structured data markup</b>.</li>
-<li>You'll see your markups in a list. Open the one that starts with <b>"@type": "Service"</b> &gt; click inside the code &gt; select all (Cmd + A on Mac) &gt; delete &gt; paste <b>Box A</b> &gt; Apply.</li>
-<li>Open the one that starts with <b>"@type": "LocalBusiness"</b> (with "#localbusiness") &gt; select all &gt; delete &gt; paste <b>Box B</b> &gt; Apply.</li>
-<li>Leave the "company card" (Organization) you added as it is. Publish.</li></ol>
-<div class="f"><div class="hd"><b>Box A: Service (replace the old Service markup)</b><button onclick="cp(5,this)">Copy</button></div><textarea id="t5" readonly rows="10">{
+<section><h2><span class="num">2</span>Swap the old logo in your 12 Google codes (Custom Code)</h2><p class="why">I found them: they are NOT in the page SEO settings. They are 12 small codes in <b>Settings &gt; Custom Code</b>, one for the Home page and one for each service page. Each one still has the old logo. Below is the new version of each, identical except for the logo.</p>
+<ol><li>Wix Dashboard &gt; <b>Settings</b> &gt; <b>Custom Code</b>. Look in the <b>Head</b> list: you'll see codes that start with <b>&lt;script type="application/ld+json"&gt;</b> (they sit next to your Better Gas v5.7, menu, blog and footer codes).</li>
+<li>Click the 3 dots on one &gt; <b>Edit</b>. Look at the "name" line inside it (e.g. "Boiler Services in London") and find the matching box below.</li>
+<li>In the code box: Cmd + A (select all) &gt; delete &gt; paste the matching box below &gt; <b>Apply</b>. Do NOT change "Add code to pages" (keep the page it's already on).</li>
+<li>Repeat for all 12. About 1 minute each.</li></ol>
+<div class="f"><div class="hd"><b>1. Home page: Gas, Plumbing, Heating &amp; Mechanical Services in London</b><button onclick="cp(20,this)">Copy</button></div><textarea id="t20" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
   &quot;@context&quot;: &quot;https://schema.org&quot;,
   &quot;@type&quot;: &quot;Service&quot;,
   &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#service&quot;,
@@ -36,54 +37,18 @@ li{margin:5px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;
     }
   },
   &quot;areaServed&quot;: [
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;London&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Kensington&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Chelsea&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Westminster&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Fulham&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Hammersmith&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Islington&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Camden&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Southwark&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;City of London&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Hackney&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Wandsworth&quot;
-    }
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
   ],
   &quot;availableChannel&quot;: {
     &quot;@type&quot;: &quot;ServiceChannel&quot;,
@@ -94,7 +59,9 @@ li{margin:5px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;
       &quot;contactType&quot;: &quot;customer service&quot;
     }
   }
-}</textarea></div><div class="f"><div class="hd"><b>Box B: LocalBusiness (replace the old LocalBusiness markup)</b><button onclick="cp(6,this)">Copy</button></div><textarea id="t6" readonly rows="10">{
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>2. Home page: Better Gas Plumbing &amp; Heating (the long one with all the areas)</b><button onclick="cp(21,this)">Copy</button></div><textarea id="t21" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
   &quot;@context&quot;: &quot;https://schema.org&quot;,
   &quot;@type&quot;: &quot;LocalBusiness&quot;,
   &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
@@ -102,7 +69,6 @@ li{margin:5px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;
   &quot;alternateName&quot;: &quot;Better Gas&quot;,
   &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
   &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
-  &quot;logo&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
   &quot;telephone&quot;: &quot;+448000599951&quot;,
   &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
   &quot;priceRange&quot;: &quot;££&quot;,
@@ -116,54 +82,18 @@ li{margin:5px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;
     &quot;addressCountry&quot;: &quot;GB&quot;
   },
   &quot;areaServed&quot;: [
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;London&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Kensington&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Chelsea&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Westminster&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Fulham&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Hammersmith&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Islington&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Camden&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Southwark&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;City of London&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Hackney&quot;
-    },
-    {
-      &quot;@type&quot;: &quot;Place&quot;,
-      &quot;name&quot;: &quot;Wandsworth&quot;
-    }
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
   ],
   &quot;openingHoursSpecification&quot;: [
     {
@@ -274,8 +204,498 @@ li{margin:5px 0;line-height:1.45}.f{border:1px solid #D5DAE6;border-radius:10px;
       }
     ]
   }
-}</textarea></div>
-<p class="why">If you don't see them on the Home page: Dashboard &gt; Marketing &amp; SEO &gt; SEO &gt; SEO Settings &gt; Main pages &gt; Edit &gt; Structured data markup. Same thing there.</p></section>
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>3. Boiler Services in London</b><button onclick="cp(22,this)">Copy</button></div><textarea id="t22" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/boiler-services#service&quot;,
+  &quot;name&quot;: &quot;Boiler Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Boiler Installation, Servicing &amp; Repairs in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/boiler-services&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/boiler-services&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>4. Gas Services in London</b><button onclick="cp(23,this)">Copy</button></div><textarea id="t23" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/gas-services#service&quot;,
+  &quot;name&quot;: &quot;Gas Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Gas Engineering Services in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/gas-services&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/gas-services&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>5. Plumbing Services in London</b><button onclick="cp(24,this)">Copy</button></div><textarea id="t24" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/plumbing-services#service&quot;,
+  &quot;name&quot;: &quot;Plumbing Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Plumbing Services in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/plumbing-services&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/plumbing-services&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>6. Heating Services in London</b><button onclick="cp(25,this)">Copy</button></div><textarea id="t25" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/heating-services#service&quot;,
+  &quot;name&quot;: &quot;Heating Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Central Heating Services in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/heating-services&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/heating-services&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>7. HIU Services in London</b><button onclick="cp(26,this)">Copy</button></div><textarea id="t26" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/hiu-services#service&quot;,
+  &quot;name&quot;: &quot;HIU Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Heat Interface Unit Installation, Servicing &amp; Repairs in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/hiu-services&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/hiu-services&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>8. Air Source Heat Pump Services in London</b><button onclick="cp(27,this)">Copy</button></div><textarea id="t27" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/air-source-heat-pumps#service&quot;,
+  &quot;name&quot;: &quot;Air Source Heat Pump Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Air Source Heat Pump Installation, Servicing &amp; Repairs in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/air-source-heat-pumps&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/air-source-heat-pumps&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>9. Commercial Gas &amp; Heating in London</b><button onclick="cp(28,this)">Copy</button></div><textarea id="t28" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/commercial-gas-heating#service&quot;,
+  &quot;name&quot;: &quot;Commercial Gas &amp; Heating in London&quot;,
+  &quot;serviceType&quot;: &quot;Commercial Gas &amp; Heating Services in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/commercial-gas-heating&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/commercial-gas-heating&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>10. Emergency Plumbing &amp; Heating in London</b><button onclick="cp(29,this)">Copy</button></div><textarea id="t29" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/emergency-plumbing-heating#service&quot;,
+  &quot;name&quot;: &quot;Emergency Plumbing &amp; Heating in London&quot;,
+  &quot;serviceType&quot;: &quot;24 Hour Emergency Plumbing &amp; Heating Services in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/emergency-plumbing-heating&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/emergency-plumbing-heating&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;emergency&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>11. Commercial Catering Gas Services in London</b><button onclick="cp(30,this)">Copy</button></div><textarea id="t30" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/commercial-catering#service&quot;,
+  &quot;name&quot;: &quot;Commercial Catering Gas Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Commercial Catering Gas Services in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/commercial-catering&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/commercial-catering&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div><div class="f"><div class="hd"><b>12. Underfloor Heating Services in London</b><button onclick="cp(31,this)">Copy</button></div><textarea id="t31" readonly rows="4">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Service&quot;,
+  &quot;@id&quot;: &quot;https://www.bettergas.co.uk/underfloor-heating#service&quot;,
+  &quot;name&quot;: &quot;Underfloor Heating Services in London&quot;,
+  &quot;serviceType&quot;: &quot;Underfloor Heating Installation, Servicing &amp; Repairs in London&quot;,
+  &quot;url&quot;: &quot;https://www.bettergas.co.uk/underfloor-heating&quot;,
+  &quot;provider&quot;: {
+    &quot;@type&quot;: &quot;LocalBusiness&quot;,
+    &quot;@id&quot;: &quot;https://www.bettergas.co.uk/#localbusiness&quot;,
+    &quot;name&quot;: &quot;Better Gas Plumbing &amp; Heating&quot;,
+    &quot;image&quot;: &quot;https://book.bettergas.co.uk/img/better-gas-logo-google.png&quot;,
+    &quot;url&quot;: &quot;https://www.bettergas.co.uk/&quot;,
+    &quot;telephone&quot;: &quot;+448000599951&quot;,
+    &quot;email&quot;: &quot;info@bettergas.co.uk&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;streetAddress&quot;: &quot;142 Cromwell Road&quot;,
+      &quot;addressLocality&quot;: &quot;London&quot;,
+      &quot;addressRegion&quot;: &quot;Greater London&quot;,
+      &quot;postalCode&quot;: &quot;SW7 4EF&quot;,
+      &quot;addressCountry&quot;: &quot;GB&quot;
+    }
+  },
+  &quot;areaServed&quot;: [
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Kensington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Chelsea&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Westminster&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Fulham&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hammersmith&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Islington&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Camden&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Southwark&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;City of London&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Hackney&quot; },
+    { &quot;@type&quot;: &quot;Place&quot;, &quot;name&quot;: &quot;Wandsworth&quot; }
+  ],
+  &quot;availableChannel&quot;: {
+    &quot;@type&quot;: &quot;ServiceChannel&quot;,
+    &quot;serviceUrl&quot;: &quot;https://www.bettergas.co.uk/underfloor-heating&quot;,
+    &quot;servicePhone&quot;: {
+      &quot;@type&quot;: &quot;ContactPoint&quot;,
+      &quot;telephone&quot;: &quot;+448000599951&quot;,
+      &quot;contactType&quot;: &quot;customer service&quot;
+    }
+  }
+}
+&lt;/script&gt;</textarea></div></section>
 <section><h2><span class="num">3</span>Add the company card for Google (home page only)</h2><p class="why">This tells Google exactly which business is "Better Gas" in London: your logo, number, Companies House number, Facebook, Instagram and Trustpilot. It helps Google stop mixing you up with the other "Better Gas" companies abroad.</p>
 <ol><li>Editor &gt; Pages menu &gt; <b>Home</b> &gt; 3 dots &gt; <b>SEO basics</b> &gt; <b>Advanced SEO</b> &gt; <b>Structured data markup</b> &gt; <b>+ Add New Markup</b>.</li><li>Paste the code below &gt; Apply &gt; Publish.</li></ol>
 <div class="f"><div class="hd"><b>Company card (paste as new markup)</b><button onclick="cp(4,this)">Copy</button></div><textarea id="t4" readonly rows="22">{
