@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - menu fade + Landlord Cover fix</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:21px}header p{margin:6px 0 0;opacity:.85;font-size:14px}main{max-width:900px;margin:0 auto;padding:14px}section{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px}h2{margin:0 0 8px;font-size:18px;color:#0B1F3A}.f{border:1px solid #D5DAE6;border-radius:10px;margin:10px 0;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F4F6FB;padding:8px 10px}button{background:#FF8A00;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;font-size:15px;flex:none}textarea{width:100%;box-sizing:border-box;border:0;padding:10px;font:13px monospace}img{max-width:100%;border-radius:8px;border:1px solid #D5DAE6}.why{font-size:14px;color:#4b5468;line-height:1.5}</style></head><body>
+<header><h1>Menu fade + Landlord Cover fix</h1><p>2 copy and paste updates, tested on your live site.</p></header><main>
+<section><h2>1. Landlord Cover: bottom of the plans box no longer cut off</h2><p class="why">Settings &gt; Custom Code &gt; <b>Better Gas site tidy v3</b> &gt; Edit &gt; Cmd+A &gt; delete &gt; paste &gt; rename <b>v4</b> &gt; Apply. It now waits for the fonts to load on your phone before measuring, adds a safety margin and checks again a few seconds later, so no box gets cut.</p><div class="f"><div class="hd"><b>Site tidy v4 (replaces site tidy v3)</b><button onclick="cp(1,this)">Copy</button></div><textarea id="t1" readonly rows="8">&lt;!-- Better Gas site tidy v4 (28 Dec): never cuts the bottom of a code box (waits for fonts + safety margin, re-checks); keeps a small white gap before the next section; 1) EVERY code box fits its content (measured automatically, no empty gaps, nothing cut off) 2) phones: empty space at the bottom of sections removed across the whole site 3) colours never change when you hover or tap --&gt;
+&lt;style&gt;
+  html body, html body * { -webkit-tap-highlight-color: transparent !important; }
+  html body nav [class*=&quot;item&quot;], html body nav [class*=&quot;item&quot;] *, html body .wixui-button, html body .wixui-button * { transition: none !important; }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  var PHONE=function(){return window.matchMedia(&#x27;(max-width: 750px)&#x27;).matches};
+  function rows(el){var r=getComputedStyle(el).gridTemplateRows;return (!r||r===&#x27;none&#x27;)?0:r.trim().split(/\s+(?![^(]*\))/).length}
+  function tracks(el){var r=getComputedStyle(el).gridTemplateRows;return (!r||r===&#x27;none&#x27;)?[]:r.trim().split(/\s+(?![^(]*\))/)}
+  function shrink(el){
+    var isC=/-container/.test(el.className), tr=isC?tracks(el):[];
+    el.style.setProperty(&#x27;height&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;);el.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);
+    if(isC){ if(tr.length&lt;=1) el.style.setProperty(&#x27;grid-template-rows&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;); else { tr[tr.length-1]=&#x27;auto&#x27;; el.style.setProperty(&#x27;grid-template-rows&#x27;,tr.join(&#x27; &#x27;),&#x27;important&#x27;); } }
+  }
+  function secs(){return [].slice.call(document.querySelectorAll(&#x27;main section, #PAGES_CONTAINER section&#x27;)).filter(function(x){return !x.closest(&#x27;footer&#x27;)&amp;&amp;!x.closest(&#x27;header&#x27;)&amp;&amp;x.getBoundingClientRect().height&gt;0}).sort(function(a,b){return (a.getBoundingClientRect().top)-(b.getBoundingClientRect().top)})}
+  function firstSec(){return secs()[0]}
+  function fit(ifr,h){
+    var fs=firstSec(); if(fs&amp;&amp;fs.contains(ifr)) return;
+    var w=ifr.closest(&#x27;[id^=&quot;comp-&quot;]&#x27;); if(!w) return;
+    w.style.setProperty(&#x27;height&#x27;,h+&#x27;px&#x27;,&#x27;important&#x27;); w.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);
+    ifr.style.setProperty(&#x27;height&#x27;,h+&#x27;px&#x27;,&#x27;important&#x27;); ifr.setAttribute(&#x27;data-bg-fit&#x27;,h);
+    if((parseFloat(getComputedStyle(w).marginBottom)||0)&lt;32) w.style.setProperty(&#x27;margin-bottom&#x27;,&#x27;32px&#x27;,&#x27;important&#x27;);
+    var c=w.parentElement, s=w.closest(&#x27;section&#x27;);
+    if(c&amp;&amp;/-container/.test(c.className)) shrink(c);
+    if(s) shrink(s);
+  }
+  /* boxes that send their own height */
+  window.addEventListener(&#x27;message&#x27;,function(e){
+    var d=e.data; if(!d||typeof d.bgEmbedHeight!==&#x27;number&#x27;) return;
+    var fr=document.querySelectorAll(&#x27;iframe&#x27;);
+    for(var i=0;i&lt;fr.length;i++){ if(fr[i].contentWindow===e.source){ fr[i].setAttribute(&#x27;data-bg-msg&#x27;,&#x27;1&#x27;); fit(fr[i],d.bgEmbedHeight); break; } }
+  });
+  /* every other code box: load its code in a hidden copy at the same width and measure it */
+  function measure(src,width,cb){
+    var done=false, t=null, u=null;
+    function fin(h){ if(done) return; done=true; try{ if(t) t.remove(); if(u) URL.revokeObjectURL(u); }catch(e){} cb(h); }
+    setTimeout(function(){ fin(0); },9000);
+    fetch(src,{mode:&#x27;cors&#x27;}).then(function(r){return r.text()}).then(function(html){
+      u=URL.createObjectURL(new Blob([html.replace(/&lt;head([^&gt;]*)&gt;/i,&#x27;&lt;head$1&gt;&lt;base href=&quot;&#x27;+src+&#x27;&quot;&gt;&#x27;)],{type:&#x27;text/html&#x27;}));
+      t=document.createElement(&#x27;iframe&#x27;); t.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;); t.tabIndex=-1;
+      t.style.cssText=&#x27;position:fixed;left:-10000px;top:0;border:0;visibility:hidden;pointer-events:none;width:&#x27;+width+&#x27;px;height:60px&#x27;;
+      function m(){var d;try{d=t.contentDocument}catch(e){return 0}if(!d||!d.body)return 0;var mx=0;d.body.querySelectorAll(&#x27;*&#x27;).forEach(function(e){if(/^(SCRIPT|STYLE|LINK|META)$/.test(e.tagName))return;var r=e.getBoundingClientRect();var cs=t.contentWindow.getComputedStyle(e);if(r.height&gt;0&amp;&amp;r.width&gt;0&amp;&amp;cs.display!==&#x27;none&#x27;&amp;&amp;cs.visibility!==&#x27;hidden&#x27;)mx=Math.max(mx,r.bottom)});return Math.ceil(mx)}
+      t.onload=function(){ var d0=null; try{d0=t.contentDocument}catch(e){} var fr=(d0&amp;&amp;d0.fonts&amp;&amp;d0.fonts.ready)?d0.fonts.ready:Promise.resolve(); var go=false; function run(){ if(go) return; go=true; setTimeout(function(){ var a=m(); t.style.height=&#x27;3000px&#x27;; setTimeout(function(){ var b=m(); setTimeout(function(){ var c=m(); fin(Math.abs(a-b)&lt;=10&amp;&amp;a&gt;30?Math.max(a,b,c)+24:0); },1200); },300); },700); } fr.then(run,run); setTimeout(run,4000); };
+      t.src=u; document.body.appendChild(t);
+    }).catch(function(){ fin(0); });
+  }
+  function recheck(){ if(!PHONE()) return; [].slice.call(document.querySelectorAll(&#x27;iframe[data-bg-fit]&#x27;)).filter(function(f){return !f.getAttribute(&#x27;data-bg-msg&#x27;)}).forEach(function(f){ var w=Math.round(f.getBoundingClientRect().width); measure(f.src,w,function(h){ var cur=parseFloat(f.getAttribute(&#x27;data-bg-fit&#x27;))||0; if(h&gt;cur+4) fit(f,h); }); }); }
+  setTimeout(recheck,14000);
+  function fitAll(next){
+    if(!PHONE()){ next&amp;&amp;next(); return; }
+    var list=[].slice.call(document.querySelectorAll(&#x27;iframe&#x27;)).filter(function(f){return /filesusr\.com\/html\//.test(f.src)&amp;&amp;!f.getAttribute(&#x27;data-bg-msg&#x27;)&amp;&amp;!f.getAttribute(&#x27;data-bg-fit&#x27;)});
+    (function step(i){
+      if(i&gt;=list.length){ next&amp;&amp;next(); return; }
+      var f=list[i], w=Math.round(f.getBoundingClientRect().width)||document.documentElement.clientWidth;
+      measure(f.src,w,function(h){ var cur=f.getBoundingClientRect().height; if(h&amp;&amp;Math.abs(h-cur)&gt;8) fit(f,h); step(i+1); });
+    })(0);
+  }
+  /* phones: remove empty space at the bottom of sections */
+  function isBg(e){return !!e.closest(&#x27;[id^=&quot;bgLayers_&quot;],[id^=&quot;bgMedia_&quot;],[data-testid=&quot;colorUnderlay&quot;]&#x27;)}
+  function cbot(el){var m=0,Y=window.scrollY||0;el.querySelectorAll(&#x27;p,h1,h2,h3,h4,h5,h6,a,span,img,svg,button,input,textarea,select,iframe,li,video&#x27;).forEach(function(e){if(isBg(e))return;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.height&gt;1&amp;&amp;r.width&gt;1&amp;&amp;cs.visibility!==&#x27;hidden&#x27;&amp;&amp;cs.display!==&#x27;none&#x27;&amp;&amp;cs.opacity!==&#x27;0&#x27;)m=Math.max(m,r.bottom+Y)});return m}
+  function PB(el){return el.getBoundingClientRect().bottom+(window.scrollY||0)}
+  function PT(el){return el.getBoundingClientRect().top+(window.scrollY||0)}
+  function bigFrame(el){return [].some.call(el.querySelectorAll(&#x27;iframe&#x27;),function(f){return f.getBoundingClientRect().height&gt;60})}
+  function ctop(el){var m=1e9,Y=window.scrollY||0;el.querySelectorAll(&#x27;p,h1,h2,h3,h4,h5,h6,a,span,img,svg,button,input,textarea,select,iframe,li,video&#x27;).forEach(function(e){if(isBg(e))return;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.height&gt;1&amp;&amp;r.width&gt;1&amp;&amp;cs.visibility!==&#x27;hidden&#x27;&amp;&amp;cs.display!==&#x27;none&#x27;&amp;&amp;cs.opacity!==&#x27;0&#x27;)m=Math.min(m,r.top+Y)});return m}
+  function trimTop(el,depth){
+    depth=depth||0; if(depth&gt;4) return;
+    var c=[].slice.call(el.children).filter(function(k){return /-container/.test(k.className)})[0]||(depth?el:null); if(!c) return;
+    var gap=ctop(el)-PT(el); if(gap&lt;70||gap&gt;2000) return;
+    var delta=gap-30, items=[].slice.call(c.children).filter(function(it){return it.getBoundingClientRect().height&gt;0}), ok=true;
+    items.forEach(function(it){ if(cbot(it)&amp;&amp;(parseFloat(getComputedStyle(it).marginTop)||0)&lt;delta) ok=false; });
+    if(ok&amp;&amp;items.length){ items.forEach(function(it){ var mt=parseFloat(getComputedStyle(it).marginTop)||0; it.style.setProperty(&#x27;margin-top&#x27;,Math.max(0,mt-delta)+&#x27;px&#x27;,&#x27;important&#x27;); }); return; }
+    var top=null,tt=1e9; items.forEach(function(it){ var t=ctop(it); if(t&lt;tt){tt=t;top=it;} });
+    if(top&amp;&amp;!bigFrame(top)) trimTop(top,depth+1);
+  }
+  function overlapsUp(sec){var t=PT(sec);return [].some.call(sec.querySelectorAll(&#x27;[id^=&quot;comp-&quot;]&#x27;),function(e){return PT(e)&lt;t-2})}
+  function tidySections(){
+    if(!PHONE()) return;
+    var all=secs();
+    all.forEach(function(sec,idx){ if(idx&gt;1&amp;&amp;sec.getBoundingClientRect().height&gt;60&amp;&amp;!overlapsUp(sec)) trimTop(sec); });
+    all.forEach(function(sec,idx){
+      if(idx===0) return;
+      var sr=sec.getBoundingClientRect(); if(sr.height&lt;60) return;
+      var b=cbot(sec); if(!b||PB(sec)-b&lt;50) return;
+      var c=[].slice.call(sec.children).filter(function(k){return /-container/.test(k.className)})[0]; if(!c) return;
+      [].slice.call(c.children).forEach(function(item){var ib=cbot(item);if(ib&amp;&amp;PB(item)-ib&gt;30){shrink(item);item.querySelectorAll(&#x27;[id^=&quot;comp-&quot;],[class*=&quot;-container&quot;]&#x27;).forEach(function(q){if(PB(q)-cbot(q)&gt;30&amp;&amp;!bigFrame(q))shrink(q)})}});
+      shrink(c); shrink(sec);
+      var gap=PB(sec)-cbot(sec);
+      if(gap&lt;28){ c.style.setProperty(&#x27;padding-bottom&#x27;,(28-Math.max(0,gap))+&#x27;px&#x27;,&#x27;important&#x27;); }
+      if(gap&gt;45) [].slice.call(c.children).forEach(function(item){var mb=parseFloat(getComputedStyle(item).marginBottom)||0;if(mb&gt;30)item.style.setProperty(&#x27;margin-bottom&#x27;,&#x27;30px&#x27;,&#x27;important&#x27;)});
+    });
+  }
+  /* no colour change on hover / tap / current page */
+  function plain(el){return !el.closest(&#x27;[data-selected=&quot;true&quot;],[aria-current=&quot;page&quot;],[aria-current=&quot;true&quot;],.selected&#x27;)}
+  function lockMenus(){
+    document.querySelectorAll(&#x27;nav.wixui-horizontal-menu, nav.wixui-vertical-menu, ul.wixui-dropdown-menu, [class*=&quot;wixui-dropdown-menu&quot;]&#x27;).forEach(function(m){
+      var labs=[].slice.call(m.querySelectorAll(&#x27;[class*=&quot;item-label&quot;]&#x27;)); if(!labs.length) return;
+      var ref=labs.filter(plain)[0]; if(!ref) return;
+      if(!m.getAttribute(&#x27;data-bg-c&#x27;)) m.setAttribute(&#x27;data-bg-c&#x27;,getComputedStyle(ref).color);
+      var col=m.getAttribute(&#x27;data-bg-c&#x27;);
+      labs.forEach(function(l){ l.style.setProperty(&#x27;color&#x27;,col,&#x27;important&#x27;); l.style.setProperty(&#x27;text-decoration&#x27;,&#x27;none&#x27;,&#x27;important&#x27;); });
+      var items=[].slice.call(m.querySelectorAll(&#x27;[class*=&quot;menu__item&quot;]&#x27;)).filter(function(i){return !/item-label/.test(i.className)});
+      var refi=items.filter(plain)[0];
+      if(refi){ if(!m.getAttribute(&#x27;data-bg-b&#x27;)) m.setAttribute(&#x27;data-bg-b&#x27;,getComputedStyle(refi).backgroundColor);
+        items.forEach(function(i){ i.style.setProperty(&#x27;background-color&#x27;,m.getAttribute(&#x27;data-bg-b&#x27;),&#x27;important&#x27;); i.style.setProperty(&#x27;box-shadow&#x27;,&#x27;none&#x27;,&#x27;important&#x27;); }); }
+    });
+  }
+  function lockButtons(){
+    document.querySelectorAll(&#x27;.wixui-button&#x27;).forEach(function(b){
+      if(b.getAttribute(&#x27;data-bg-locked&#x27;)) return; b.setAttribute(&#x27;data-bg-locked&#x27;,&#x27;1&#x27;);
+      var cs=getComputedStyle(b); b.style.setProperty(&#x27;background-color&#x27;,cs.backgroundColor,&#x27;important&#x27;); b.style.setProperty(&#x27;border-color&#x27;,cs.borderColor,&#x27;important&#x27;);
+      b.querySelectorAll(&#x27;.wixui-button__label, span&#x27;).forEach(function(l){ l.style.setProperty(&#x27;color&#x27;,getComputedStyle(l).color,&#x27;important&#x27;); });
+    });
+  }
+  var t; function run(){ clearTimeout(t); t=setTimeout(function(){ lockMenus(); lockButtons(); },150); }
+  var busy=false; function tidyAll(){ if(busy) return; busy=true; fitAll(function(){ setTimeout(function(){ tidySections(); busy=false; },300); }); }
+  window.addEventListener(&#x27;load&#x27;,function(){ run(); setTimeout(run,1500); setTimeout(run,4000);
+    setTimeout(tidyAll,1200); setTimeout(tidySections,6000); setTimeout(tidyAll,9000);
+    if(window.MutationObserver) new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); });
+  var sc; window.addEventListener(&#x27;scroll&#x27;,function(){ clearTimeout(sc); sc=setTimeout(function(){ if([].some.call(document.querySelectorAll(&#x27;iframe&#x27;),function(f){return /filesusr\.com\/html\//.test(f.src)&amp;&amp;!f.getAttribute(&#x27;data-bg-fit&#x27;)&amp;&amp;!f.getAttribute(&#x27;data-bg-msg&#x27;)&amp;&amp;!f.getAttribute(&#x27;data-bg-seen&#x27;)})){ document.querySelectorAll(&#x27;iframe&#x27;).forEach(function(f){ if(/filesusr/.test(f.src)) f.setAttribute(&#x27;data-bg-seen&#x27;,&#x27;1&#x27;); }); tidyAll(); } },700); },{passive:true});
+  var rz; window.addEventListener(&#x27;orientationchange&#x27;,function(){ clearTimeout(rz); rz=setTimeout(function(){ document.querySelectorAll(&#x27;iframe[data-bg-fit]&#x27;).forEach(function(f){f.removeAttribute(&#x27;data-bg-fit&#x27;)}); tidyAll(); },800); });
+})();
+&lt;/script&gt;
+</textarea></div><p><img src="plans.png" alt="Plans" style="max-width:300px"></p></section>
+<section><h2>2. Menu: same navy fade as the home page</h2><p class="why">Settings &gt; Custom Code &gt; <b>Better Gas menu v6</b> &gt; Edit &gt; Cmd+A &gt; delete &gt; paste &gt; rename <b>v7</b> &gt; Apply. Left: your home page. Right: the new menu.</p><div class="f"><div class="hd"><b>Menu v7 (replaces menu v6)</b><button onclick="cp(2,this)">Copy</button></div><textarea id="t2" readonly rows="8">&lt;!-- Better Gas menu v7 (28 Dec): the man from behind under the same navy fade as the home page hero, head cut off by the top of the screen, behind the menu + the flame bottom-left, both stay in place when Services opens; close X white; landscape hero shows the back of the shirt --&gt;
+&lt;style&gt;
+  html body button[aria-label=&quot;Close Menu&quot;] { background-color: transparent !important; border-color: transparent !important; }
+  html body button[aria-label=&quot;Close Menu&quot;] svg, html body button[aria-label=&quot;Close Menu&quot;] svg * { fill: #FFFFFF !important; color: #FFFFFF !important; }
+  html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] {
+    background-image: url(&quot;https://book.bettergas.co.uk/img/flame-menu.png&quot;), linear-gradient(180deg, rgba(11,31,58,.55) 0%, rgba(11,31,58,.72) 45%, rgba(11,31,58,.92) 75%, #0B1F3A 100%), url(&quot;https://book.bettergas.co.uk/img/menu-man-back-v2.webp&quot;) !important;
+    background-repeat: no-repeat, no-repeat, no-repeat !important;
+    background-size: auto 440px, 100% 100%, 290px auto !important;
+    background-position: left -120px top calc(100vh - 290px), 0 0, left -25px top -95px !important;
+    background-position: left -120px top calc(100svh - 290px), 0 0, left -25px top -95px !important; }
+  @media (orientation: landscape) and (max-height: 600px) {
+    html body [class*=&quot;HamburgerMenuContainer&quot;][class*=&quot;__root&quot;] { background-size: auto 120px, 0 0, 0 0 !important; background-position: right 120px top calc(100vh - 150px), 0 0, 0 0 !important; background-position: right 120px top calc(100svh - 150px), 0 0, 0 0 !important; }
+    #img_comp-mpd7lkim img { content: url(&quot;https://static.wixstatic.com/media/8d8fa4_969b5730378a400e841b0c50bf400465~mv2.png/v1/fill/w_1100,h_1000,al_b,q_85,enc_auto/better-gas-back.png&quot;) !important; object-fit: cover !important; object-position: 50% 100% !important; }
+  }
+&lt;/style&gt;
+</textarea></div><p><img src="menu.png" alt="Menu"></p></section>
+</main><script>function cp(i,b){const t=document.getElementById('t'+i);t.select();navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{document.execCommand('copy');b.textContent='Copied'})}</script></body></html>
