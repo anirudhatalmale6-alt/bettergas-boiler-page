@@ -1,5 +1,5 @@
 
-.g-hero{background:linear-gradient(160deg,#0B1F3A 0%,#12305A 70%,#1C3F73 100%);color:#fff;padding:40px 0 34px}
+.g-hero{background:#0B1F3A;color:#fff;padding:40px 0 34px}
 .g-hero h1{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:clamp(28px,4.6vw,46px);line-height:1.06;margin:6px 0 12px;letter-spacing:-.01em}
 .g-hero h1 span{color:#FF8A00}.g-hero p{max-width:700px;color:rgba(255,255,255,.86);font-size:17px;margin:0}
 .g-hero .crumbs{font-size:13px;color:rgba(255,255,255,.75)}.g-hero .crumbs a{color:#fff}

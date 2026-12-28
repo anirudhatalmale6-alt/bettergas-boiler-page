@@ -1,5 +1,5 @@
 
-.shop-hero{background:linear-gradient(160deg,#0B1F3A 0%,#12305A 70%,#1C3F73 100%);color:#fff;padding:46px 0 40px}
+.shop-hero{background:#0B1F3A;color:#fff;padding:46px 0 40px}
 .shop-hero h1{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
 .shop-hero h1 span{color:#FF8A00}.shop-hero p{max-width:640px;color:rgba(255,255,255,.85);font-size:17px;margin:0 0 18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.chips li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
