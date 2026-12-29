@@ -249,6 +249,8 @@
   .rv-slide blockquote{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.45;font-weight:700;letter-spacing:-.005em}
   .rv-slide figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#C9D0EE;font-weight:700;font-size:14px}
   .rv-stars{height:24px;width:auto}
+  .rv-gstars,.rv-score .rv-gstars{color:#FBBC05;font-size:20px;letter-spacing:2px;line-height:1}.rv-g{height:30px;width:auto}
+  .rv-slide blockquote.rv-long{font-size:clamp(17px,1.9vw,22px);line-height:1.5}
   .rv-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px}
   .rv-arrow{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
   .rv-arrow:hover{background:#fff;color:var(--navy)}
