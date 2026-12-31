@@ -1,0 +1,1345 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Better Gas - 3 codes (31 Dec)</title><style>body{margin:0;background:#EEF1FA;font-family:Arial,sans-serif;color:#14182B}header{background:#0B1F3A;color:#fff;padding:18px 16px;border-bottom:4px solid #FF8A00}h1{margin:0;font-size:21px}header p{margin:6px 0 0;opacity:.85;font-size:14px}main{max-width:900px;margin:0 auto;padding:14px}section{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px}h2{margin:0 0 8px;font-size:18px;color:#0B1F3A}.f{border:1px solid #D5DAE6;border-radius:10px;margin:10px 0;overflow:hidden}.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#F4F6FB;padding:8px 10px}button{background:#FF8A00;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;font-size:15px;flex:none}textarea{width:100%;box-sizing:border-box;border:0;padding:10px;font:13px monospace}.why{font-size:14px;color:#4b5468;line-height:1.5}</style></head><body>
+<header><h1>3 codes: laptop fixes + small logos + Exclusive badge</h1><p>Tested on your live site.</p></header><main>
+<section><h2>1. Site tidy v6 (laptop: no more head flashing, smaller white gaps; phones: no cut boxes)</h2><p class="why">Settings &gt; Custom Code &gt; the code called <b>Better Gas site tidy v1</b> &gt; Edit &gt; Cmd+A &gt; delete &gt; paste &gt; rename it <b>Better Gas site tidy v6</b> &gt; Apply.</p><div class="f"><div class="hd"><b>Site tidy v6 (replaces the tidy code)</b><button onclick="cp(1,this)">Copy</button></div><textarea id="t1" readonly rows="7">&lt;!-- Better Gas site tidy v6 (31 Dec): laptop top picture no longer flashes the head; big empty gaps also removed on computers; v5: measures each box at its real starting height so text sizes match exactly; v4: never cuts the bottom of a code box (waits for fonts + safety margin, re-checks); keeps a small white gap before the next section; 1) EVERY code box fits its content (measured automatically, no empty gaps, nothing cut off) 2) phones: empty space at the bottom of sections removed across the whole site 3) colours never change when you hover or tap --&gt;
+&lt;style&gt;
+  html body, html body * { -webkit-tap-highlight-color: transparent !important; }
+  html body nav [class*=&quot;item&quot;], html body nav [class*=&quot;item&quot;] *, html body .wixui-button, html body .wixui-button * { transition: none !important; }
+  /* v6: computers - the top picture first loads a version showing the man&#x27;s head, then swaps to his back. Keep it hidden until the back version is in */
+  @media (min-width:1001px){
+    html body img[src*=&quot;969b5730378a400e841b0c50bf400465&quot;]:not([src*=&quot;w_918,h_1713&quot;]):not([data-bg-show]){opacity:0 !important}
+    html body img[src*=&quot;w_918,h_1713&quot;][src*=&quot;969b5730378a400e841b0c50bf400465&quot;]{animation:bgHeroIn .4s ease both}
+    @keyframes bgHeroIn{from{opacity:0}to{opacity:1}}
+  }
+&lt;/style&gt;
+&lt;script&gt;
+(function(){
+  var PHONE=function(){return window.matchMedia(&#x27;(max-width: 750px)&#x27;).matches};
+  function rows(el){var r=getComputedStyle(el).gridTemplateRows;return (!r||r===&#x27;none&#x27;)?0:r.trim().split(/\s+(?![^(]*\))/).length}
+  function tracks(el){var r=getComputedStyle(el).gridTemplateRows;return (!r||r===&#x27;none&#x27;)?[]:r.trim().split(/\s+(?![^(]*\))/)}
+  function shrink(el){
+    var isC=/-container/.test(el.className), tr=isC?tracks(el):[];
+    el.style.setProperty(&#x27;height&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;);el.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);
+    if(isC){ if(tr.length&lt;=1) el.style.setProperty(&#x27;grid-template-rows&#x27;,&#x27;auto&#x27;,&#x27;important&#x27;); else { tr[tr.length-1]=&#x27;auto&#x27;; el.style.setProperty(&#x27;grid-template-rows&#x27;,tr.join(&#x27; &#x27;),&#x27;important&#x27;); } }
+  }
+  function secs(){return [].slice.call(document.querySelectorAll(&#x27;main section, #PAGES_CONTAINER section&#x27;)).filter(function(x){return !x.closest(&#x27;footer&#x27;)&amp;&amp;!x.closest(&#x27;header&#x27;)&amp;&amp;x.getBoundingClientRect().height&gt;0}).sort(function(a,b){return (a.getBoundingClientRect().top)-(b.getBoundingClientRect().top)})}
+  function firstSec(){return secs()[0]}
+  function fit(ifr,h){
+    var fs=firstSec(); if(fs&amp;&amp;fs.contains(ifr)) return;
+    var w=ifr.closest(&#x27;[id^=&quot;comp-&quot;]&#x27;); if(!w) return;
+    w.style.setProperty(&#x27;height&#x27;,h+&#x27;px&#x27;,&#x27;important&#x27;); w.style.setProperty(&#x27;min-height&#x27;,&#x27;0&#x27;,&#x27;important&#x27;);
+    ifr.style.setProperty(&#x27;height&#x27;,h+&#x27;px&#x27;,&#x27;important&#x27;); ifr.setAttribute(&#x27;data-bg-fit&#x27;,h);
+    if((parseFloat(getComputedStyle(w).marginBottom)||0)&lt;32) w.style.setProperty(&#x27;margin-bottom&#x27;,&#x27;32px&#x27;,&#x27;important&#x27;);
+    var c=w.parentElement, s=w.closest(&#x27;section&#x27;);
+    if(c&amp;&amp;/-container/.test(c.className)) shrink(c);
+    if(s) shrink(s);
+  }
+  /* boxes that send their own height */
+  window.addEventListener(&#x27;message&#x27;,function(e){
+    var d=e.data; if(!d||typeof d.bgEmbedHeight!==&#x27;number&#x27;) return;
+    var fr=document.querySelectorAll(&#x27;iframe&#x27;);
+    for(var i=0;i&lt;fr.length;i++){ if(fr[i].contentWindow===e.source){ fr[i].setAttribute(&#x27;data-bg-msg&#x27;,&#x27;1&#x27;); fit(fr[i],d.bgEmbedHeight); break; } }
+  });
+  /* every other code box: load its code in a hidden copy at the same width and measure it */
+  function measure(src,width,h0,cb){ if(typeof h0===&#x27;function&#x27;){cb=h0;h0=60;}
+    var done=false, t=null, u=null;
+    function fin(h){ if(done) return; done=true; try{ if(t) t.remove(); if(u) URL.revokeObjectURL(u); }catch(e){} cb(h); }
+    setTimeout(function(){ fin(0); },9000);
+    fetch(src,{mode:&#x27;cors&#x27;}).then(function(r){return r.text()}).then(function(html){
+      u=URL.createObjectURL(new Blob([html.replace(/&lt;head([^&gt;]*)&gt;/i,&#x27;&lt;head$1&gt;&lt;base href=&quot;&#x27;+src+&#x27;&quot;&gt;&#x27;)],{type:&#x27;text/html&#x27;}));
+      t=document.createElement(&#x27;iframe&#x27;); t.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;); t.tabIndex=-1;
+      t.style.cssText=&#x27;position:fixed;left:-10000px;top:0;border:0;visibility:hidden;pointer-events:none;width:&#x27;+width+&#x27;px;height:&#x27;+Math.max(60,Math.round(h0||60))+&#x27;px&#x27;;
+      function m(){var d;try{d=t.contentDocument}catch(e){return 0}if(!d||!d.body)return 0;var mx=0;d.body.querySelectorAll(&#x27;*&#x27;).forEach(function(e){if(/^(SCRIPT|STYLE|LINK|META)$/.test(e.tagName))return;var r=e.getBoundingClientRect();var cs=t.contentWindow.getComputedStyle(e);if(r.height&gt;0&amp;&amp;r.width&gt;0&amp;&amp;cs.display!==&#x27;none&#x27;&amp;&amp;cs.visibility!==&#x27;hidden&#x27;)mx=Math.max(mx,r.bottom)});return Math.ceil(mx)}
+      t.onload=function(){ var d0=null; try{d0=t.contentDocument}catch(e){} var fr=(d0&amp;&amp;d0.fonts&amp;&amp;d0.fonts.ready)?d0.fonts.ready:Promise.resolve(); var go=false; function run(){ if(go) return; go=true; setTimeout(function(){ var a=m(); t.style.height=&#x27;3000px&#x27;; setTimeout(function(){ var b=m(); setTimeout(function(){ var c=m(); fin(Math.abs(a-b)&lt;=10&amp;&amp;a&gt;30?Math.max(a,b,c)+24:0); },1200); },300); },700); } fr.then(run,run); setTimeout(run,4000); };
+      t.src=u; document.body.appendChild(t);
+    }).catch(function(){ fin(0); });
+  }
+  function recheck(){ if(!PHONE()) return; [].slice.call(document.querySelectorAll(&#x27;iframe[data-bg-fit]&#x27;)).filter(function(f){return !f.getAttribute(&#x27;data-bg-msg&#x27;)}).forEach(function(f){ var w=Math.round(f.getBoundingClientRect().width); measure(f.src,w,+f.getAttribute(&#x27;data-bg-h0&#x27;)||60,function(h){ var cur=parseFloat(f.getAttribute(&#x27;data-bg-fit&#x27;))||0; if(h&gt;cur+4) fit(f,h); }); }); }
+  setTimeout(recheck,14000);
+  function fitAll(next){
+    if(!PHONE()){ next&amp;&amp;next(); return; }
+    var list=[].slice.call(document.querySelectorAll(&#x27;iframe&#x27;)).filter(function(f){return /filesusr\.com\/html\//.test(f.src)&amp;&amp;!f.getAttribute(&#x27;data-bg-msg&#x27;)&amp;&amp;!f.getAttribute(&#x27;data-bg-fit&#x27;)});
+    (function step(i){
+      if(i&gt;=list.length){ next&amp;&amp;next(); return; }
+      var f=list[i], w=Math.round(f.getBoundingClientRect().width)||document.documentElement.clientWidth;
+      if(!f.getAttribute(&#x27;data-bg-h0&#x27;)) f.setAttribute(&#x27;data-bg-h0&#x27;,Math.round(f.getBoundingClientRect().height));
+      measure(f.src,w,+f.getAttribute(&#x27;data-bg-h0&#x27;),function(h){ var cur=f.getBoundingClientRect().height; if(h&amp;&amp;Math.abs(h-cur)&gt;8) fit(f,h); step(i+1); });
+    })(0);
+  }
+  /* phones: remove empty space at the bottom of sections */
+  function isBg(e){return !!e.closest(&#x27;[id^=&quot;bgLayers_&quot;],[id^=&quot;bgMedia_&quot;],[data-testid=&quot;colorUnderlay&quot;]&#x27;)}
+  function cbot(el){var m=0,Y=window.scrollY||0;el.querySelectorAll(&#x27;p,h1,h2,h3,h4,h5,h6,a,span,img,svg,button,input,textarea,select,iframe,li,video&#x27;).forEach(function(e){if(isBg(e))return;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.height&gt;1&amp;&amp;r.width&gt;1&amp;&amp;cs.visibility!==&#x27;hidden&#x27;&amp;&amp;cs.display!==&#x27;none&#x27;&amp;&amp;cs.opacity!==&#x27;0&#x27;)m=Math.max(m,r.bottom+Y)});return m}
+  function PB(el){return el.getBoundingClientRect().bottom+(window.scrollY||0)}
+  function PT(el){return el.getBoundingClientRect().top+(window.scrollY||0)}
+  function bigFrame(el){return [].some.call(el.querySelectorAll(&#x27;iframe&#x27;),function(f){return f.getBoundingClientRect().height&gt;60})}
+  function ctop(el){var m=1e9,Y=window.scrollY||0;el.querySelectorAll(&#x27;p,h1,h2,h3,h4,h5,h6,a,span,img,svg,button,input,textarea,select,iframe,li,video&#x27;).forEach(function(e){if(isBg(e))return;var r=e.getBoundingClientRect(),cs=getComputedStyle(e);if(r.height&gt;1&amp;&amp;r.width&gt;1&amp;&amp;cs.visibility!==&#x27;hidden&#x27;&amp;&amp;cs.display!==&#x27;none&#x27;&amp;&amp;cs.opacity!==&#x27;0&#x27;)m=Math.min(m,r.top+Y)});return m}
+  function trimTop(el,depth){
+    depth=depth||0; if(depth&gt;4) return;
+    var c=[].slice.call(el.children).filter(function(k){return /-container/.test(k.className)})[0]||(depth?el:null); if(!c) return;
+    var gap=ctop(el)-PT(el); if(gap&lt;70||gap&gt;2000) return;
+    var delta=gap-30, items=[].slice.call(c.children).filter(function(it){return it.getBoundingClientRect().height&gt;0}), ok=true;
+    items.forEach(function(it){ if(cbot(it)&amp;&amp;(parseFloat(getComputedStyle(it).marginTop)||0)&lt;delta) ok=false; });
+    if(ok&amp;&amp;items.length){ items.forEach(function(it){ var mt=parseFloat(getComputedStyle(it).marginTop)||0; it.style.setProperty(&#x27;margin-top&#x27;,Math.max(0,mt-delta)+&#x27;px&#x27;,&#x27;important&#x27;); }); return; }
+    var top=null,tt=1e9; items.forEach(function(it){ var t=ctop(it); if(t&lt;tt){tt=t;top=it;} });
+    if(top&amp;&amp;!bigFrame(top)) trimTop(top,depth+1);
+  }
+  function overlapsUp(sec){var t=PT(sec);return [].some.call(sec.querySelectorAll(&#x27;[id^=&quot;comp-&quot;]&#x27;),function(e){return PT(e)&lt;t-2})}
+  setTimeout(function(){ document.querySelectorAll(&#x27;img[src*=&quot;969b5730378a400e841b0c50bf400465&quot;]&#x27;).forEach(function(i){ i.setAttribute(&#x27;data-bg-show&#x27;,&#x27;1&#x27;); }); },3500);
+  /* v6: computers - remove big empty space at the bottom of sections, keep a 64px gap */
+  function tidyDesktop(){
+    if(PHONE()) return;
+    secs().forEach(function(sec,idx){
+      if(idx===0) return;
+      var sr=sec.getBoundingClientRect(); if(sr.height&lt;120) return;
+      var b=cbot(sec); if(!b||PB(sec)-b&lt;130) return;
+      var c=[].slice.call(sec.children).filter(function(k){return /-container/.test(k.className)})[0]; if(!c) return;
+      [].slice.call(c.children).forEach(function(item){var ib=cbot(item);if(ib&amp;&amp;PB(item)-ib&gt;64){shrink(item);item.querySelectorAll(&#x27;[id^=&quot;comp-&quot;],[class*=&quot;-container&quot;]&#x27;).forEach(function(q){if(PB(q)-cbot(q)&gt;64&amp;&amp;!bigFrame(q))shrink(q)})}});
+      shrink(c); shrink(sec);
+      var gap=PB(sec)-cbot(sec);
+      if(gap&lt;64){ c.style.setProperty(&#x27;padding-bottom&#x27;,(64-Math.max(0,gap))+&#x27;px&#x27;,&#x27;important&#x27;); }
+      if(gap&gt;100) [].slice.call(c.children).forEach(function(item){var mb=parseFloat(getComputedStyle(item).marginBottom)||0;if(mb&gt;64)item.style.setProperty(&#x27;margin-bottom&#x27;,&#x27;64px&#x27;,&#x27;important&#x27;)});
+    });
+  }
+  function tidySections(){
+    if(!PHONE()){ tidyDesktop(); return; }
+    var all=secs();
+    all.forEach(function(sec,idx){ if(idx&gt;1&amp;&amp;sec.getBoundingClientRect().height&gt;60&amp;&amp;!overlapsUp(sec)) trimTop(sec); });
+    all.forEach(function(sec,idx){
+      if(idx===0) return;
+      var sr=sec.getBoundingClientRect(); if(sr.height&lt;60) return;
+      var b=cbot(sec); if(!b||PB(sec)-b&lt;50) return;
+      var c=[].slice.call(sec.children).filter(function(k){return /-container/.test(k.className)})[0]; if(!c) return;
+      [].slice.call(c.children).forEach(function(item){var ib=cbot(item);if(ib&amp;&amp;PB(item)-ib&gt;30){shrink(item);item.querySelectorAll(&#x27;[id^=&quot;comp-&quot;],[class*=&quot;-container&quot;]&#x27;).forEach(function(q){if(PB(q)-cbot(q)&gt;30&amp;&amp;!bigFrame(q))shrink(q)})}});
+      shrink(c); shrink(sec);
+      var gap=PB(sec)-cbot(sec);
+      if(gap&lt;28){ c.style.setProperty(&#x27;padding-bottom&#x27;,(28-Math.max(0,gap))+&#x27;px&#x27;,&#x27;important&#x27;); }
+      if(gap&gt;45) [].slice.call(c.children).forEach(function(item){var mb=parseFloat(getComputedStyle(item).marginBottom)||0;if(mb&gt;30)item.style.setProperty(&#x27;margin-bottom&#x27;,&#x27;30px&#x27;,&#x27;important&#x27;)});
+    });
+  }
+  /* no colour change on hover / tap / current page */
+  function plain(el){return !el.closest(&#x27;[data-selected=&quot;true&quot;],[aria-current=&quot;page&quot;],[aria-current=&quot;true&quot;],.selected&#x27;)}
+  function lockMenus(){
+    document.querySelectorAll(&#x27;nav.wixui-horizontal-menu, nav.wixui-vertical-menu, ul.wixui-dropdown-menu, [class*=&quot;wixui-dropdown-menu&quot;]&#x27;).forEach(function(m){
+      var labs=[].slice.call(m.querySelectorAll(&#x27;[class*=&quot;item-label&quot;]&#x27;)); if(!labs.length) return;
+      var ref=labs.filter(plain)[0]; if(!ref) return;
+      if(!m.getAttribute(&#x27;data-bg-c&#x27;)) m.setAttribute(&#x27;data-bg-c&#x27;,getComputedStyle(ref).color);
+      var col=m.getAttribute(&#x27;data-bg-c&#x27;);
+      labs.forEach(function(l){ l.style.setProperty(&#x27;color&#x27;,col,&#x27;important&#x27;); l.style.setProperty(&#x27;text-decoration&#x27;,&#x27;none&#x27;,&#x27;important&#x27;); });
+      var items=[].slice.call(m.querySelectorAll(&#x27;[class*=&quot;menu__item&quot;]&#x27;)).filter(function(i){return !/item-label/.test(i.className)});
+      var refi=items.filter(plain)[0];
+      if(refi){ if(!m.getAttribute(&#x27;data-bg-b&#x27;)) m.setAttribute(&#x27;data-bg-b&#x27;,getComputedStyle(refi).backgroundColor);
+        items.forEach(function(i){ i.style.setProperty(&#x27;background-color&#x27;,m.getAttribute(&#x27;data-bg-b&#x27;),&#x27;important&#x27;); i.style.setProperty(&#x27;box-shadow&#x27;,&#x27;none&#x27;,&#x27;important&#x27;); }); }
+    });
+  }
+  function lockButtons(){
+    document.querySelectorAll(&#x27;.wixui-button&#x27;).forEach(function(b){
+      if(b.getAttribute(&#x27;data-bg-locked&#x27;)) return; b.setAttribute(&#x27;data-bg-locked&#x27;,&#x27;1&#x27;);
+      var cs=getComputedStyle(b); b.style.setProperty(&#x27;background-color&#x27;,cs.backgroundColor,&#x27;important&#x27;); b.style.setProperty(&#x27;border-color&#x27;,cs.borderColor,&#x27;important&#x27;);
+      b.querySelectorAll(&#x27;.wixui-button__label, span&#x27;).forEach(function(l){ l.style.setProperty(&#x27;color&#x27;,getComputedStyle(l).color,&#x27;important&#x27;); });
+    });
+  }
+  var t; function run(){ clearTimeout(t); t=setTimeout(function(){ lockMenus(); lockButtons(); },150); }
+  var busy=false; function tidyAll(){ if(busy) return; busy=true; fitAll(function(){ setTimeout(function(){ tidySections(); busy=false; },300); }); }
+  window.addEventListener(&#x27;load&#x27;,function(){ run(); setTimeout(run,1500); setTimeout(run,4000);
+    setTimeout(tidyAll,1200); setTimeout(tidySections,6000); setTimeout(tidyAll,9000);
+    if(window.MutationObserver) new MutationObserver(run).observe(document.body,{childList:true,subtree:true}); });
+  var sc; window.addEventListener(&#x27;scroll&#x27;,function(){ clearTimeout(sc); sc=setTimeout(function(){ if([].some.call(document.querySelectorAll(&#x27;iframe&#x27;),function(f){return /filesusr\.com\/html\//.test(f.src)&amp;&amp;!f.getAttribute(&#x27;data-bg-fit&#x27;)&amp;&amp;!f.getAttribute(&#x27;data-bg-msg&#x27;)&amp;&amp;!f.getAttribute(&#x27;data-bg-seen&#x27;)})){ document.querySelectorAll(&#x27;iframe&#x27;).forEach(function(f){ if(/filesusr/.test(f.src)) f.setAttribute(&#x27;data-bg-seen&#x27;,&#x27;1&#x27;); }); tidyAll(); } },700); },{passive:true});
+  var rz; window.addEventListener(&#x27;orientationchange&#x27;,function(){ clearTimeout(rz); rz=setTimeout(function(){ document.querySelectorAll(&#x27;iframe[data-bg-fit]&#x27;).forEach(function(f){f.removeAttribute(&#x27;data-bg-fit&#x27;)}); tidyAll(); },800); });
+})();
+&lt;/script&gt;
+</textarea></div></section>
+<section><h2>2. Gas Safe + CIPHE logos small</h2><p class="why">Home page in the editor &gt; click the "Qualified. Accredited. Trusted." box &gt; Edit Code &gt; Cmd+A &gt; delete &gt; paste &gt; Update &gt; Publish.</p><div class="f"><div class="hd"><b>Gas Safe + CIPHE box (small logos)</b><button onclick="cp(2,this)">Copy</button></div><textarea id="t2" readonly rows="7">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: &quot;Manrope&quot;, Arial, sans-serif;
+    color: #172033;
+  }
+
+  .bettergas-certifications {
+    width: 100%;
+    background: #ffffff;
+    padding: 78px 20px 82px;
+  }
+
+  .bettergas-certifications-inner {
+    width: min(1040px, 100%);
+    margin: 0 auto;
+  }
+
+  .bettergas-certifications-head {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+  }
+
+  .bettergas-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 16px;
+
+    color: #1D2756;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .bettergas-eyebrow::before {
+    content: &quot;&quot;;
+    width: 26px;
+    height: 2px;
+    background: #FFAB01;
+  }
+
+  .bettergas-certifications-head h2 {
+    margin: 0 0 16px;
+
+    color: #041B3E;
+    font-family: &quot;Space Grotesk&quot;, Arial, sans-serif;
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .bettergas-certifications-head p {
+    margin: 0 auto;
+    max-width: 680px;
+
+    color: #6E798C;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  .bettergas-cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .bettergas-cert-card {
+    min-height: 250px;
+    padding: 28px;
+
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: center;
+    gap: 24px;
+
+    background: #F7F9FC;
+    border: 1px solid #DFE5ED;
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .bettergas-cert-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(29, 39, 86, 0.20);
+    box-shadow: 0 18px 45px rgba(4, 34, 78, 0.08);
+  }
+
+  .bettergas-cert-logo-box {
+    position: relative;
+
+    height: 115px;
+    padding: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    border: 1px solid #E5EAF1;
+  }
+
+  .bettergas-cert-logo-box::before {
+    content: &quot;&quot;;
+    position: absolute;
+    top: 0;
+    left: 18px;
+
+    width: 34px;
+    height: 3px;
+
+    background: #FFAB01;
+  }
+
+  .bettergas-cert-logo-box img {
+    max-width: 100%;
+    max-height: 72px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .bettergas-cert-copy h3 {
+    margin: 0 0 10px;
+
+    color: #041B3E;
+    font-family: &quot;Space Grotesk&quot;, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .bettergas-cert-copy p {
+    margin: 0;
+
+    color: #6E798C;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 850px) {
+    .bettergas-cert-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bettergas-cert-card {
+      min-height: 220px;
+    }
+  }
+
+
+  /* ==========================
+     MOBILE ONLY
+  ========================== */
+
+  @media (max-width: 560px) {
+
+    html,
+    body {
+      width: 100% !important;
+      max-width: 100% !important;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+      overscroll-behavior-x: none !important;
+      overscroll-behavior-y: none !important;
+
+      -webkit-overflow-scrolling: auto !important;
+
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    .bettergas-certifications {
+      width: 100%;
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 12px 10px 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-certifications-inner {
+      width: 100%;
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-certifications-head {
+      max-width: 100%;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0 auto 16px;
+      padding: 0;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-eyebrow {
+      gap: 7px;
+
+      margin: 0 0 8px;
+
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .bettergas-eyebrow::before {
+      width: 18px;
+      height: 2px;
+    }
+
+    .bettergas-certifications-head h2 {
+      margin: 0 0 8px;
+
+      font-size: 27px;
+      line-height: 1.02;
+
+      letter-spacing: -0.04em;
+    }
+
+    .bettergas-certifications-head p {
+      max-width: 100%;
+
+      margin: 0;
+
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .bettergas-cert-grid {
+      grid-template-columns: 1fr;
+
+      gap: 8px;
+
+      height: auto !important;
+      min-height: 0 !important;
+
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-cert-card {
+      grid-template-columns: 1fr;
+
+      gap: 9px;
+
+      min-height: 0 !important;
+      height: auto !important;
+
+      margin: 0;
+      padding: 12px;
+
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+
+      overscroll-behavior: none !important;
+    }
+
+    .bettergas-cert-card:hover {
+      transform: none;
+      border-color: #DFE5ED;
+      box-shadow: none;
+    }
+
+    .bettergas-cert-logo-box {
+      width: 100%;
+
+      height: 68px;
+      min-height: 0 !important;
+
+      padding: 9px;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-cert-logo-box::before {
+      left: 12px;
+
+      width: 24px;
+      height: 2px;
+    }
+
+    .bettergas-cert-logo-box img {
+      max-width: 150px;
+      max-height: 44px;
+    }
+
+    .bettergas-cert-copy {
+      min-width: 0;
+
+      overflow: hidden !important;
+    }
+
+    .bettergas-cert-copy h3 {
+      margin: 0 0 5px;
+
+      font-size: 14px;
+      line-height: 1.15;
+    }
+
+    .bettergas-cert-copy p {
+      margin: 0;
+
+      font-size: 9.5px;
+      line-height: 1.45;
+    }
+  }
+&lt;/style&gt;
+&lt;style&gt;
+/* Better Gas accreditations v4 (28 Dec): logos part of the card (smaller again), white space under the cards */
+.bettergas-certifications { padding-bottom: 44px !important; }
+.bettergas-cert-card { display: grid !important; grid-template-columns: 90px 1fr !important; align-items: center !important; gap: 22px !important; min-height: 0 !important; padding: 26px 24px !important; background: #F7F9FC !important; border: 1px solid #DFE5ED !important; border-left: 4px solid #FF8A00 !important; transform: none !important; box-shadow: none !important; transition: none !important; }
+.bettergas-cert-logo-box { height: auto !important; padding: 0 !important; background: transparent !important; border: 0 !important; justify-content: center !important; }
+.bettergas-cert-logo-box::before { display: none !important; }
+.bettergas-cert-logo-box img { max-height: 56px !important; max-width: 90px !important; width: auto !important; height: auto !important; }
+.bettergas-cert-logo-box img[alt=&quot;CIPHE&quot;] { width: 90px !important; max-height: none !important; }
+.bettergas-cert-copy h3 { margin: 0 0 8px !important; }
+@media (max-width: 560px) {
+  .bettergas-cert-card { grid-template-columns: 1fr !important; gap: 14px !important; padding: 22px 20px !important; align-items: start !important; }
+  .bettergas-cert-logo-box { justify-content: flex-start !important; }
+  .bettergas-cert-logo-box img { max-height: 52px !important; max-width: 115px !important; }
+  .bettergas-cert-logo-box img[alt=&quot;CIPHE&quot;] { width: 110px !important; }
+  .bettergas-cert-copy h3 { font-size: 19px !important; }
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;section class=&quot;bettergas-certifications&quot;&gt;
+
+  &lt;div class=&quot;bettergas-certifications-inner&quot;&gt;
+
+    &lt;div class=&quot;bettergas-certifications-head&quot;&gt;
+
+      &lt;div class=&quot;bettergas-eyebrow&quot;&gt;
+        Qualifications &amp;amp; Memberships
+      &lt;/div&gt;
+
+      &lt;h2&gt;
+        Qualified. Accredited. Trusted.
+      &lt;/h2&gt;
+
+      &lt;p&gt;
+        Professional gas, plumbing and heating work should always be carried out to recognised industry standards. Our certifications and memberships give customers added confidence in the quality, compliance and professionalism behind every job.
+      &lt;/p&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class=&quot;bettergas-cert-grid&quot;&gt;
+
+      &lt;article class=&quot;bettergas-cert-card&quot;&gt;
+
+        &lt;div class=&quot;bettergas-cert-logo-box&quot;&gt;
+
+          &lt;img
+            src=&quot;https://static.wixstatic.com/media/403ad3_0e66c59bdca1426f872b15f633ae4d2b~mv2.png&quot;
+            alt=&quot;Gas Safe Register&quot;
+          &gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;bettergas-cert-copy&quot;&gt;
+
+          &lt;h3&gt;
+            Gas Safe Registered
+          &lt;/h3&gt;
+
+          &lt;p&gt;
+            Gas work carried out by a properly qualified Gas Safe registered engineer, helping ensure safety, compliance and peace of mind for domestic and commercial customers across London.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+
+      &lt;article class=&quot;bettergas-cert-card&quot;&gt;
+
+        &lt;div class=&quot;bettergas-cert-logo-box&quot;&gt;
+
+          &lt;img
+            src=&quot;https://book.bettergas.co.uk/img/accred/ciphe.svg&quot;
+            alt=&quot;CIPHE&quot;
+          &gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;bettergas-cert-copy&quot;&gt;
+
+          &lt;h3&gt;
+            CIPHE Membership
+          &lt;/h3&gt;
+
+          &lt;p&gt;
+            Membership with the Chartered Institute of Plumbing and Heating Engineering reflects a commitment to recognised industry standards, professional workmanship and ongoing technical excellence.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/article&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;script&gt;/* Better Gas auto-height: tells the page how tall this box really is */(function(){var last=0;function h(){var b=document.body;if(!b)return;var m=0;for(var i=0;i&lt;b.children.length;i++){var c=b.children[i];if(c.tagName===&#x27;SCRIPT&#x27;||c.tagName===&#x27;STYLE&#x27;)continue;var r=c.getBoundingClientRect();if(r.height&gt;0)m=Math.max(m,r.bottom+(window.scrollY||0))}var cs=getComputedStyle(b);m=Math.ceil(m+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.marginBottom)||0));if(m&gt;20&amp;&amp;Math.abs(m-last)&gt;1){last=m;try{parent.postMessage({bgEmbedHeight:m},&#x27;*&#x27;)}catch(e){}}}window.addEventListener(&#x27;load&#x27;,h);window.addEventListener(&#x27;resize&#x27;,h);setTimeout(h,200);setTimeout(h,1000);setTimeout(h,3000);if(document.fonts&amp;&amp;document.fonts.ready)document.fonts.ready.then(h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body)})();&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></div></section>
+<section><h2>3. EXCLUSIVE in the middle of the badge</h2><p class="why">Landlord Cover page in the editor &gt; click the plans box &gt; Edit Code &gt; Cmd+A &gt; delete &gt; paste &gt; Update. If the box looks blank in the editor, reload the editor and wait a few seconds, then Publish.</p><div class="f"><div class="hd"><b>Landlord Cover plans box (EXCLUSIVE in the middle of the badge)</b><button onclick="cp(3,this)">Copy</button></div><textarea id="t3" readonly rows="7">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+
+  width:100%;
+  max-width:100%;
+
+  background:transparent;
+
+  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:hidden !important;
+
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+
+  -webkit-overflow-scrolling:auto !important;
+
+  scrollbar-width:none !important;
+  -ms-overflow-style:none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+body{
+  font-family:&quot;Manrope&quot;,Arial,sans-serif;
+}
+
+
+/* GRID */
+
+.bettergas-plans{
+  width:100%;
+  max-width:1180px;
+
+  margin:auto;
+}
+
+.bettergas-plans-grid{
+  width:100%;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  gap:14px;
+}
+
+
+/* CARD */
+
+.bettergas-plan-card{
+  position:relative;
+  overflow:hidden;
+
+  min-height:510px;
+
+  padding:31px 30px 28px;
+
+  display:flex;
+  flex-direction:column;
+
+  background:#FFFFFF;
+
+  border:1px solid #DCE3EC;
+
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease;
+}
+
+.bettergas-plan-card::after{
+  content:&quot;&quot;;
+
+  position:absolute;
+
+  width:175px;
+  height:175px;
+
+  top:-100px;
+  right:-80px;
+
+  border-radius:50%;
+
+  background: #0B1F3A;
+
+    color: #FF8A00;
+}
+
+.bettergas-plan-card:hover{
+  transform:translateY(-5px);
+
+  box-shadow:
+    0 20px 45px rgba(4,27,62,.08);
+}
+
+
+/* TOP */
+
+.bettergas-plan-top{
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.bettergas-plan-number{
+  color:#0B1F3A;
+
+  font-size:9px;
+  font-weight:800;
+}
+
+.bettergas-plan-name{
+  color:#708097;
+
+  font-size:9px;
+  font-weight:800;
+
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+
+/* PRICE */
+
+.bettergas-plan-price{
+  position:relative;
+  z-index:2;
+
+  margin-top:55px;
+
+  display:flex;
+  align-items:flex-end;
+}
+
+.bettergas-currency{
+  margin:0 4px 9px 0;
+
+  color:#0B1F3A;
+
+  font-size:17px;
+  font-weight:800;
+}
+
+.bettergas-plan-price strong{
+  color:#0B1F3A;
+
+  font-size:49px;
+  font-weight:800;
+  line-height:.9;
+
+  letter-spacing:-.055em;
+}
+
+.bettergas-period{
+  margin:0 0 5px 8px;
+
+  color:#7A899C;
+
+  font-size:9px;
+  font-weight:700;
+}
+
+
+/* LINE */
+
+.bettergas-plan-line{
+  width:100%;
+  height:1px;
+
+  margin:28px 0 24px;
+
+  background:#DCE3EC;
+}
+
+
+/* FEATURES */
+
+.bettergas-plan-card ul{
+  position:relative;
+  z-index:2;
+
+  padding:0;
+  margin:0;
+
+  list-style:none;
+}
+
+.bettergas-plan-card li{
+  min-height:35px;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  color:#43546A;
+
+  font-size:10.5px;
+
+  border-bottom:1px solid #EDF1F5;
+}
+
+.bettergas-plan-card li span{
+  color:#0B1F3A;
+
+  font-size:10px;
+  font-weight:800;
+}
+
+
+/* BOTTOM */
+
+.bettergas-plan-bottom{
+  position:relative;
+  z-index:2;
+
+  margin-top:auto;
+
+  padding-top:32px;
+}
+
+.bettergas-plan-button{
+  width:100%;
+  min-height:50px;
+
+  padding:0 18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  background:#0B1F3A;
+
+  color:#FFFFFF;
+
+  font-size:10px;
+  font-weight:800;
+
+  text-decoration:none;
+
+  transition:.25s ease;
+}
+
+.bettergas-plan-button span{
+  font-size:15px;
+
+  transition:.25s ease;
+}
+
+.bettergas-plan-button:hover{
+  background:#0B1F3A;
+}
+
+.bettergas-plan-button:hover span{
+  transform:translateX(4px);
+}
+
+.bettergas-plan-bottom p{
+  margin:13px 0 0;
+
+  color:#8A98AA;
+
+  font-size:8px;
+  font-weight:700;
+
+  text-align:center;
+
+  letter-spacing:.04em;
+}
+
+
+/* FEATURED */
+
+.bettergas-plan-featured{
+  background:
+    linear-gradient(
+      145deg,
+      #0B1F3A 0%,
+      #12305A 56%,
+      #0B1F3A 100%
+    );
+
+  border-color:#0B1F3A;
+}
+
+.bettergas-plan-featured::after{
+  background:rgba(255,255,255,.06);
+
+  box-shadow:
+    0 0 0 40px rgba(255,255,255,.015),
+    0 0 0 80px rgba(255,255,255,.01);
+}
+
+.bettergas-plan-featured .bettergas-plan-number{
+  color:#FF8A00;
+}
+
+.bettergas-plan-featured .bettergas-plan-name,
+.bettergas-plan-featured .bettergas-period{
+  color:rgba(255,255,255,.55);
+}
+
+.bettergas-plan-featured .bettergas-currency,
+.bettergas-plan-featured .bettergas-plan-price strong{
+  color:#FFFFFF;
+}
+
+.bettergas-plan-featured .bettergas-plan-line{
+  background:rgba(255,255,255,.15);
+}
+
+.bettergas-plan-featured li{
+  color:rgba(255,255,255,.76);
+
+  border-bottom-color:rgba(255,255,255,.11);
+}
+
+.bettergas-plan-featured li span{
+  color:#FF8A00;
+}
+
+.bettergas-plan-featured .bettergas-plan-button{
+  background:#FF8A00;
+
+  color:#111111;
+}
+
+.bettergas-plan-featured .bettergas-plan-button:hover{
+  background:#FF9F2E;
+}
+
+.bettergas-plan-featured .bettergas-plan-bottom p{
+  color:rgba(255,255,255,.52);
+}
+
+
+/* NOTE */
+
+.bettergas-plan-note{
+  margin-top:18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:9px;
+}
+
+.bettergas-plan-note span{
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  background:#FF8A00;
+}
+
+.bettergas-plan-note p{
+  margin:0;
+
+  color:#748398;
+
+  font-size:9px;
+  font-weight:600;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+  .bettergas-plans-grid{
+    grid-template-columns:1fr;
+  }
+
+  .bettergas-plan-card{
+    min-height:460px;
+  }
+}
+
+
+@media(max-width:600px){
+
+  .bettergas-plan-card{
+    min-height:430px;
+
+    padding:26px 23px;
+  }
+
+  .bettergas-plan-price{
+    margin-top:40px;
+  }
+
+  .bettergas-plan-price strong{
+    font-size:43px;
+  }
+}
+
+
+/* 28 Dec: plan name (BASIC / PREMIUM / EXCLUSIVE) centred inside the corner badge */
+.bettergas-plan-card::after{ width:220px !important; height:220px !important; top:-110px !important; right:-110px !important; }
+.bettergas-plan-top .bettergas-plan-name{ position:absolute; top:-31px; right:-30px; width:106px; height:96px; display:flex; align-items:center; justify-content:center; text-align:center; color:#FFFFFF; font-size:9.5px; letter-spacing:.09em; z-index:3; }
+.bettergas-plan-featured .bettergas-plan-top .bettergas-plan-name{ color:#FFFFFF; }
+@media(max-width:600px){ .bettergas-plan-top .bettergas-plan-name{ top:-26px; right:-23px; } }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;section class=&quot;bettergas-plans&quot;&gt;
+
+  &lt;div class=&quot;bettergas-plans-grid&quot;&gt;
+
+
+    &lt;!-- BASIC --&gt;
+    &lt;article class=&quot;bettergas-plan-card&quot;&gt;
+
+      &lt;div class=&quot;bettergas-plan-top&quot;&gt;
+
+        &lt;span class=&quot;bettergas-plan-number&quot;&gt;
+          01
+        &lt;/span&gt;
+
+        &lt;span class=&quot;bettergas-plan-name&quot;&gt;
+          Basic
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-price&quot;&gt;
+
+        &lt;span class=&quot;bettergas-currency&quot;&gt;£&lt;/span&gt;
+
+        &lt;strong&gt;14.99&lt;/strong&gt;
+
+        &lt;span class=&quot;bettergas-period&quot;&gt;
+          / month
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-line&quot;&gt;&lt;/div&gt;
+
+
+      &lt;ul&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Annual Boiler Service
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Gas Boiler &amp;amp; Controls
+        &lt;/li&gt;
+
+      &lt;/ul&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-bottom&quot;&gt;
+
+        &lt;a
+          href=&quot;https://buy.stripe.com/3cIcN793g44V3eW15jcMM00&quot;
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          class=&quot;bettergas-plan-button&quot;
+        &gt;
+          Subscribe
+          &lt;span&gt;→&lt;/span&gt;
+        &lt;/a&gt;
+
+        &lt;p&gt;
+          Apple Pay · Google Pay · Card
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/article&gt;
+
+
+
+    &lt;!-- EXTRA --&gt;
+    &lt;article class=&quot;bettergas-plan-card bettergas-plan-featured&quot;&gt;
+
+      &lt;div class=&quot;bettergas-plan-top&quot;&gt;
+
+        &lt;span class=&quot;bettergas-plan-number&quot;&gt;
+          02
+        &lt;/span&gt;
+
+        &lt;span class=&quot;bettergas-plan-name&quot;&gt;
+          Extra
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-price&quot;&gt;
+
+        &lt;span class=&quot;bettergas-currency&quot;&gt;£&lt;/span&gt;
+
+        &lt;strong&gt;19.99&lt;/strong&gt;
+
+        &lt;span class=&quot;bettergas-period&quot;&gt;
+          / month
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-line&quot;&gt;&lt;/div&gt;
+
+
+      &lt;ul&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Annual Boiler Service
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Gas Boiler &amp;amp; Controls
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Central Heating
+        &lt;/li&gt;
+
+      &lt;/ul&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-bottom&quot;&gt;
+
+        &lt;a
+          href=&quot;https://buy.stripe.com/fZu5kFcfscBraHoaFTcMM01&quot;
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          class=&quot;bettergas-plan-button&quot;
+        &gt;
+          Subscribe
+          &lt;span&gt;→&lt;/span&gt;
+        &lt;/a&gt;
+
+        &lt;p&gt;
+          Apple Pay · Google Pay · Card
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/article&gt;
+
+
+
+    &lt;!-- EXCLUSIVE --&gt;
+    &lt;article class=&quot;bettergas-plan-card&quot;&gt;
+
+      &lt;div class=&quot;bettergas-plan-top&quot;&gt;
+
+        &lt;span class=&quot;bettergas-plan-number&quot;&gt;
+          03
+        &lt;/span&gt;
+
+        &lt;span class=&quot;bettergas-plan-name&quot;&gt;
+          Exclusive
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-price&quot;&gt;
+
+        &lt;span class=&quot;bettergas-currency&quot;&gt;£&lt;/span&gt;
+
+        &lt;strong&gt;24.99&lt;/strong&gt;
+
+        &lt;span class=&quot;bettergas-period&quot;&gt;
+          / month
+        &lt;/span&gt;
+
+      &lt;/div&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-line&quot;&gt;&lt;/div&gt;
+
+
+      &lt;ul&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Annual Boiler Service
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Gas Boiler &amp;amp; Controls
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Central Heating
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Plumbing &amp;amp; Drains
+        &lt;/li&gt;
+
+        &lt;li&gt;
+          &lt;span&gt;✓&lt;/span&gt;
+          Home Electrics
+        &lt;/li&gt;
+
+      &lt;/ul&gt;
+
+
+      &lt;div class=&quot;bettergas-plan-bottom&quot;&gt;
+
+        &lt;a
+          href=&quot;https://buy.stripe.com/28E3cx0wK9pf7vc3drcMM02&quot;
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          class=&quot;bettergas-plan-button&quot;
+        &gt;
+          Subscribe
+          &lt;span&gt;→&lt;/span&gt;
+        &lt;/a&gt;
+
+        &lt;p&gt;
+          Apple Pay · Google Pay · Card
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/article&gt;
+
+
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;bettergas-plan-note&quot;&gt;
+
+    &lt;span&gt;&lt;/span&gt;
+
+    &lt;p&gt;
+      Non-fixed-term contract. Cancel at any time.
+    &lt;/p&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;script&gt;
+/* Better Gas: titles and bold labels in Poppins; if anything would no longer fit the box, shrink them a little (max 20%) */
+(function () {
+  var T = &#x27;&quot;Poppins&quot;, Arial, sans-serif&#x27;;
+  function bottom() { var H = 0, a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var b = a[i].getBoundingClientRect(); if (b.height &gt; 0 &amp;&amp; b.bottom &gt; H) H = b.bottom; } return H; }
+  function lines(e, fs) { var r = document.createRange(); r.selectNodeContents(e);
+    var rs = r.getClientRects(), seen = {}, n = 0, st = Math.max(fs * 0.6, 4);
+    for (var i = 0; i &lt; rs.length; i++) { if (!rs[i].width) continue; var k = Math.round(rs[i].top / st);
+      if (!seen[k] &amp;&amp; !seen[k - 1] &amp;&amp; !seen[k + 1]) n++; seen[k] = 1; } return n; }
+  function own(e) { for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 &amp;&amp; n.nodeValue.trim()) return true; return false; }
+  function go() {
+    var limitH = Math.max(window.innerHeight, bottom()) + 1, limitW = Math.max(window.innerWidth, document.documentElement.scrollWidth) + 1;
+    var list = [], a = document.body.getElementsByTagName(&#x27;*&#x27;);
+    for (var i = 0; i &lt; a.length; i++) { var e = a[i]; if (!own(e)) continue; var cs = getComputedStyle(e);
+      if (/^H[1-6]$/.test(e.tagName) || e.closest(&#x27;h1,h2,h3,h4,h5,h6&#x27;) || parseFloat(cs.fontWeight) &gt;= 600) list.push([e, parseFloat(cs.fontSize), lines(e, parseFloat(cs.fontSize))]); }
+    for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-family&#x27;, T, &#x27;important&#x27;);
+    /* a label that now wraps onto an extra line gets a little smaller */
+    for (i = 0; i &lt; list.length; i++) { var x = list[i];
+      for (var j = 1; j &lt;= 5 &amp;&amp; lines(x[0], x[1]) &gt; x[2]; j++) { x[1] = x[1] * 0.96; x[0].style.setProperty(&#x27;font-size&#x27;, x[1].toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;); } }
+    for (var k = 1; k &lt;= 5 &amp;&amp; (bottom() &gt; limitH || document.documentElement.scrollWidth &gt; limitW); k++)
+      for (i = 0; i &lt; list.length; i++) list[i][0].style.setProperty(&#x27;font-size&#x27;, (list[i][1] * (1 - 0.04 * k)).toFixed(2) + &#x27;px&#x27;, &#x27;important&#x27;);
+    window.__bgDone = true;
+  }
+  function start() { var f = document.fonts; (f &amp;&amp; f.ready ? f.ready : Promise.resolve()).then(function () {
+      return f &amp;&amp; f.load ? Promise.all([f.load(&#x27;800 20px Poppins&#x27;), f.load(&#x27;700 20px Poppins&#x27;), f.load(&#x27;600 20px Poppins&#x27;)]) : null; }).then(go, go); }
+  if (document.readyState === &#x27;complete&#x27;) start(); else window.addEventListener(&#x27;load&#x27;, start);
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></div></section>
+</main><script>function cp(i,b){const t=document.getElementById('t'+i);t.select();navigator.clipboard.writeText(t.value).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{document.execCommand('copy');b.textContent='Copied'})}</script></body></html>

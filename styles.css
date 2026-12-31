@@ -322,6 +322,19 @@
   .advice b{display:block;font-size:17px;margin-bottom:4px}.advice p{margin:0 0 12px;color:rgba(255,255,255,.85);font-size:15px;line-height:1.45}
   .advice .btn{display:inline-flex;justify-content:center}
 
+  /* 31 Dec: client - review box "too big": compact Google review box */
+  .rv-box.rv-google{padding:34px 40px 18px;min-height:0;max-width:860px;margin:0 auto}.rv-google:before{left:40px;width:72px;height:5px}
+  .rv-google .gr-top{margin-bottom:12px}.rv-google .gr-stars{font-size:19px;letter-spacing:3px}.rv-google .gr-lab{font-size:12px}
+  .rv-google .rv-slide blockquote{font-size:17px;line-height:1.55;font-weight:500}.rv-google .rv-slide blockquote.rv-long{font-size:15.5px}
+  .rv-google .gr-who{margin-top:14px;padding-top:12px;gap:12px}.rv-google .gr-av{width:40px;height:40px;font-size:14px}
+  .rv-google .gr-who b{font-size:15px}.rv-google .gr-who small{font-size:12.5px}
+  .rv-google .rv-ctrl{margin-top:14px;gap:12px}.rv-google .rv-arrow{width:34px;height:34px;font-size:20px}
+  #reviews .rv-head{margin-bottom:16px;max-width:860px;margin-left:auto;margin-right:auto}
+  #reviews .rv-score:has(.rv-g){flex-direction:row;align-items:center;gap:8px}.rv-g{height:22px!important}#reviews .rv-score .rv-gstars{font-size:15px;letter-spacing:1px}
+  #reviews .rv-actions{margin-top:14px}
+  @media (max-width:700px){.rv-box.rv-google{padding:28px 18px 14px}.rv-google:before{left:18px}.rv-google .rv-slide blockquote{font-size:15.5px}.rv-google .rv-slide blockquote.rv-long{font-size:14.5px}
+    #reviews .rv-head h2{font-size:26px}#reviews .rv-head .sub{font-size:15px}#reviews .rv-score:has(.rv-g){align-items:center}#reviews .rv-actions .btn{padding:12px 16px;font-size:15px}}
+
   /* plans */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
   .plan{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(20,30,70,.25)}
